@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>MONOSA - YT Study Tracker</title>
+    <link rel="shortcut icon" href="/Diary_files/flavicon.png">
+    <link defer rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css">
+    <script type="text/javascript" src="https://sdk.userbase.com/2/userbase.js"></script>
+    
+    <style type="text/css">
+        body { background-color: #fefdca; }
+        #sidebar-wrapper { background-color: #ffcfdf; margin-left: -9rem; transition: margin .25s ease-out; }
+        #sidebar-wrapper .list-group { width: 9rem; }
+        #wrapper.toggled #sidebar-wrapper { margin-left: 0; }
+        .navbar { background-color: #a5dee5; }
+        @media (min-width: 768px) {
+            #sidebar-wrapper { margin-left: 0; }
+            #wrapper.toggled #sidebar-wrapper { margin-left: -9rem; }
+        }
+        a { text-decoration: none !important; }
+        .list-group-item { background-color: #ffcfdf; border: 1.5px solid #997C85; color: #333; }
+        .list-group-item:hover { background-color: #e0f9b5; }
+        .auth-form { background-color: rgba(255, 255, 255, 0.9); border-radius: 10px; padding: 1rem; margin: 1rem; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); }
+        
+        #loading-view { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(255, 255, 255, 0.9); display: flex; justify-content: center; align-items: center; z-index: 9999; }
+        
+        /* Tree List UI */
+        .folder-group { border-left: 1px solid #e2e8f0; margin-left: 10px; padding-left: 5px;}
+        .folder-header { cursor: pointer; font-weight: bold; padding: 2px; background: #e2e8f0; border-radius: 5px; margin-top: 5px; display: flex; justify-content: space-between; align-items: center; user-select: none; transition: background 0.2s;}
+        .folder-header:hover { background: #cbd5e1; }
+        .folder-content { margin-left: 15px; padding-left: 10px; border-left: 2px dashed #ccc; padding-top: 5px;}
+        
+        .video-row { display: flex; align-items: center; padding: 3px 0; border-bottom: 1px solid #ddd; gap: 10px;}
+        .video-row:hover { background-color: #f8f9fa; }
+        .chk-group { display: flex; gap: 10px; min-width: 80px;}
+        .chk-group label { font-size: 0.8rem; cursor: pointer; display: flex; flex-direction: column; align-items: center; }
+        .video-title { flex-grow: 1; text-overflow: ellipsis; overflow: hidden; white-space: nowrap; }
+        .video-duration { font-family: monospace; font-size: 0.9em; color: #555; }
+        .item-checkbox { transform: scale(1.3); cursor: pointer; }
+        
+        /* Select Mode classes */
+        .select-mode-chk { display: none; transform: scale(1.5); accent-color: #0d6efd; margin-right: 15px;}
+        .mode-select .select-mode-chk { display: block; }
+        .mode-select .chk-group { display: none; }
+    </style>
+</head>
+
+<body>
+    <div id="loading-view">
+        <div class="text-center">
+            <div class="spinner-border" role="status"></div>
+            <div class="mt-2">Loading...</div>
+        </div>
+    </div>
+
+    <div id="auth-view" style="display: none;">
+        <div class="d-flex flex-column" style="min-height: 100vh;">
+            <nav class="navbar"><div class="lead mx-auto" style="font-size: 1.75rem; letter-spacing: 10px;">MONOSA</div></nav>
+            <div class="container-fluid flex-grow-1 d-flex justify-content-center align-items-center">
+                <div class="row w-100 justify-content-center">
+                    <div class="col-md-5">
+                        <div class="auth-form">
+                            <h2 id="signup-login-title" class="text-center mb-4">Login</h2>
+                            <form id="signup-form" style="display:none">
+                                <div class="mb-3"><input id="signup-username" type="text" class="form-control" required placeholder="Username"></div>
+                                <div class="mb-3"><input id="signup-password" type="password" class="form-control" required placeholder="Password"></div>
+                                <button type="submit" class="btn btn-success w-100">Create Account</button>
+                            </form>
+                            <form id="login-form">
+                                <div class="mb-3"><input id="login-username" type="text" class="form-control" required placeholder="Username"></div>
+                                <div class="mb-3"><input id="login-password" type="password" class="form-control" required placeholder="Password"></div>
+                                <button type="submit" class="btn btn-primary w-100">Sign In</button>
+                            </form>
+                            <br>
+                            <button class="btn btn-secondary w-100" mode="login" onclick="change_mode(this)">You want to create account?</button>
+                            <div id="info-error" class="alert alert-danger mt-3" style="display: none;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="app-view" style="display: none;">
+        <div class="d-flex flex-column" style="min-height: 100vh">
+            <nav class="navbar px-3">
+                <button class="btn btn-secondary py-2" id="menu-toggle">Menu | <span id="username-display"></span></button>
+                <div class="lead mx-auto" style="font-size: 1.75rem; letter-spacing: 5px;">YT TRACKER</div>
+            </nav>
+            
+            <div class="d-flex flex-grow-1" id="wrapper">
+                <div id="sidebar-wrapper">
+                    <div class="list-group list-group-flush">
+                        <a href="javascript:void(0)" class="list-group-item list-group-item-action">📝 Tracker</a>
+                        <a href="javascript:void(0)" id="logout-button" class="list-group-item list-group-item-action text-danger">Logout</a>
+                    </div>
+                </div>
+                
+                <div id="body" class="flex-grow-1 p-3">
+                    <div class="card mb-3 shadow-sm">
+                        <div class="card-body">
+                            <div class="input-group mb-3">
+                                <input type="text" id="yt-link-input" class="form-control" placeholder="Dán link Video hoặc Playlist YouTube vào đây...">
+                                <button class="btn btn-danger" onclick="processYoutubeLink()" id="btn-add-yt">Thêm Link</button>
+                            </div>
+                            
+                            <div class="d-flex gap-2">
+                                <button class="btn btn-outline-primary" id="btn-select" onclick="toggleSelectMode()">Select (Chọn)</button>
+                                <button class="btn btn-warning d-none" id="btn-move" onclick="openMoveModal()">Move (Di chuyển)</button>
+                                <button class="btn btn-danger d-none" id="btn-delete" onclick="deleteSelected()">Remove (Xóa)</button>
+                                <div class="ms-auto">
+                                    <button class="btn btn-success" onclick="createFolder()">+ Tạo Folder Mới</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="tree-container" class="bg-white p-3 rounded shadow-sm">
+                        </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="moveModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Chọn thư mục đích</h5>
+                    <button type="button" class="btn-close" onclick="closeMoveModal()"></button>
+                </div>
+                <div class="modal-body">
+                    <select id="folder-select" class="form-select"></select>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="closeMoveModal()">Hủy</button>
+                    <button type="button" class="btn btn-primary" onclick="confirmMove()">Chuyển</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="text/javascript">
+        const APP_ID = '3524161b-599a-4758-a7a5-b39b763cbb91'; 
+        const YOUTUBE_API_KEY = 'AIzaSyBKy5iwnUFy6PUkmVyj2CCPQ08HjJ4r1TA'; 
+        
+        const DB_DATA = 'yt-tracker-data'; 
+        const DB_HISTORY = 'yt-tracker-history'; 
+
+        let currentUser = null;
+        let appData = [];
+        let isSelectMode = false;
+
+        // AUTH & INIT
+        userbase.init({ appId: APP_ID })
+            .then((session) => {
+                if (session.user) {
+                    currentUser = session.user;
+                    showApp(session.user.username);
+                } else {
+                    showAuth();
+                }
+            }).catch(() => showAuth())
+            .finally(() => document.getElementById('loading-view').style.display = 'none');
+
+        function change_mode(e) {
+            if (e.getAttribute("mode") === "login"){
+                document.getElementById('signup-form').style.display = 'block';
+                document.getElementById('login-form').style.display = 'none';
+                e.setAttribute('mode','signup');
+                document.getElementById('signup-login-title').innerHTML = 'Create Account';
+                e.innerHTML = "You want to login?";
+            } else {
+                document.getElementById('login-form').style.display = 'block';
+                document.getElementById('signup-form').style.display = 'none';
+                e.setAttribute('mode','login');
+                document.getElementById('signup-login-title').innerHTML = 'Login';
+                e.innerHTML = "You want to create account?";
+            }
+        }
+
+        document.getElementById('login-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            userbase.signIn({ username: document.getElementById('login-username').value, password: document.getElementById('login-password').value, rememberMe: 'local' })
+            .then(user => { currentUser = user; showApp(user.username); })
+            .catch(err => showError(err.message));
+        });
+
+        document.getElementById('signup-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            userbase.signUp({ username: document.getElementById('signup-username').value, password: document.getElementById('signup-password').value, rememberMe: 'local' })
+            .then(user => { currentUser = user; showApp(user.username); })
+            .catch(err => showError(err.message));
+        });
+
+        document.getElementById('logout-button').addEventListener('click', () => {
+            userbase.signOut().then(() => { currentUser = null; showAuth(); });
+        });
+
+        function showAuth() {
+            document.getElementById('auth-view').style.display = 'block';
+            document.getElementById('app-view').style.display = 'none';
+            document.getElementById('info-error').style.display = 'none';
+        }
+
+        function showError(msg) {
+            const err = document.getElementById('info-error');
+            err.textContent = msg; err.style.display = 'block';
+        }
+
+        document.getElementById('menu-toggle').addEventListener('click', () => {
+            document.getElementById('wrapper').classList.toggle('toggled');
+        });
+
+        function showApp(username) {
+            document.getElementById('auth-view').style.display = 'none';
+            document.getElementById('app-view').style.display = 'block';
+            document.getElementById('username-display').textContent = username;
+            
+            userbase.openDatabase({
+                databaseName: DB_DATA,
+                changeHandler: (items) => { appData = items; buildTreeList(); }
+            }).catch(e => alert("Lỗi mở DB Data: " + e.message));
+
+            userbase.openDatabase({ databaseName: DB_HISTORY, changeHandler: () => {} }).catch(()=>{});
+        }
+
+        // TREE RENDER & LOGIC
+        function buildTreeList() {
+            const container = document.getElementById('tree-container');
+            container.innerHTML = '';
+            
+            // Map items theo Parent Folder
+            let childrenMap = { 'root': [] }; 
+            
+            appData.forEach(entry => {
+                const parent = entry.item.folder || 'root';
+                if (!childrenMap[parent]) childrenMap[parent] = [];
+                childrenMap[parent].push(entry);
+            });
+
+            // Hàm đệ quy render cấu trúc cây
+            function renderNode(parentName, parentElement) {
+                const children = childrenMap[parentName] || [];
+                
+                // Nếu thư mục trống
+                if (children.length === 0 && parentName !== 'root') {
+                    parentElement.innerHTML = `<em class="text-muted ms-2" style="font-size:0.8rem">Thư mục trống</em>`;
+                    return;
+                }
+
+                children.forEach(entry => {
+                    const item = entry.item;
+                    
+                    if (item.type === 'folder') {
+                        const safeId = entry.itemId;
+                        const folderDiv = document.createElement('div');
+                        folderDiv.className = 'folder-group';
+                        
+                        const childCount = (childrenMap[item.name] || []).length;
+                        
+                        const header = document.createElement('div');
+                        header.className = 'folder-header';
+                        header.onclick = () => toggleFolder(safeId);
+                        
+                        header.innerHTML = `
+                            <div class="d-flex align-items-center">
+                                <input type="checkbox" class="select-mode-chk cb-select" data-id="${safeId}" data-type="folder" data-name="${item.name}" onclick="event.stopPropagation()">
+                                <span id="icon-${safeId}" class="ms-1">🔽</span> 
+                                <span class="ms-2">📂 ${item.name}</span>
+                            </div>
+                            <span class="badge bg-secondary">${childCount} items</span>
+                        `;
+                        
+                        const content = document.createElement('div');
+                        content.className = 'folder-content';
+                        content.id = `content-${safeId}`;
+                        
+                        folderDiv.appendChild(header);
+                        folderDiv.appendChild(content);
+                        parentElement.appendChild(folderDiv);
+                        
+                        // Gọi đệ quy để nạp con của thư mục này
+                        renderNode(item.name, content);
+                        
+                    } else if (item.type === 'video') {
+                        const row = document.createElement('div');
+                        row.className = 'video-row';
+                        
+                        row.innerHTML = `
+                            <input type="checkbox" class="select-mode-chk cb-select" data-id="${entry.itemId}" data-type="video">
+                            
+                            <div class="chk-group">
+                                <label><input type="checkbox" class="item-checkbox" ${item.watched ? 'checked' : ''} onchange="updateStatus('${entry.itemId}', 'watched', this.checked)"> W</label>
+                                <label><input type="checkbox" class="item-checkbox" ${item.summarized ? 'checked' : ''} onchange="updateStatus('${entry.itemId}', 'summarized', this.checked)"> S</label>
+                                <label><input type="checkbox" class="item-checkbox" ${item.noted ? 'checked' : ''} onchange="updateStatus('${entry.itemId}', 'noted', this.checked)"> N</label>
+                            </div>
+                            
+                            <a href="https://youtube.com/watch?v=${item.videoId}" target="_blank" class="video-title text-decoration-none">▶️ ${item.title}</a>
+                            <div class="video-duration">[${item.duration}]</div>
+                            <input type="text" class="form-control form-control-sm w-25" placeholder="Ghi chú..." value="${item.note || ''}" onblur="updateNote('${entry.itemId}', this.value)">
+                        `;
+                        parentElement.appendChild(row);
+                    }
+                });
+            }
+
+            renderNode('root', container);
+
+            // Cập nhật giao diện nếu đang ở chế độ Select
+            if (isSelectMode) container.classList.add('mode-select');
+            else container.classList.remove('mode-select');
+        }
+
+        // TOGGLE FOLDER VISIBILITY
+        function toggleFolder(safeId) {
+            const content = document.getElementById(`content-${safeId}`);
+            const icon = document.getElementById(`icon-${safeId}`);
+            if (content.style.display === 'none') {
+                content.style.display = '';
+                icon.innerText = '🔽';
+            } else {
+                content.style.display = 'none';
+                icon.innerText = '▶️';
+            }
+        }
+
+        async function createFolder() {
+            let fname = prompt("Nhập tên Folder mới:");
+            if(fname && fname.trim() !== '') await createFolderInDB(fname.trim(), 'root');
+        }
+
+        async function createFolderInDB(name, parentFolder) {
+            const exist = appData.find(d => d.item.type === 'folder' && d.item.name === name);
+            if(!exist && name !== 'root') {
+                await userbase.insertItem({
+                    databaseName: DB_DATA,
+                    item: { type: 'folder', name: name, folder: parentFolder }
+                });
+            }
+        }
+
+        async function updateStatus(itemId, field, isChecked) {
+            const dbEntry = appData.find(d => d.itemId === itemId);
+            if(!dbEntry) return;
+            let updatedItem = { ...dbEntry.item };
+            updatedItem[field] = isChecked;
+            await userbase.updateItem({ databaseName: DB_DATA, itemId: itemId, item: updatedItem });
+            await userbase.insertItem({ databaseName: DB_HISTORY, item: { videoId: updatedItem.videoId, videoTitle: updatedItem.title, actionField: field, newValue: isChecked, timestamp: new Date().toISOString() }});
+        }
+
+        async function updateNote(itemId, textVal) {
+            const dbEntry = appData.find(d => d.itemId === itemId);
+            if(!dbEntry || dbEntry.item.note === textVal) return;
+            let updatedItem = { ...dbEntry.item, note: textVal };
+            await userbase.updateItem({ databaseName: DB_DATA, itemId: itemId, item: updatedItem });
+        }
+
+        // --- MULTI-SELECT, MOVE & DELETE ---
+        function toggleSelectMode() {
+            isSelectMode = !isSelectMode;
+            document.getElementById('tree-container').classList.toggle('mode-select', isSelectMode);
+            const btnMove = document.getElementById('btn-move'), btnDel = document.getElementById('btn-delete'), btnSel = document.getElementById('btn-select');
+            if(isSelectMode) {
+                btnMove.classList.remove('d-none'); btnDel.classList.remove('d-none');
+                btnSel.className = 'btn btn-primary'; btnSel.innerText = 'Hủy Select';
+            } else {
+                btnMove.classList.add('d-none'); btnDel.classList.add('d-none');
+                btnSel.className = 'btn btn-outline-primary'; btnSel.innerText = 'Select (Chọn)';
+                document.querySelectorAll('.cb-select').forEach(cb => cb.checked = false);
+            }
+        }
+
+        async function deleteSelected() {
+            const checkedBoxes = document.querySelectorAll('.cb-select:checked');
+            if(checkedBoxes.length === 0) return alert("Vui lòng chọn ít nhất 1 mục!");
+            if(!confirm(`Xóa các mục đã chọn? CẢNH BÁO: Xóa thư mục sẽ xóa sạch toàn bộ nội dung (video & thư mục con) bên trong nó!`)) return;
+
+            let idsToDelete = new Set();
+
+            // Quét danh sách các item được tick
+            checkedBoxes.forEach(cb => {
+                idsToDelete.add(cb.dataset.id);
+                // Nếu là folder, quét đệ quy tìm tất cả con cháu của nó để diệt cỏ tận gốc
+                if (cb.dataset.type === 'folder') {
+                    const folderName = cb.dataset.name;
+                    let queue = [folderName];
+                    while(queue.length > 0) {
+                        let curr = queue.shift();
+                        appData.forEach(entry => {
+                            if (entry.item.folder === curr) {
+                                idsToDelete.add(entry.itemId);
+                                if (entry.item.type === 'folder') queue.push(entry.item.name);
+                            }
+                        });
+                    }
+                }
+            });
+
+            const idsArray = Array.from(idsToDelete);
+            for(let id of idsArray) {
+                await userbase.deleteItem({ databaseName: DB_DATA, itemId: id });
+            }
+            toggleSelectMode();
+        }
+
+        function openMoveModal() {
+            const checkedBoxes = document.querySelectorAll('.cb-select:checked');
+            if(checkedBoxes.length === 0) return alert("Vui lòng chọn ít nhất 1 mục để chuyển!");
+            
+            const sel = document.getElementById('folder-select');
+            sel.innerHTML = '<option value="root">root (Thư mục gốc)</option>';
+            
+            const folders = new Set();
+            appData.forEach(d => { if(d.item.type === 'folder') folders.add(d.item.name); });
+            
+            folders.forEach(f => { sel.innerHTML += `<option value="${f}">📂 ${f}</option>`; });
+            document.getElementById('moveModal').style.display = 'block';
+        }
+
+        function closeMoveModal() { document.getElementById('moveModal').style.display = 'none'; }
+
+        async function confirmMove() {
+            const targetFolder = document.getElementById('folder-select').value;
+            const checkedBoxes = document.querySelectorAll('.cb-select:checked');
+            let invalidMove = false;
+
+            // Thuật toán kiểm tra lỗi "Inception"
+            checkedBoxes.forEach(cb => {
+                if (cb.dataset.type === 'folder') {
+                    const fname = cb.dataset.name;
+                    if (targetFolder === fname) invalidMove = true;
+                    
+                    let curr = targetFolder;
+                    while (curr && curr !== 'root' && !invalidMove) {
+                        let parentEntry = appData.find(d => d.item.type === 'folder' && d.item.name === curr);
+                        if (parentEntry && parentEntry.item.folder === fname) invalidMove = true;
+                        curr = parentEntry ? (parentEntry.item.folder || 'root') : 'root';
+                    }
+                }
+            });
+
+            if (invalidMove) {
+                alert("Lỗi: Không thể chuyển thư mục vào chính nó hoặc vào thư mục con bên trong nó!");
+                return;
+            }
+
+            for(let cb of checkedBoxes) {
+                const id = cb.dataset.id;
+                const dbEntry = appData.find(d => d.itemId === id);
+                if(dbEntry && dbEntry.item.folder !== targetFolder) {
+                    let updatedItem = { ...dbEntry.item, folder: targetFolder };
+                    await userbase.updateItem({ databaseName: DB_DATA, itemId: id, item: updatedItem });
+                }
+            }
+            closeMoveModal(); toggleSelectMode();
+        }
+
+        // YOUTUBE API PROCESSOR (Cũ giữ nguyên)
+        async function processYoutubeLink() {
+            const inputEl = document.getElementById('yt-link-input');
+            const link = inputEl.value.trim();
+            if (!link) return alert("Vui lòng nhập link!");
+            if(YOUTUBE_API_KEY === 'YOUR_YOUTUBE_API_KEY') return alert("Vui lòng điền API Key YouTube!");
+
+            inputEl.disabled = true; document.getElementById('btn-add-yt').innerText = "Đang xử lý...";
+            try {
+                const plMatch = link.match(/[?&]list=([a-zA-Z0-9_-]+)/);
+                if (plMatch) await fetchPlaylist(plMatch[1]);
+                else {
+                    let vidMatch = link.match(/(?:v=|youtu\.be\/)(-[a-zA-Z0-9_-]{10}|[a-zA-Z0-9_-]{11})/);
+                    if (vidMatch) await fetchSingleVideo(vidMatch[1], "root");
+                    else alert("Link YouTube không hợp lệ!");
+                }
+            } catch (error) { alert("Lỗi khi xử lý link: " + error.message); }
+            inputEl.value = ""; inputEl.disabled = false; document.getElementById('btn-add-yt').innerText = "Thêm Link";
+        }
+
+        async function fetchSingleVideo(videoId, folderName) {
+            const res = await fetch(`https://www.googleapis.com/youtube/v3/videos?part=snippet,contentDetails&id=${videoId}&key=${YOUTUBE_API_KEY}`);
+            const data = await res.json();
+            if (data.items && data.items.length > 0) {
+                const item = data.items[0];
+                await userbase.insertItem({ databaseName: DB_DATA, item: { type: 'video', videoId: videoId, title: item.snippet.title, duration: convertISO8601ToTime(item.contentDetails.duration), folder: folderName, watched: false, summarized: false, noted: false, note: '' } });
+            }
+        }
+
+        async function fetchPlaylist(playlistId) {
+            const plRes = await fetch(`https://www.googleapis.com/youtube/v3/playlists?part=snippet&id=${playlistId}&key=${YOUTUBE_API_KEY}`);
+            const plData = await plRes.json();
+            let folderName = "root";
+            if(plData.items && plData.items.length > 0) {
+                folderName = plData.items[0].snippet.title;
+                await createFolderInDB(folderName, 'root');
+            }
+            const itemsRes = await fetch(`https://www.googleapis.com/youtube/v3/playlistItems?part=contentDetails&playlistId=${playlistId}&maxResults=50&key=${YOUTUBE_API_KEY}`);
+            const itemsData = await itemsRes.json();
+            if(itemsData.items) {
+                const videoIds = itemsData.items.map(i => i.contentDetails.videoId).join(',');
+                const vidRes = await fetch(`https://www.googleapis.com/youtube/v3/videos?part=snippet,contentDetails&id=${videoIds}&key=${YOUTUBE_API_KEY}`);
+                const vidData = await vidRes.json();
+                for(let v of vidData.items) {
+                    await userbase.insertItem({ databaseName: DB_DATA, item: { type: 'video', videoId: v.id, title: v.snippet.title, duration: convertISO8601ToTime(v.contentDetails.duration), folder: folderName, watched: false, summarized: false, noted: false, note: '' } });
+                }
+            }
+        }
+
+        function convertISO8601ToTime(duration) {
+            let match = duration.match(/PT(\d+H)?(\d+M)?(\d+S)?/);
+            let h = (parseInt(match[1]) || 0), m = (parseInt(match[2]) || 0), s = (parseInt(match[3]) || 0);
+            let timeStr = "";
+            if (h > 0) timeStr += h + ":";
+            timeStr += (m < 10 && h > 0 ? "0" : "") + m + ":";
+            timeStr += (s < 10 ? "0" : "") + s;
+            return timeStr;
+        }
+    </script>
+</body>
+</html>
