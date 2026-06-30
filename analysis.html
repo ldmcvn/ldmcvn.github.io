@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>MONOSA - YT Tracker Analysis</title>
+    <link rel="shortcut icon" href="/Diary_files/flavicon.png">
+    
+    <!-- CSS Bootstrap -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css">
+    
+    <!-- Heat.js CSS (Sử dụng CDN để đảm bảo hiển thị đúng style heatmap) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/williamtroup/Heat.js@5.2.0/dist/heat.min.css">
+    
+    <!-- SDKs & Libraries -->
+    <script type="text/javascript" src="https://sdk.userbase.com/2/userbase.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="heat.js"></script> <!-- Load heat.js từ file local của bạn -->
+    
+    <style type="text/css">
+        body { background-color: #fefdca; }
+        #sidebar-wrapper { background-color: #ffcfdf; margin-left: -9rem; transition: margin .25s ease-out; }
+        #sidebar-wrapper .list-group { width: 9rem; }
+        #wrapper.toggled #sidebar-wrapper { margin-left: 0; }
+        .navbar { background-color: #a5dee5; }
+        @media (min-width: 768px) {
+            #sidebar-wrapper { margin-left: 0; }
+            #wrapper.toggled #sidebar-wrapper { margin-left: -9rem; }
+        }
+        a { text-decoration: none !important; }
+        .list-group-item { background-color: #ffcfdf; border: 1.5px solid #997C85; color: #333; }
+        .list-group-item:hover { background-color: #e0f9b5; }
+        .list-group-item.active { background-color: #a5dee5 !important; color: #000 !important; border-color: #997C85 !important;}
+        
+        .auth-form { background-color: rgba(255, 255, 255, 0.9); border-radius: 10px; padding: 1rem; margin: 1rem; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); }
+        #loading-view { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(255, 255, 255, 0.9); display: flex; justify-content: center; align-items: center; z-index: 9999; }
+        
+        .analysis-card { background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); margin-bottom: 20px;}
+        .chart-container { position: relative; height: 400px; width: 100%; }
+        
+        /* Chỉnh sửa style Heatmap cho phù hợp với tông màu */
+        :root {
+            --heat-js-color-default-dynamic: #a5dee5;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="loading-view">
+        <div class="text-center">
+            <div class="spinner-border" role="status"></div>
+            <div class="mt-2">Loading...</div>
+        </div>
+    </div>
+
+    <!-- Màn hình Auth -->
+    <div id="auth-view" style="display: none;">
+        <div class="d-flex flex-column" style="min-height: 100vh;">
+            <nav class="navbar"><div class="lead mx-auto" style="font-size: 1.75rem; letter-spacing: 10px;">MONOSA</div></nav>
+            <div class="container-fluid flex-grow-1 d-flex justify-content-center align-items-center">
+                <div class="row w-100 justify-content-center">
+                    <div class="col-md-5">
+                        <div class="auth-form">
+                            <h2 id="signup-login-title" class="text-center mb-4">Login</h2>
+                            <form id="signup-form" style="display:none">
+                                <div class="mb-3"><input id="signup-username" type="text" class="form-control" required placeholder="Username"></div>
+                                <div class="mb-3"><input id="signup-password" type="password" class="form-control" required placeholder="Password"></div>
+                                <button type="submit" class="btn btn-success w-100">Create Account</button>
+                            </form>
+                            <form id="login-form">
+                                <div class="mb-3"><input id="login-username" type="text" class="form-control" required placeholder="Username"></div>
+                                <div class="mb-3"><input id="login-password" type="password" class="form-control" required placeholder="Password"></div>
+                                <button type="submit" class="btn btn-primary w-100">Sign In</button>
+                            </form>
+                            <br>
+                            <button class="btn btn-secondary w-100" mode="login" onclick="change_mode(this)">You want to create account?</button>
+                            <div id="info-error" class="alert alert-danger mt-3" style="display: none;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Màn hình chính (App) -->
+    <div id="app-view" style="display: none;">
+        <div class="d-flex flex-column" style="min-height: 100vh">
+            <nav class="navbar px-3">
+                <button class="btn btn-secondary py-2" id="menu-toggle">Menu | <span id="username-display"></span></button>
+                <div class="lead mx-auto" style="font-size: 1.75rem; letter-spacing: 5px;">YT TRACKER ANALYSIS</div>
+            </nav>
+            
+            <div class="d-flex flex-grow-1" id="wrapper">
+                <div id="sidebar-wrapper">
+                    <div class="list-group list-group-flush">
+                        <a href="tracker.html" class="list-group-item list-group-item-action">📝 Tracker</a>
+                        <a href="analysis.html" class="list-group-item list-group-item-action active">📊 Analysis</a>
+                        <a href="logging.html" class="list-group-item list-group-item-action active">📜 Logging</a>
+                        <a href="javascript:void(0)" id="logout-button" class="list-group-item list-group-item-action text-danger">Logout</a>
+                    </div>
+                </div>
+                
+                <div id="body" class="flex-grow-1 p-3">
+                    
+                    <!-- Khối Heatmap -->
+                    <div class="analysis-card">
+                        <h4 class="mb-4">🔥 Bản đồ nóng</h4>
+                        <!-- Heat.js Div Configuration -->
+                        <div id="study-heatmap" data-heat-js="{'title': {'text': 'Tần suất học tập', 'showYearSelector': true}, 'guide': {'enabled': false}, 'views': {'map': {'showMonthDayGaps': true}}}"></div>
+                    </div>
+
+                    <!-- Khối Bar Chart -->
+                    <div class="analysis-card">
+                        <h4 class="mb-3">📈 Biểu đồ</h4>
+                        
+                        <!-- Bộ lọc thời gian -->
+                        <div class="btn-group mb-4" role="group">
+                            <button type="button" class="btn btn-outline-primary btn-time-filter" onclick="renderChart('7')" id="btn-7">7 Ngày</button>
+                            <button type="button" class="btn btn-outline-primary btn-time-filter" onclick="renderChart('30')" id="btn-30">30 Ngày</button>
+                            <button type="button" class="btn btn-outline-primary btn-time-filter" onclick="renderChart('180')" id="btn-180">6 Tháng</button>
+                            <button type="button" class="btn btn-outline-primary btn-time-filter" onclick="renderChart('365')" id="btn-365">1 Năm</button>
+                            <button type="button" class="btn btn-outline-primary btn-time-filter" onclick="renderChart('all')" id="btn-all">Tất cả</button>
+                        </div>
+                        
+                        <div class="chart-container">
+                            <canvas id="studyChart"></canvas>
+                        </div>
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="text/javascript">
+        const APP_ID = '3524161b-599a-4758-a7a5-b39b763cbb91'; 
+        const DB_DATA = 'yt-tracker-data'; 
+        const DB_HISTORY = 'yt-tracker-history'; 
+
+        let currentUser = null;
+        let appData = [];
+        let appHistory = [];
+        let dbDataLoaded = false;
+        let dbHistoryLoaded = false;
+        
+        let studyChartInstance = null;
+
+        // AUTH & INIT
+        userbase.init({ appId: APP_ID })
+            .then((session) => {
+                if (session.user) {
+                    currentUser = session.user;
+                    showApp(session.user.username);
+                } else {
+                    showAuth();
+                }
+            }).catch(() => showAuth());
+
+        function change_mode(e) {
+            if (e.getAttribute("mode") === "login"){
+                document.getElementById('signup-form').style.display = 'block';
+                document.getElementById('login-form').style.display = 'none';
+                e.setAttribute('mode','signup');
+                document.getElementById('signup-login-title').innerHTML = 'Create Account';
+                e.innerHTML = "You want to login?";
+            } else {
+                document.getElementById('login-form').style.display = 'block';
+                document.getElementById('signup-form').style.display = 'none';
+                e.setAttribute('mode','login');
+                document.getElementById('signup-login-title').innerHTML = 'Login';
+                e.innerHTML = "You want to create account?";
+            }
+        }
+
+        document.getElementById('login-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            userbase.signIn({ username: document.getElementById('login-username').value, password: document.getElementById('login-password').value, rememberMe: 'local' })
+            .then(user => { currentUser = user; showApp(user.username); })
+            .catch(err => showError(err.message));
+        });
+
+        document.getElementById('signup-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            userbase.signUp({ username: document.getElementById('signup-username').value, password: document.getElementById('signup-password').value, rememberMe: 'local' })
+            .then(user => { currentUser = user; showApp(user.username); })
+            .catch(err => showError(err.message));
+        });
+
+        document.getElementById('logout-button').addEventListener('click', () => {
+            userbase.signOut().then(() => { currentUser = null; showAuth(); });
+        });
+
+        function showAuth() {
+            document.getElementById('auth-view').style.display = 'block';
+            document.getElementById('app-view').style.display = 'none';
+            document.getElementById('info-error').style.display = 'none';
+            document.getElementById('loading-view').style.display = 'none';
+        }
+
+        function showError(msg) {
+            const err = document.getElementById('info-error');
+            err.textContent = msg; err.style.display = 'block';
+        }
+
+        document.getElementById('menu-toggle').addEventListener('click', () => {
+            document.getElementById('wrapper').classList.toggle('toggled');
+        });
+
+        function showApp(username) {
+            document.getElementById('auth-view').style.display = 'none';
+            document.getElementById('app-view').style.display = 'block';
+            document.getElementById('username-display').textContent = username;
+            
+            // Mở Data DB
+            userbase.openDatabase({ 
+                databaseName: DB_DATA, 
+                changeHandler: (items) => { 
+                    appData = items; 
+                    dbDataLoaded = true;
+                    processDataAndRender();
+                } 
+            }).catch(e => alert("Lỗi mở DB Data: " + e.message));
+
+            // Mở History DB
+            userbase.openDatabase({ 
+                databaseName: DB_HISTORY, 
+                changeHandler: (items) => { 
+                    appHistory = items; 
+                    dbHistoryLoaded = true;
+                    processDataAndRender();
+                } 
+            }).catch(()=>{});
+        }
+
+        // Kiểm tra xem cả 2 DB đã load xong chưa, nếu xong thì render Analysis
+        function processDataAndRender() {
+            if(dbDataLoaded && dbHistoryLoaded) {
+                document.getElementById('loading-view').style.display = 'none';
+                renderHeatmap();
+                // Khởi tạo Chart mặc định là 30 ngày
+                renderChart('30');
+            }
+        }
+
+        // ==========================================
+        // 1. MODULE HEATMAP (Sử dụng API của heat.js)
+        // ==========================================
+        function renderHeatmap() {
+            if (typeof window.$heat === 'undefined') {
+                console.warn("Heat.js library not loaded yet.");
+                return;
+            }
+
+            // Xóa dữ liệu cũ trên bản đồ heatmap (nếu có)
+            $heat.reset('study-heatmap', false);
+
+            // Duyệt toàn bộ log lịch sử để tô màu heatmap (đếm số lần tương tác W, S, N)
+            appHistory.forEach(entry => {
+                const item = entry.item;
+                if (item.timestamp) {
+                    try {
+                        const dateObj = new Date(item.timestamp);
+                        // Thêm ngày vào bản đồ với nhãn là loại hoạt động (Activity)
+                        $heat.addDate('study-heatmap', dateObj, 'Activity', false);
+                    } catch(e) {}
+                }
+            });
+
+            // Gọi Refresh để vẽ lại dữ liệu mới thêm
+            $heat.refresh('study-heatmap');
+        }
+
+        // ==========================================
+        // 2. MODULE BAR CHART (Sử dụng Chart.js)
+        // ==========================================
+        
+        // Helper: Chuyển đổi "HH:MM:SS" hoặc "MM:SS" thành số phút
+        function parseDurationToMinutes(durationStr) {
+            if (!durationStr) return 0;
+            const parts = durationStr.split(':').map(Number);
+            if (parts.length === 3) {
+                return parts[0] * 60 + parts[1] + parts[2] / 60; // H:M:S
+            } else if (parts.length === 2) {
+                return parts[0] + parts[1] / 60; // M:S
+            }
+            return 0;
+        }
+
+        // Helper: Format Date object sang chuỗi "YYYY-MM-DD"
+        function formatDateToYYYYMMDD(dateObj) {
+            const y = dateObj.getFullYear();
+            const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+            const d = String(dateObj.getDate()).padStart(2, '0');
+            return `${y}-${m}-${d}`;
+        }
+
+        function renderChart(timeframe) {
+            // Cập nhật giao diện nút bấm (active state)
+            document.querySelectorAll('.btn-time-filter').forEach(btn => btn.classList.remove('active'));
+            document.getElementById(`btn-${timeframe}`).classList.add('active');
+
+            // 1. Tạo Map để truy xuất nhanh Duration của từng Video bằng videoId
+            const videoDurationMap = {};
+            appData.forEach(entry => {
+                if (entry.item.type === 'video') {
+                    videoDurationMap[entry.item.videoId] = entry.item.duration;
+                }
+            });
+
+            // 2. Tính toán tổng số phút đã học cho mỗi ngày
+            const dailyWatchTime = {};
+            
+            appHistory.forEach(entry => {
+                const item = entry.item;
+                // Chỉ lấy những log đánh dấu là "Đã Xem" (watched)
+                if (item.actionField === 'watched' && item.timestamp) {
+                    const dateStr = formatDateToYYYYMMDD(new Date(item.timestamp));
+                    const durationStr = videoDurationMap[item.videoId];
+                    const minutes = parseDurationToMinutes(durationStr);
+                    
+                    if (!dailyWatchTime[dateStr]) dailyWatchTime[dateStr] = 0;
+                    dailyWatchTime[dateStr] += minutes;
+                }
+            });
+
+            // 3. Xây dựng mảng Trục X (Ngày) dựa trên timeframe
+            const labels = [];
+            const dataValues = [];
+            
+            const today = new Date();
+            today.setHours(0,0,0,0);
+            
+            let daysToShow = 30; // Default
+            
+            if (timeframe !== 'all') {
+                daysToShow = parseInt(timeframe);
+                // Sinh ra mảng ngày liên tục từ (Hôm nay - daysToShow) đến Hôm nay
+                for (let i = daysToShow - 1; i >= 0; i--) {
+                    const d = new Date(today.getTime());
+                    d.setDate(d.getDate() - i);
+                    const dStr = formatDateToYYYYMMDD(d);
+                    labels.push(dStr);
+                    dataValues.push(dailyWatchTime[dStr] ? Math.round(dailyWatchTime[dStr]) : 0);
+                }
+            } else {
+                // Hiển thị 'Tất cả' -> Lọc ra ngày nhỏ nhất có log
+                const allDates = Object.keys(dailyWatchTime).sort();
+                if (allDates.length === 0) {
+                    labels.push(formatDateToYYYYMMDD(today));
+                    dataValues.push(0);
+                } else {
+                    const firstDate = new Date(allDates[0]);
+                    firstDate.setHours(0,0,0,0);
+                    
+                    let currDate = new Date(firstDate.getTime());
+                    while (currDate <= today) {
+                        const dStr = formatDateToYYYYMMDD(currDate);
+                        labels.push(dStr);
+                        dataValues.push(dailyWatchTime[dStr] ? Math.round(dailyWatchTime[dStr]) : 0);
+                        currDate.setDate(currDate.getDate() + 1);
+                    }
+                }
+            }
+
+            // 4. Vẽ biểu đồ với Chart.js
+            const ctx = document.getElementById('studyChart').getContext('2d');
+            
+            if (studyChartInstance) {
+                // Cập nhật dữ liệu nếu biểu đồ đã tồn tại
+                studyChartInstance.data.labels = labels;
+                studyChartInstance.data.datasets[0].data = dataValues;
+                studyChartInstance.update();
+            } else {
+                // Khởi tạo mới nếu chưa có
+                studyChartInstance = new Chart(ctx, {
+                    type: 'bar',
+                    data: {
+                        labels: labels,
+                        datasets: [{
+                            label: 'Thời gian học (Phút)',
+                            data: dataValues,
+                            backgroundColor: '#ffcfdf',
+                            borderColor: '#997C85',
+                            borderWidth: 1,
+                            borderRadius: 4,
+                            hoverBackgroundColor: '#a5dee5'
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                title: { display: true, text: 'Phút' }
+                            },
+                            x: {
+                                ticks: { maxTicksLimit: 300 } // Tránh trục x hiển thị quá dày đặc
+                            }
+                        },
+                        plugins: {
+                            tooltip: {
+                                callbacks: {
+                                    label: function(context) {
+                                        let val = context.parsed.y;
+                                        if (val >= 60) {
+                                            const h = Math.floor(val / 60);
+                                            const m = val % 60;
+                                            return `Đã học: ${h} giờ ${m} phút`;
+                                        }
+                                        return `Đã học: ${val} phút`;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+        }
+    </script>
+</body>
+</html>

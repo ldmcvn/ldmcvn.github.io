@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>MONOSA - YT Tracker Logs</title>
+    <link rel="shortcut icon" href="/Diary_files/flavicon.png">
+    <link defer rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css">
+    <script type="text/javascript" src="https://sdk.userbase.com/2/userbase.js"></script>
+    
+    <style type="text/css">
+        body { background-color: #fefdca; }
+        #sidebar-wrapper { background-color: #ffcfdf; margin-left: -9rem; transition: margin .25s ease-out; }
+        #sidebar-wrapper .list-group { width: 9rem; }
+        #wrapper.toggled #sidebar-wrapper { margin-left: 0; }
+        .navbar { background-color: #a5dee5; }
+        @media (min-width: 768px) {
+            #sidebar-wrapper { margin-left: 0; }
+            #wrapper.toggled #sidebar-wrapper { margin-left: -9rem; }
+        }
+        a { text-decoration: none !important; }
+        .list-group-item { background-color: #ffcfdf; border: 1.5px solid #997C85; color: #333; }
+        .list-group-item:hover { background-color: #e0f9b5; }
+        .list-group-item.active { background-color: #a5dee5 !important; color: #000 !important; border-color: #997C85 !important;}
+        .auth-form { background-color: rgba(255, 255, 255, 0.9); border-radius: 10px; padding: 1rem; margin: 1rem; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); }
+        
+        #loading-view { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(255, 255, 255, 0.9); display: flex; justify-content: center; align-items: center; z-index: 9999; }
+        
+        .table-responsive { background: #fff; padding: 3px; border-radius: 5px; }
+    </style>
+</head>
+
+<body>
+    <div id="loading-view">
+        <div class="text-center">
+            <div class="spinner-border" role="status"></div>
+            <div class="mt-2">Loading...</div>
+        </div>
+    </div>
+
+    <div id="auth-view" style="display: none;">
+        <div class="d-flex flex-column" style="min-height: 100vh;">
+            <nav class="navbar"><div class="lead mx-auto" style="font-size: 1.75rem; letter-spacing: 10px;">MONOSA</div></nav>
+            <div class="container-fluid flex-grow-1 d-flex justify-content-center align-items-center">
+                <div class="row w-100 justify-content-center">
+                    <div class="col-md-5">
+                        <div class="auth-form">
+                            <h2 id="signup-login-title" class="text-center mb-4">Login</h2>
+                            <form id="signup-form" style="display:none">
+                                <div class="mb-3"><input id="signup-username" type="text" class="form-control" required placeholder="Username"></div>
+                                <div class="mb-3"><input id="signup-password" type="password" class="form-control" required placeholder="Password"></div>
+                                <button type="submit" class="btn btn-success w-100">Create Account</button>
+                            </form>
+                            <form id="login-form">
+                                <div class="mb-3"><input id="login-username" type="text" class="form-control" required placeholder="Username"></div>
+                                <div class="mb-3"><input id="login-password" type="password" class="form-control" required placeholder="Password"></div>
+                                <button type="submit" class="btn btn-primary w-100">Sign In</button>
+                            </form>
+                            <br>
+                            <button class="btn btn-secondary w-100" mode="login" onclick="change_mode(this)">You want to create account?</button>
+                            <div id="info-error" class="alert alert-danger mt-3" style="display: none;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="app-view" style="display: none;">
+        <div class="d-flex flex-column" style="min-height: 100vh">
+            <nav class="navbar px-3">
+                <button class="btn btn-secondary py-2" id="menu-toggle">Menu | <span id="username-display"></span></button>
+                <div class="lead mx-auto" style="font-size: 1.75rem; letter-spacing: 5px;">YT TRACKER LOGS</div>
+            </nav>
+            
+            <div class="d-flex flex-grow-1" id="wrapper">
+                <div id="sidebar-wrapper">
+                    <div class="list-group list-group-flush">
+                        <a href="tracker.html" class="list-group-item list-group-item-action">📝 Tracker</a>
+                        <a href="analysis.html" class="list-group-item list-group-item-action active">📊 Analysis</a>
+                        <a href="logging.html" class="list-group-item list-group-item-action active">📜 Logging</a>
+                        <a href="javascript:void(0)" id="logout-button" class="list-group-item list-group-item-action text-danger">Logout</a>
+                    </div>
+                </div>
+                
+                <div id="body" class="flex-grow-1 p-3">
+                    <div class="card shadow-sm">
+                        <div class="card-header bg-white">
+                            <h5 class="mb-0 py-1">📋 Logging</h5>
+                        </div>
+                        <div class="card-body bg-light">
+                            <div class="table-responsive">
+                                <table class="table table-bordered table-hover align-middle">
+                                    <thead class="table-dark">
+                                        <tr>
+                                            <th style="width: 3%">STT</th>
+                                            <th style="width: 62%">Tiêu đề Video</th>
+                                            <th style="width: 10%">Hành động</th>
+                                            <th style="width: 15%">Thời gian ghi nhận</th>
+                                            <th style="width: 10%" class="text-center">Thao tác</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="log-tbody">
+                                        <tr>
+                                            <td colspan="5" class="text-center text-muted py-4">Đang tải dữ liệu log lịch sử...</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="text/javascript">
+        const APP_ID = '3524161b-599a-4758-a7a5-b39b763cbb91'; 
+        const DB_HISTORY = 'yt-tracker-history';
+        const DB_DATA = 'yt-tracker-data'; 
+
+        let currentUser = null;
+        let appHistory = [];
+		let appData = [];
+
+        // AUTH & INIT
+        userbase.init({ appId: APP_ID })
+            .then((session) => {
+                if (session.user) {
+                    currentUser = session.user;
+                    showApp(session.user.username);
+                } else {
+                    showAuth();
+                }
+            }).catch(() => showAuth())
+            .finally(() => document.getElementById('loading-view').style.display = 'none');
+
+        function change_mode(e) {
+            if (e.getAttribute("mode") === "login"){
+                document.getElementById('signup-form').style.display = 'block';
+                document.getElementById('login-form').style.display = 'none';
+                e.setAttribute('mode','signup');
+                document.getElementById('signup-login-title').innerHTML = 'Create Account';
+                e.innerHTML = "You want to login?";
+            } else {
+                document.getElementById('login-form').style.display = 'block';
+                document.getElementById('signup-form').style.display = 'none';
+                e.setAttribute('mode','login');
+                document.getElementById('signup-login-title').innerHTML = 'Login';
+                e.innerHTML = "You want to create account?";
+            }
+        }
+
+        document.getElementById('login-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            userbase.signIn({ username: document.getElementById('login-username').value, password: document.getElementById('login-password').value, rememberMe: 'local' })
+            .then(user => { currentUser = user; showApp(user.username); })
+            .catch(err => showError(err.message));
+        });
+
+        document.getElementById('signup-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            userbase.signUp({ username: document.getElementById('signup-username').value, password: document.getElementById('signup-password').value, rememberMe: 'local' })
+            .then(user => { currentUser = user; showApp(user.username); })
+            .catch(err => showError(err.message));
+        });
+
+        document.getElementById('logout-button').addEventListener('click', () => {
+            userbase.signOut().then(() => { currentUser = null; showAuth(); });
+        });
+
+        function showAuth() {
+            document.getElementById('auth-view').style.display = 'block';
+            document.getElementById('app-view').style.display = 'none';
+            document.getElementById('info-error').style.display = 'none';
+        }
+
+        function showError(msg) {
+            const err = document.getElementById('info-error');
+            err.textContent = msg; err.style.display = 'block';
+        }
+
+        document.getElementById('menu-toggle').addEventListener('click', () => {
+            document.getElementById('wrapper').classList.toggle('toggled');
+        });
+		
+function showApp(username) {
+    document.getElementById('auth-view').style.display = 'none';
+    document.getElementById('app-view').style.display = 'block';
+    document.getElementById('username-display').textContent = username;
+    
+    // --- THÊM ĐOẠN NÀY: Mở DB Data để có thể cập nhật trạng thái video ---
+    userbase.openDatabase({
+        databaseName: DB_DATA,
+        changeHandler: (items) => { appData = items; }
+    }).catch(e => console.error("Lỗi mở DB Data từ trang log: " + e.message));
+    // ------------------------------------------------------------------
+
+    userbase.openDatabase({ 
+        databaseName: DB_HISTORY, 
+        changeHandler: (items) => { appHistory = items; buildLogTable(); }
+    }).catch((e) => alert("Lỗi mở DB History: " + e.message));
+}
+
+        // RENDER LOG TABLE
+        function buildLogTable() {
+            const tbody = document.getElementById('log-tbody');
+            tbody.innerHTML = '';
+            
+            if (appHistory.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" class="text-center text-muted py-4">Không có log lịch sử nào được ghi nhận.</td></tr>`;
+                return;
+            }
+            
+            // Sắp xếp các log mới nhất lên trên đầu
+            let sortedHistory = [...appHistory].sort((a, b) => new Date(b.item.timestamp) - new Date(a.item.timestamp));
+            
+            sortedHistory.forEach((entry, index) => {
+                const item = entry.item;
+                const tr = document.createElement('tr');
+                
+                // Định dạng thời gian
+                let timeStr = item.timestamp;
+                try {
+                    const date = new Date(item.timestamp);
+                    timeStr = date.toLocaleString('vi-VN');
+                } catch(err) {}
+                
+                let actionBadge = '';
+                if (item.actionField === 'watched') actionBadge = '<span class="badge bg-success px-1 py-1">Watched (W)</span>';
+                else if (item.actionField === 'summarized') actionBadge = '<span class="badge bg-info text-dark px-1 py-1">Summarized (S)</span>';
+                else if (item.actionField === 'noted') actionBadge = '<span class="badge bg-warning text-dark px-1 py-1">Noted (N)</span>';
+
+                tr.innerHTML = `
+                    <td>${index + 1}</td>
+                    <td>
+                        <div class="fw-bold text-dark">${item.videoTitle || 'N/A'}</div>
+                        <small class="text-muted font-monospace" style="font-size: 0.75rem;">ID Video: ${item.videoId}</small>
+                    </td>
+                    <td>${actionBadge}</td>
+                    <td class="text-muted">${timeStr}</td>
+                    <td class="text-center">
+                        <button class="btn btn-sm btn-outline-danger" onclick="deleteLog('${entry.itemId}')" title="Xóa log bằng tay">
+                            🗑️ Xóa
+                        </button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        // XÓA LOG BẰNG TAY
+async function deleteLog(itemId) {
+    if(!confirm("Xóa dòng log này sẽ tự động BỎ CHECK trạng thái tương ứng của video.\nBạn có chắc chắn muốn tiếp tục?")) return;
+    
+    try {
+        // 1. Tìm thông tin chi tiết của dòng log sắp xóa để lấy videoId và actionField (watched/summarized/noted)
+        const logEntry = appHistory.find(h => h.itemId === itemId);
+        
+        if (logEntry) {
+            const { videoId, actionField } = logEntry.item;
+
+            // 2. Tìm video tương ứng trong danh sách appData vừa đồng bộ
+            const videoEntry = appData.find(d => d.item.type === 'video' && d.item.videoId === videoId);
+            
+            if (videoEntry) {
+                // 3. Tiến hành cập nhật thuộc tính trạng thái (W, s hoặc N) về false
+                let updatedItem = { ...videoEntry.item };
+                updatedItem[actionField] = false;
+
+                // Lưu thay đổi trạng thái xuống DB_DATA
+                await userbase.updateItem({ 
+                    databaseName: DB_DATA, 
+                    itemId: videoEntry.itemId, 
+                    item: updatedItem 
+                });
+            }
+        }
+
+        // 4. Cuối cùng, thực hiện xóa dòng log trong bảng lịch sử DB_HISTORY
+        await userbase.deleteItem({ databaseName: DB_HISTORY, itemId: itemId });
+        
+    } catch(e) {
+        alert("Lỗi khi thực hiện đồng bộ xóa log: " + e.message);
+    }
+}
+    </script>
+</body>
+</html>
