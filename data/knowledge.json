@@ -1,0 +1,537 @@
+{
+  "bookTitle": "Calisthenics For Dummies (2023)",
+  "authors": "Mark Lauren & Joshua Clark",
+  "topics": [
+    {
+      "id": "user-guide-beginners-and-hall",
+      "title": "Hướng dẫn Sử dụng cho Người mới & Giải thích Hệ thống Hall",
+      "shortTitle": "Hướng dẫn sử dụng",
+      "chapter": "Hướng dẫn",
+      "icon": "fas fa-compass",
+      "summary": "Lộ trình thực hành 8 bước khép kín cho người mới: Tính RMR ban đầu → TDEE ban đầu → Tìm cân nặng mục tiêu → Ước lượng Calo In → Tính Whey uống → Ước lượng bài tập → Đo lại thông số → Điều chỉnh bài tập & Calo In, kèm giải thích chi tiết mô hình Kevin Hall (NIH).",
+      "sections": [
+        {
+          "heading": "1. Tính RMR ban đầu (Năng lượng nghỉ nền)",
+          "bullets": [
+            "**RMR là gì?** Resting Metabolic Rate là lượng calo tối thiểu cơ thể tiêu thụ trong 24 giờ ở trạng thái nghỉ ngơi hoàn toàn để duy trì hoạt động sống (tim, phổi, não, nội tạng, điều hòa thân nhiệt).",
+            "**Chọn đúng công thức trong app (nút Máy tính ở mục Calo Out):**",
+            "**Mifflin-St Jeor (chưa đo InBody):** Chỉ cần giới tính, tuổi, chiều cao và cân nặng. Phù hợp nhất khi bạn mới bắt đầu và chưa biết tỷ lệ mỡ cơ thể.",
+            "**Katch-McArdle (370 + 21,6 × LBM — người mới đã đo InBody):** Tính trực tiếp theo khối lượng cơ nạc (LBM), phản ánh sát hơn tốc độ trao đổi chất thực tế của người có % mỡ cao hoặc thấp hơn trung bình.",
+            "**Cunningham (500 + 22 × LBM — người tập lâu năm):** Dành cho người đã có nền tảng cơ bắp tốt, mức chuyển hóa nghỉ cao hơn so với người ít vận động."
+          ]
+        },
+        {
+          "heading": "2. Tính TDEE ban đầu (Nền tiêu hao sinh hoạt)",
+          "bullets": [
+            "**Công thức TDEE nền:** `TDEE ban đầu = RMR × Hệ số môi trường đi làm` (chọn ở ô **Hệ số** góc phải bảng Calo Out).",
+            "**Ý nghĩa 4 mức hệ số:** **1.2** (văn phòng, ngồi nhiều) · **1.375** (đi lại nhẹ, bán hàng) · **1.55** (đứng và di chuyển nhiều) · **1.725** (lao động thể lực nặng).",
+            "**Cộng dồn Calo Out thực tế trong ngày:** `Tổng Calo Out = (RMR × Hệ số) + Calo tập kháng lực (MET) + Calo Cardio (MET)`.",
+            "**Tránh tính trùng:** Chỉ chọn hệ số phản ánh công việc và sinh hoạt thường ngày ngoài giờ tập, vì buổi tập kháng lực và cardio đã được cộng riêng ở bảng phía dưới."
+          ]
+        },
+        {
+          "heading": "3. Tìm cân nặng mục tiêu (Đo InBody, Công thức mỡ & Thời gian giảm)",
+          "bullets": [
+            "**Tại sao cần đo InBody trước?** Chiếc cân thông thường chỉ cho tổng cân nặng, không phân biệt cơ và mỡ. Đo InBody giúp xác định **% Mỡ cơ thể (Body Fat %)** và **Khối lượng cơ nạc (LBM)** — hai con số cốt lõi để đặt mục tiêu thực tế thay vì đoán mò.",
+            "**Công thức tính cân nặng mục tiêu theo % mỡ mong muốn (tab Biểu đồ & Dự đoán):** `Khối mỡ hiện tại = Cân nặng × (% Mỡ / 100)` → `LBM = Cân nặng − Khối mỡ hiện tại`. Giả định bảo toàn tối đa LBM khi giảm mỡ, **`Cân nặng đích = LBM / (1 − % Mỡ mong muốn / 100)`** và lượng mỡ cần giảm = `Cân nặng hiện tại − Cân nặng đích`.",
+            "**Công thức tính thời gian giảm cân:** Tốc độ khuyến nghị an toàn là **0,5% – 1,0% cân nặng/tuần** (mức cân bằng **0,75%/tuần**, giữ cơ tối đa **0,5%/tuần**). Thời gian ước tính khoảng `Số tuần ≈ Tổng % cân nặng cần giảm / Tốc độ giảm (%/tuần)` và nên chia thành từng chặng **5% – 10% cân nặng**.",
+            "**Tại sao bắt buộc phải có khoảng thời gian giảm đó (không nên ép nhanh hơn)?** Thứ nhất, mô mỡ có giới hạn sinh học về lượng năng lượng giải phóng mỗi ngày — thâm hụt quá sâu (>25% TDEE hoặc >1% cân nặng/tuần) sẽ buộc cơ thể **phá hủy cơ bắp (LBM)** để bù năng lượng, làm sụt RMR và tạo vóc dáng nhão. Thứ hai, ép cân quá gấp kích hoạt **thích nghi chuyển hóa mạnh** (giảm leptin, tăng đói ghrelin, sụt vận động vô thức NEAT), dẫn đến sớm chững cân và tăng cân dội ngược (yo-yo)."
+          ]
+        },
+        {
+          "heading": "4. Ước lượng Calo In (Thiết lập mức ăn hằng ngày)",
+          "bullets": [
+            "**Chọn biên độ Calo In theo mục tiêu (xem khung đánh giá cuối tab Tính Calo):** **Giảm mỡ (Cut):** thâm hụt **−10% đến −25% TDEE** (người mới nên khởi đầu ở −10% đến −15%) · **Duy trì / Recomp:** quanh **−10% đến +5% TDEE** · **Tăng cơ (Bulk sạch):** thặng dư **+5% đến +15% TDEE**.",
+            "**Ưu tiên Protein trước tiên:** Mục tiêu **1,6 – 2,0 g/kg cân nặng/ngày** (tối thiểu 1,2 g/kg, khung thực hành 50–175 g/ngày) để bảo vệ cơ khi giảm mỡ hoặc làm nguyên liệu xây cơ khi tăng cơ.",
+            "**Cân đối Chất béo & Tinh bột:** Giữ **Chất béo (Lipid) ở mức 25–35% tổng calo** để ổn định nội tiết tố và hấp thu vitamin; phần calo còn lại dành cho **Tinh bột (Carb)** làm nhiên liệu tập luyện (ưu tiên GI thấp/trung bình, chỉ dùng GI cao sát sau buổi tập).",
+            "**Nhập thực phẩm hằng ngày:** Ghi các bữa ăn vào bảng **Calo In** và dùng nút bánh răng để lưu sẵn các món ăn quen thuộc theo đơn vị cá nhân (bát, đĩa, hộp...)."
+          ]
+        },
+        {
+          "heading": "5. Tính lượng Whey uống (Bù đạm thông minh)",
+          "bullets": [
+            "**Đúng vai trò của Whey:** Whey là nguồn đạm hấp thu nhanh dùng để **lấp phần Protein còn thiếu** sau các bữa ăn tự nhiên (thịt, cá, trứng, sữa, đậu), không cần uống thừa nếu đồ ăn đã đủ đạm.",
+            "**Cách tính nhanh trong app:** Sau khi nhập đồ ăn cả ngày vào **Calo In**, bấm nút **Máy xay (Tính Whey)** ở góc phải bảng → chọn mức đạm mục tiêu (`1,2 / 1,6 / 2,0 g/kg`) và loại Whey đang dùng → app tự tính `Đạm còn thiếu = Mục tiêu − Đã nạp`, quy đổi ra số muỗng (làm tròn 0,5 muỗng) và thêm thẳng vào bảng Calo In.",
+            "**Thời điểm tối ưu:** Uống trong **cửa sổ 45 phút sau tập** (có thể kèm tinh bột hấp thu nhanh, hạn chế chất béo lúc này) để tối ưu tốc độ sửa chữa sợi cơ, hoặc dùng làm bữa phụ khi bận rộn."
+          ]
+        },
+        {
+          "heading": "6. Ước lượng bài tập — Sự khéo léo để giữ cơ hay tăng cơ",
+          "bullets": [
+            "**Bản chất tín hiệu cơ học:** Tập kháng lực (tạ hoặc Calisthenics trọng lượng cơ thể) tạo lực căng cơ học (*Mechanical Tension*) báo cho cơ thể rằng cơ bắp là mô thiết yếu — khi thiếu calo cơ thể sẽ giữ cơ và ưu tiên đốt mỡ; khi đủ calo cơ thể sẽ xây thêm sợi cơ mới.",
+            "**Giữ cơ hay tăng cơ phụ thuộc vào 4 yếu tố cốt lõi:**",
+            "**(1) Cường độ & Độ gần ngưỡng mỏi (Intensity / RIR):** Dù giữ cơ hay tăng cơ, mỗi hiệp làm việc đều cần đủ thử thách (**còn dư 1–3 rep — RIR 1–3** trước khi mất chuẩn kỹ thuật). Tập quá nhẹ dù lặp nhiều lần vẫn không đủ tín hiệu bảo vệ cơ.",
+            "**(2) Khối lượng tập (Volume = Hiệp × Rep × Độ khó):** Để **giữ cơ** khi đang cắt calo sâu, chỉ cần khoảng **1/3 – 1/2 khối lượng bình thường** (~4–8 hiệp chất lượng/nhóm cơ/tuần) nhưng **phải giữ nguyên độ khó bài tập / mức tạ** (nếu mệt hãy giảm số hiệp, đừng hạ độ khó). Để **tăng cơ**, cần khối lượng cao hơn (**10–20 hiệp/nhóm cơ/tuần**) kết hợp **Tăng tiến quá tải (Progressive Overload)** mỗi tuần.",
+            "**(3) Tần suất & Phục hồi:** Kích thích mỗi nhóm cơ **2 lần/tuần** (lịch Full-body 3 buổi hoặc Upper/Lower 4 buổi) kèm ngủ đủ 7–8 tiếng; tập dồn quá nặng khi đang thâm hụt calo sẽ vượt khả năng phục hồi và gây mất cơ.",
+            "**(4) Điều phối Kháng lực vs Cardio:** Kháng lực là trụ cột giữ/tăng cơ; Cardio chỉ là công cụ phụ hỗ trợ tăng Calo Out và tim mạch. Tránh tập Cardio cường độ cao kéo dài sát buổi kháng lực để hạn chế hiệu ứng cản trở đồng hóa (*Interference Effect*). Nhập bài tập vào bảng **Calo Out** và điều chỉnh thời gian tập thực tế khi cần."
+          ]
+        },
+        {
+          "heading": "7. Đo lại thông số định kỳ (Vòng phản hồi dữ liệu)",
+          "bullets": [
+            "**Cân nặng theo trung bình tuần:** Cân 3–7 lần/tuần vào buổi sáng sau vệ sinh, chưa ăn uống rồi lấy trung bình tuần. Không vội thay đổi chế độ chỉ vì cân nhảy ±0,5–1 kg trong một ngày (thường do nước, muối, glycogen hoặc giờ ngủ).",
+            "**Số đo vòng cơ thể (2 tuần/lần):** Ghi vòng eo, hông, ngực, tay, đùi vào nút **Track** trong tab **Lịch tập & Calo**; vòng eo là chỉ báo giảm mỡ nhạy và trung thực nhất.",
+            "**Đo lại InBody (4–6 tuần/lần):** Đo ở cùng khung giờ và điều kiện nhịn ăn/uống nước giống lần đầu để đối chiếu xu hướng **LBM** và **% Mỡ** trên tab **Biểu đồ & Dự đoán**.",
+            "**Nhật ký hiệu suất tập:** Kiểm tra lại lịch sử rep, hiệp và biến thể bài tập trên Lịch tập để biết sức mạnh đang tăng, đứng yên hay sụt giảm."
+          ]
+        },
+        {
+          "heading": "8. Thay đổi bài tập & Calo In — Cân bằng Giảm mỡ và Tăng cơ",
+          "bullets": [
+            "**Dấu hiệu đang GIẢM MỠ đúng hướng:** Vòng eo thu nhỏ dần, quần áo rộng vùng bụng/hông; cân nặng trung bình tuần giảm đều **0,5% – 1,0%/tuần** (hoặc cân giữ nguyên nhưng % Mỡ InBody giảm) trong khi **sức mạnh tập luyện vẫn được giữ vững**.",
+            "**Dấu hiệu đang TĂNG CƠ đúng hướng:** **Hiệu suất tập tăng tiến rõ rệt** qua 2–4 tuần (tăng rep, kiểm soát chậm chắc hơn hoặc lên biến thể bài khó hơn); khối cơ nạc (LBM) và số đo vai/ngực/tay/đùi tăng trong khi vòng eo đứng yên hoặc tăng rất chậm; cơ căng đầy và phục hồi tốt.",
+            "**Dấu hiệu cảnh báo cần chỉnh ngay:** Nếu sức mạnh tụt liên tiếp 2 tuần, mệt mỏi kéo dài, ngủ kém hoặc cân tụt >1,2%/tuần → dấu hiệu **quá tải / nguy cơ mất cơ**, hãy **tăng +100–200 kcal** (ưu tiên Carb & Protein) hoặc giảm tải (Deload) 1 tuần. Nếu cân trung bình và vòng eo **đứng im >2–3 tuần** → kiểm tra lại sai số đếm calo, sau đó giảm **−100–150 kcal** (từ Carb/Lipid, giữ nguyên Protein) hoặc thêm 15–20 phút đi bộ/Cardio nhẹ (2–3 buổi/tuần). Nếu đang tăng cơ mà vòng eo tăng nhanh hơn sức mạnh → cắt bớt **−150–200 kcal**, thu hẹp thặng dư về +5%..+10% TDEE.",
+            "**Sự khéo léo điều chỉnh theo nhu cầu bản thân:** **Muốn ưu tiên giảm mỡ tối đa:** giữ thâm hụt −15%..−20% TDEE, Protein cao (1,8–2,0 g/kg), giữ độ khó bài tập cao nhưng cắt bớt số hiệp thừa, thêm Cardio nhẹ (Zone 2/đi bộ nhanh). **Muốn vừa giảm mỡ vừa tăng cơ (Recomp — rất hợp người mới):** thâm hụt rất nhẹ (−5%..−10% TDEE hoặc quanh TDEE), Protein cao, đặt tăng tiến bài tập kháng lực làm trọng tâm. **Muốn ưu tiên tăng cơ tối đa:** thặng dư nhẹ (+5%..+12% TDEE), tăng dần khối lượng bài tập kháng lực theo chu kỳ 4–6 tuần và giữ Cardio ở mức tối thiểu."
+          ]
+        },
+        {
+          "heading": "9. Giải thích Hệ thống Kevin Hall (NIH Body Weight Planner)",
+          "bullets": [
+            "**Lịch sử hình thành:** Do **Tiến sĩ Kevin D. Hall** và nhóm nghiên cứu tại **Viện Quốc gia về Bệnh Tiểu đường, Tiêu hóa và Thận (NIDDK — Viện Y tế Quốc gia Hoa Kỳ, NIH)** xây dựng và công bố trên tạp chí y khoa **The Lancet (2011)**. Mô hình ra đời nhằm thay thế quy tắc cũ sai lệch *\"3.500 kcal = 1 pound (~7.700 kcal = 1 kg) mỡ\"* vốn giả định cân nặng giảm tuyến tính mãi mãi mà bỏ qua phản ứng thích nghi của cơ thể sống.",
+            "**Cách tính (Cơ chế toán học động):** Hệ thống giải **hệ phương trình vi phân theo từng ngày**, chia cơ thể thành các ngăn sinh học thực tế: **Khối mỡ (FM)**, **Khối không mỡ (FFM)**, **Glycogen + nước liên kết** và **Nước ngoại bào (ECW — chịu tác động trực tiếp bởi % Carb và lượng Muối/Sodium)**. Mô hình áp dụng **Định luật Forbes** để phân bổ tỷ lệ mất mỡ so với khối nạc theo lượng mỡ nền, đồng thời tự động cập nhật **Tổng tiêu hao năng lượng (TEE)** mỗi ngày (gồm thay đổi RMR theo cân nặng, hiệu ứng nhiệt thực phẩm TEF, thích nghi chuyển hóa và chi phí vận động PAL) để tính ra mức calo đạt cân đích lẫn mức calo duy trì lâu dài.",
+            "**Ưu điểm nổi bật:** Dự báo sát thực tế **đường cong giảm cân phi tuyến tính** (nhanh giai đoạn đầu do giảm nước/glycogen và TDEE cao, chậm dần về sau khi cơ thể nhẹ hơn và trao đổi chất thích nghi); mô phỏng được dao động nước theo Carb và Natri; có **dải sai số (±5% đến ±20%)** và tính chính xác lượng calo cần ăn để **giữ cân sau khi giảm**.",
+            "**Nhược điểm & Giới hạn cần lưu ý:** Được hiệu chuẩn trên **số liệu trung bình quần thể**, nên từng cá nhân vẫn có sai lệch do di truyền, hormone, giấc ngủ, stress và thay đổi vận động vô thức (NEAT). Mô hình **không tách riêng hiệu ứng tăng cơ mạnh do tập kháng lực nặng** (nếu tập sức mạnh chuẩn và ăn đủ đạm, tỷ lệ giữ/tăng cơ thực tế của bạn sẽ tốt hơn đường dự đoán mặc định). Cuối cùng, kết quả phụ thuộc chặt vào độ chính xác của đầu vào (PAL, % Mỡ, RMR, Calo ăn thực tế) — nên luôn dùng Hall làm **la bàn dự phóng ban đầu**, rồi hiệu chỉnh theo số đo thực tế sau mỗi 2–4 tuần."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "philosophy-8-abilities",
+      "title": "Quan điểm Calisthenics & 8 Năng lực Thể chất",
+      "shortTitle": "Quan điểm & 8 Năng lực",
+      "chapter": "Chương 1",
+      "icon": "fas fa-dumbbell",
+      "summary": "Triết lý dùng chính cơ thể làm dụng cụ tập luyện tối tân để xây dựng 8 năng lực thể chất toàn diện, cải thiện trao đổi chất và chăm sóc 'ngôi nhà' cơ thể chỉ với chưa đến 1% quỹ thời gian mỗi tuần.",
+      "sections": [
+        {
+          "heading": "Tư tưởng cốt lõi & Dụng cụ tối tân nhất",
+          "bullets": [
+            "**Cơ thể là cỗ máy hoàn hảo:** Calisthenics sử dụng chính trọng lượng cơ thể để rèn luyện, không phụ thuộc máy móc hay phòng gym và luôn sẵn sàng đồng hành ở mọi lúc, mọi nơi.",
+            "**Chất lượng trên khối lượng:** Thước đo năng lực không nằm ở mức tạ nâng được mà ở mức độ chuẩn xác khi thực hiện từng động tác và sự thẳng hàng lý tưởng của khớp.",
+            "**Hình thức đi theo chức năng:** Thực hiện động tác chuẩn xác quyết định kỹ năng vận động, từ đó tự nhiên kiến tạo nên vóc dáng săn chắc, cân đối và cuốn hút.",
+            "**Liều lượng thời gian tối thiểu:** Một chương trình hiệu quả trọn đời chỉ cần 20–30 phút mỗi ngày, 4–5 buổi mỗi tuần (chiếm chưa đến 1% quỹ thời gian hàng tuần) kết hợp dinh dưỡng cơ bản."
+          ]
+        },
+        {
+          "heading": "8 ưu thế vượt trội của Calisthenics",
+          "bullets": [
+            "**Tiết kiệm thời gian và chi phí:** Tránh được quy trình di chuyển, gửi xe, thay đồ (vốn ngốn tới 1,5 giờ mỗi buổi hoặc 4,5 giờ/tuần cho 3 buổi phòng gym) cũng như phí hội viên hay máy móc đắt tiền.",
+            "**Linh hoạt không gian và thời gian 24/7:** Chỉ cần khoảng trống vừa đủ nằm xuống tại nhà, văn phòng, công viên hay phòng khách sạn, không bị giới hạn giờ mở cửa.",
+            "**Xóa bỏ rào cản tâm lý:** Tập ở không gian riêng tư giúp tránh cảm giác ngại ngùng trước ánh nhìn ở phòng gym và thoải mái chọn trang phục hoặc âm nhạc yêu thích.",
+            "**An toàn và không ngừng tiến bộ:** Chuyển động tự nhiên ít lực va đập giúp giảm chấn thương khớp, đồng thời hàng loạt biến thể bài tập luôn tạo kích thích mới cho cơ bắp phát triển."
+          ]
+        },
+        {
+          "heading": "Lợi ích sinh lý, trao đổi chất & phòng chống lão hóa",
+          "bullets": [
+            "**Sức mạnh khối thống nhất:** Khác với máy tập cô lập cơ và ngồi ghế, bài tập trọng lượng cơ thể huy động đồng bộ toàn thân từ cổ đến ngón chân và kích hoạt mạnh mẽ các cơ ổn định.",
+            "**Đốt mỡ ngay cả khi nghỉ ngơi:** Cơ bắp là mô tiêu tốn nhiều năng lượng nhất; cơ thể cần khoảng 10 calo/ngày để duy trì 1 pound (0,45 kg) cơ, nên tăng 5 pound (2,3 kg) cơ giúp đốt thêm khoảng 1.500 calo/tháng (tương đương 5 pound mỡ/năm).",
+            "**Đảo ngược suy giảm trao đổi chất do tuổi tác:** Từ tuổi 30 trở đi, mất cơ khiến tốc độ trao đổi chất giảm và người trưởng thành trung bình tăng khoảng 2,2 pound (1 kg) mỗi năm; tập sức mạnh giúp lấy lại khối cơ và tốc độ đốt năng lượng thời thanh xuân.",
+            "**Bảo vệ khớp dài lâu:** Tránh được chấn thương tích lũy do lực va đập lặp lại ở một số môn aerobic nặng như chạy bộ hay nhảy aerobic, giữ khả năng vận động bền bỉ khi về già."
+          ]
+        },
+        {
+          "heading": "8 năng lực thể chất định nghĩa thể lực toàn diện",
+          "bullets": [
+            "**Sức mạnh cơ bắp:** Khả năng phát ra lực tối đa qua một quãng đường trong một lần lặp duy nhất (thể hiện qua độ khó của bài tập chinh phục được).",
+            "**Sức mạnh bùng nổ (Công suất):** Lượng lực tạo ra trong một đơn vị thời gian (Công suất = Công / Thời gian), tức khả năng thực hiện động tác khó với tốc độ nhanh.",
+            "**Sức bền cơ bắp & Sức bền tim mạch:** Sức bền cơ bắp là thời gian duy trì một lực nhất định; sức bền tim mạch là khả năng cung cấp oxy cho cơ hoạt động trong vận động kéo dài.",
+            "**Tốc độ & Khả năng phối hợp vận động:** Tốc độ là năng lực lặp lại nhanh một động tác hoặc chuỗi động tác; phối hợp vận động là khả năng hòa quyện nhiều chuyển động riêng lẻ thành một động tác liền mạch, đúng nhịp.",
+            "**Khả năng giữ thăng bằng & Độ dẻo dai:** Giữ thăng bằng là kiểm soát trọng tâm cơ thể; độ dẻo dai là phạm vi chuyển động của khớp."
+          ]
+        },
+        {
+          "heading": "Tận dụng vật dụng tại nhà & trang phục tập luyện",
+          "bullets": [
+            "**Vật dụng kháng lực sẵn có:** Dùng ba lô nhét sách/đá/chai nước (chịu được từ 60 lb / ~27 kg trở lên) hoặc xô nước 5 gallon (~40 lb / 18 kg) thay tạ đơn và tăng tải khi tập squat, nhón bắp chân.",
+            "**Điểm tựa và bề mặt hỗ trợ:** Tận dụng khăn tắm, thân cây, cột trụ, bàn, ghế và xà đơn gắn cửa để mở rộng góc kéo hoặc chống đẩy; dùng máy quay video tự ghi hình để chỉnh sửa tư thế.",
+            "**Bề mặt bất ổn và dây kháng lực:** Bóng Bosu, bóng rổ, gối hoặc dây kháng lực treo buộc cơ vùng lõi và cơ ổn định làm việc nhiều hơn; dây kháng lực đàn hồi êm ái cho khớp hơn tạ sắt.",
+            "**Chân trần hoặc giày đế tối giản:** Tập luyện không va đập mạnh nên ưu tiên đi chân trần hoặc giày vải đế mỏng để các cơ bàn chân, cổ chân và bắp chân tự ổn định thay vì phụ thuộc vào lót giày dày mềm."
+          ]
+        },
+        {
+          "heading": "Triết lý 'Cơ thể là ngôi nhà của chính bạn'",
+          "bullets": [
+            "**Tài sản vật chất quan trọng nhất:** Cơ thể là ngôi nhà duy nhất mà tâm trí và tâm hồn bạn trú ngụ suốt đời; lựa chọn chăm sóc hay mặc kệ thời gian bào mòn hoàn toàn thuộc về bạn.",
+            "**Lợi ích toàn diện cả thể chất lẫn tinh thần:** Tập luyện đều đặn không chỉ kiểm soát vóc dáng mà còn giúp đầu óc minh mẫn, giảm trầm cảm, lo âu, bồn chồn, căng thẳng và duy trì sự độc lập vận động khi lớn tuổi.",
+            "**Chủ động nắm quyền quyết định:** Chỉ duy nhất bạn quyết định cách đối xử với cơ thể mình, bắt đầu từ bước đầu tiên và không để những lời biện minh đánh cắp hành trình hướng tới sức khỏe."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "movement-performance-pyramid",
+      "title": "Thể lực chức năng, Động học & Kim tự tháp Hiệu suất",
+      "shortTitle": "Động học & Kim tự tháp",
+      "chapter": "Chương 2",
+      "icon": "fas fa-sitemap",
+      "summary": "Giải mã bản chất thể lực chức năng qua khả năng di chuyển (locomotion), mô hình tòa tháp thẳng hàng, nguyên lý phân bổ tải trọng, kim tự tháp hiệu suất và sự kết hợp giữa chú tâm, hơi thở với chất lượng kỹ thuật.",
+      "sections": [
+        {
+          "heading": "Thể lực chức năng & Khả năng di chuyển (Locomotion)",
+          "bullets": [
+            "**Thể lực đồng nghĩa với chức năng:** Một cơ thể giàu năng lực vận động, làm chủ bản thân và môi trường sống cũng chính là cơ thể đẹp và khỏe mạnh nhất.",
+            "**Locomotion là kỹ năng tối thượng:** Khả năng đưa cơ thể từ nơi này đến nơi khác (bước đi, chạy, leo trèo, ném, đứng dậy...) là kỹ năng con người dùng nhiều nhất, quyết định trực tiếp chất lượng sống và thường suy giảm đầu tiên khi về già.",
+            "**Chiến lược tối giản khả năng di chuyển:** Công bố năm 2018 tại Zurich, công thức cốt lõi để đạt thể lực đỉnh cao là phối hợp di chuyển hông và vai quanh một cột sống trung lập để tạo ra sự chuyển trọng tâm sang hai bên."
+          ]
+        },
+        {
+          "heading": "Tòa tháp cơ thể, sự thẳng hàng & ổn định cột sống",
+          "bullets": [
+            "**Cơ thể như tòa tháp dây cáp:** Hệ xương xếp dọc được giữ thẳng nhờ hệ cơ gân neo giữ; chỉ một 'sợi cáp' chùng hoặc lệch nhịp sẽ làm tư thế xiêu vẹo và khiến não phát tín hiệu đau ở gối, hông, lưng, cổ hoặc vai.",
+            "**Sự thẳng hàng lý tưởng của khớp:** Tư thế và vị trí khớp ở chính giữa phạm vi chuyển động (trung lập) là trạng thái an toàn và chủ động nhất vì nằm xa giới hạn chấn thương cực đại theo mọi hướng.",
+            "**Trình tự rèn luyện ba bước:** Trước hết dùng bài tập sàn để ổn định cột sống, kế tiếp rèn cử động tay chân quanh cột sống ổn định đó, rồi mới ghép nối vào các bài tập ở tư thế đứng.",
+            "**Cân bằng động qua chuyển trọng tâm:** Thăng bằng thực tế không phải đứng im ở tư thế tĩnh kỳ quặc mà là kiểm soát nhịp nhàng sự chuyển trọng tâm sang hai bên trong mọi hoạt động đời thường."
+          ]
+        },
+        {
+          "heading": "Chuyển động tự nhiên, Mobility, Stability & Phân bổ tải trọng",
+          "bullets": [
+            "**Mô phỏng lộ trình phát triển tự nhiên:** Chuỗi chuyển tiếp từ nằm ngửa, lật nghiêng, nằm sấp, bò, quỳ, ngồi đến đứng là bộ kỹ năng vận động đầu tiên của đời người và cần được duy trì suốt đời.",
+            "**Độ linh hoạt khớp (Mobility) trước sức mạnh cục bộ:** Ưu tiên khả năng đưa cơ thể vào đúng vị trí (mobility) trước khi theo đuổi sức mạnh đơn lẻ ở một vùng cơ cứng đơ.",
+            "**Độ ổn định (Stability) giữ vững cấu trúc:** Độ ổn định là khả năng giữ nguyên tư thế thẳng hàng lý tưởng ngay cả khi chịu lực tác động ngược lại.",
+            "**Hấp thụ và phân bổ tải trọng (Load Sharing):** Lực tác động (như trọng lực 24/7 hay lực tập luyện) chỉ an toàn khi được dàn trải đồng đều khắp các bộ phận như một đội năm người cùng khiêng khúc gỗ, tránh dồn áp lực quá mức vào một khớp."
+          ]
+        },
+        {
+          "heading": "Kim tự tháp hiệu suất & Nguyên tắc sống không đau nhức",
+          "bullets": [
+            "**Nền móng rộng tạo đỉnh cao vững chắc:** Chiều cao kim tự tháp hiệu suất phụ thuộc vào độ kiên cố của các kỹ năng nền tảng như giữ tư thế đẹp, di chuyển tay chân quanh cột sống trung lập và đứng lên ngồi xuống từ mặt đất.",
+            "**Phòng tránh suy giảm do tuổi tác:** Lão hóa là tất yếu nhưng mất khả năng vận động và đau nhức mạn tính hoàn toàn có thể phòng tránh bằng cách rèn lại các chuyển động nền tảng ngay cả ở tuổi xế chiều.",
+            "**Bài tập chức năng bảo vệ khớp:** Máy tập phòng gym loại bỏ yếu tố phối hợp vận động tự nhiên dễ tạo khuôn mẫu sai lệch; ngược lại, bài tập sàn và bài chức năng bao quát đủ cử động hông, cột sống, vai giúp xóa bỏ mất cân bằng cơ.",
+            "**Căn chỉnh bàn chân, gối và liều lượng giảm đau:** Luôn đặt hai bàn chân song song (đường từ giữa gót tới giữa 5 ngón chân song song nhau) và đầu gối hướng cùng mũi chân; khi đang đau nhức, tập 4–8 lần lặp mỗi bài sàn một lần/tuần rồi tăng dần lên 2 hiệp giúp cải thiện rõ rệt cơn đau gối, hông, lưng dưới, cổ và vai."
+          ]
+        },
+        {
+          "heading": "Thuật ngữ nền tảng & Cơ chế phục hồi",
+          "bullets": [
+            "**Cấu trúc hệ thống tập luyện:** Số lần lặp (Reps) ghép thành Hiệp tập (Sets, thường 5–15 lần lặp), xen giữa bởi Thời gian nghỉ (Rests) tạo thành Buổi tập (Workouts) và nối tiếp qua nhiều tuần thành Chu kỳ tập luyện (Cycles).",
+            "**Phát triển trong lúc nghỉ ngơi:** Cơ bắp không khỏe lên trong lúc tập mà khỏe lên và hỗ trợ đốt mỡ mạnh mẽ nhất khi nghỉ ngơi; cần ngủ đủ giấc và vận động nhẹ nhàng vào ngày nghỉ để thúc đẩy hồi phục.",
+            "**Tránh ôm đồm quá tải:** Giữ lịch trình tinh gọn và biết thả lỏng hợp lý đúng như triết lý Muay Thái 'Các nhà vô địch đều lười biếng', giúp cơ thể có đủ không gian tái tạo sức mạnh."
+          ]
+        },
+        {
+          "heading": "Chú tâm, Hơi thở & Triết lý chất lượng thực hiện",
+          "bullets": [
+            "**Chú tâm cảm nhận cơ thể:** Tương tự thiền định, người tập cần lắng nghe vị trí tay chân trong không gian và phản ứng của khớp dưới áp lực để tối ưu kỹ thuật.",
+            "**Đồng bộ nhịp thở theo pha chuyển động:** Hít vào ở pha hạ người (pha âm) và thở ra ở pha đẩy lên (pha dương) để giữ nhịp điệu ổn định cho từng lần lặp.",
+            "**Chỉ giỏi đúng thứ bạn luyện tập:** Kinh nghiệm thi đấu Muay Thái và huấn luyện Đặc nhiệm (bơi ngầm 133 m nhưng vẫn hụt hơi khi hành quân mang ba lô 60 lb / ~27 kg vì chưa từng tập mang vác) chứng minh sức mạnh phòng gym tách rời không tự chuyển hóa thành hiệu suất thực tế.",
+            "**Làm chủ nền tảng thay vì chạy theo số lượng:** Thà thực hiện chuẩn xác vài động tác cơ bản còn hơn làm hàng loạt lần lặp sai tư thế; tách lọc và làm chủ những yếu tố cốt lõi nhất giúp cơ thể sẵn sàng cho mọi tình huống cuộc sống."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "goals-mindset-motivation",
+      "title": "Đặt mục tiêu, Tư duy & Duy trì Động lực",
+      "shortTitle": "Mục tiêu & Động lực",
+      "chapter": "Chương 3",
+      "icon": "fas fa-bullseye",
+      "summary": "Hướng dẫn xác định mục tiêu định lượng rõ ràng, giải thích vì sao cần bỏ qua chiếc cân để theo dõi thành phần cơ thể, gạt bỏ cái tôi để tập đúng kỹ thuật và chiến lược vượt qua trở ngại lẫn lời bào chữa.",
+      "sections": [
+        {
+          "heading": "Đánh giá bản thân & Thiết lập mục tiêu cụ thể",
+          "bullets": [
+            "**Xác định điểm xuất phát và đích đến đời thực:** Chọn 1–3 mục tiêu thiết thực gắn với chất lượng sống như nhấc hành lý nhẹ nhàng, bế cháu hoặc đi bộ/chạy 1 dặm (~1,6 km) không hụt hơi.",
+            "**Ưu tiên nhận thức kỹ năng cốt lõi:** Mục tiêu hàng đầu là trau dồi sự chú tâm vào hơi thở, tư thế, siết/thả lỏng cơ, vị trí khớp tự nhiên, tập luyện – phục hồi và tính đều đặn.",
+            "**Nguyên tắc mục tiêu đo lường và có thời hạn:** Mọi mục tiêu cần trả lời rõ hai câu hỏi: tăng/giảm/làm được bao nhiêu và trong mốc thời gian nào (ví dụ bỏ đồ uống có đường trong 1 tuần, tập chuẩn bài sàn trước sinh nhật).",
+            "**Viết mục tiêu ra giấy:** Cụ thể hóa bằng văn bản giúp mục tiêu trở nên hữu hình và gia tăng đáng kể tỷ lệ hoàn thành."
+          ]
+        },
+        {
+          "heading": "Vì sao nên tránh xa chiếc cân",
+          "bullets": [
+            "**Thành phần cơ thể quan trọng hơn tổng cân nặng:** Cơ bắp nặng hơn mỡ và 1 pound cơ chỉ chiếm khoảng một nửa thể tích của 1 pound mỡ, nên khi vừa giảm mỡ vừa tăng cơ, chiếc cân chỉ hiển thị phần chênh lệch.",
+            "**Bài học từ sự thay đổi tỷ lệ cơ – mỡ:** Giảm 6 lb mỡ và tăng 3 lb cơ giúp giảm tới 5% mỡ cơ thể (từ 25% xuống 20%) dù cân chỉ giảm 3 lb; hoặc giảm 12 lb mỡ và tăng 3 lb cơ chỉ làm cân giảm 9 lb nhưng đã thúc đẩy mạnh mẽ trao đổi chất.",
+            "**Nhịp độ thích nghi theo thời gian:** Tốc độ tăng cân do cơ bắp chậm lại sau 3 tháng đầu tập sức mạnh, trong khi tốc độ đốt mỡ tăng dần và bền vững hơn so với việc ép cân làm mất cơ.",
+            "**Thước đo tiến bộ đáng tin cậy:** Hãy đánh giá thành quả qua độ vừa vặn của quần áo, đường nét phom dáng săn gọn hơn và nguồn năng lượng tinh thần sảng khoái sau mỗi buổi tập."
+          ]
+        },
+        {
+          "heading": "Gạt bỏ cái tôi & Bắt đầu từng bước nhỏ",
+          "bullets": [
+            "**Công thức vàng Kỹ thuật chuẩn = Hình thể đẹp (Form = Physique):** Không chạy theo số lần lặp nhiều hay động tác nâng cao khi thiếu nền tảng; luôn ưu tiên vươn dài, thẳng hàng khớp, trọn biên độ và thở nhịp nhàng.",
+            "**Khởi đầu nhẹ nhàng để tránh quá sức:** Sai lầm phổ biến nhất của người mới là tập quá nặng dẫn đến đau nhức hoặc chấn thương; chỉ một buổi nhẹ 10 phút trên sàn phòng khách đã đủ khởi động tiến trình.",
+            "**Phân biệt cảm giác khó với đau nhói:** Tập luyện có thể nặng và thử thách, nhưng phải dừng ngay nếu xuất hiện cơn đau nhói; cơ bắp chỉ nên hơi ê ẩm và hồi phục hoàn toàn sau 24–48 giờ."
+          ]
+        },
+        {
+          "heading": "Cơ chế tìm kiếm và duy trì động lực",
+          "bullets": [
+            "**Vòng tròn tích cực:** Giai đoạn đầu cần kỷ luật tự nhắc nhở, nhưng khi thói quen hình thành và kết quả xuất hiện, thành công sẽ tự sản sinh thêm động lực bền vững.",
+            "**Tuyên bố lịch tập thành tiếng:** Vào đầu tuần (như sáng thứ Hai), hãy nói thành tiếng cụ thể các ngày mình sẽ tập (ví dụ thứ Hai, Tư, Sáu) để tăng cam kết hành động.",
+            "**Phần thưởng lớn, chi phí nhỏ:** Hoàn thành trọn một buổi tập chỉ trong thời gian tương đương quãng đường đi phòng gym mang lại 'cổ tức' tinh thần lớn nhờ giải phóng endorphin và xua tan căng thẳng.",
+            "**Tự chủ hoàn toàn hành trình tập luyện:** Có bạn tập giúp vui hơn nhưng không được phụ thuộc vào họ; chỉ chính bạn mới cảm nhận được cơ thể mình và tự rèn giũa thành công lâu dài."
+          ]
+        },
+        {
+          "heading": "Vượt qua trở ngại & Đối mặt với lời bào chữa",
+          "bullets": [
+            "**Xử lý chấn thương và lịch trình bận rộn:** Tham khảo bác sĩ khi có chấn thương, chọn bài tập nhẹ mang tính phục hồi rồi tăng dần; khi cuộc sống quá bận hoặc căng thẳng cao, duy trì 2–3 buổi ngắn/tuần để giữ nền tảng và tránh tập quá nặng vì tập luyện cũng là một dạng stress.",
+            "**Quay lại đường đua không tội lỗi:** Nếu lỡ gián đoạn, hãy bao dung với bản thân và bắt đầu lại ngay từ điểm dừng để biến chiến thắng thành thói quen.",
+            "**Đối diện danh sách lời bào chữa:** Liệt kê mục tiêu và các cái cớ quen thuộc ('không có thời gian', 'quá mệt', 'tuần sau sẽ tập'...) cạnh nhau; nhượng bộ lời bào chữa sẽ làm mất đi hàng loạt lợi ích từ 20–30 phút x 4 buổi/tuần như ngủ ngon hơn, giảm lo âu, tăng mật độ xương và ngừa bệnh tim mạch, béo phì.",
+            "**Ấn định lịch hẹn bất khả xâm phạm:** Chọn một khung giờ cố định trong ngày, tắt điện thoại và xem đó là thời gian thiêng liêng dành riêng cho sức khỏe của bản thân (cũng như để chăm lo cho người thân tốt hơn)."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "movement-group-principles",
+      "title": "Nguyên tắc Lý thuyết Cốt lõi theo Nhóm Vận động",
+      "shortTitle": "Nguyên lý Nhóm Vận động",
+      "chapter": "Chương 4–10",
+      "icon": "fas fa-cogs",
+      "summary": "Tổng hợp các nguyên tắc cơ sinh học, tư thế và kiểm soát chuyển động nền tảng đứng sau bảy nhóm bài tập cốt lõi từ sàn nhà, chuyển đổi tư thế, vùng lõi, thân dưới, đẩy, kéo đến độ linh hoạt khớp.",
+      "sections": [
+        {
+          "heading": "Chương 4 — Bài tập trên sàn (Nền tảng khớp & tư thế)",
+          "bullets": [
+            "**Giới hạn sức mạnh nằm ở khớp:** Không ai mạnh hơn chính các khớp của mình; rèn luyện toàn diện chức năng khớp hông, cột sống và vai là nền móng cho vận động không đau.",
+            "**Cột sống trung lập hấp thụ lực tối ưu:** Tư thế tốt là khi các đốt sống xếp chồng thẳng hàng ở vị trí trung lập, tạo khoảng an toàn theo mọi hướng thay vì bị bẻ cong tới giới hạn cực đại.",
+            "**Lợi thế điểm tiếp xúc mặt sàn:** Tập ở tư thế nằm ngửa, nằm nghiêng, nằm sấp và bò giúp loại bỏ chuyển động thừa và dễ dàng tách biệt để rèn từng bộ phận quanh cột sống ổn định.",
+            "**Nguyên tắc phân bổ nhịp độ khởi đầu:** Có thể chia 4 tư thế sàn vào 4 ngày trong tuần, bắt đầu từ 4–8 lần lặp mỗi động tác rồi nâng lên 2 hiệp khi cơ thể đã thích nghi."
+          ]
+        },
+        {
+          "heading": "Chương 5 — Chuyển đổi nằm sang đứng (Phát triển tự nhiên)",
+          "bullets": [
+            "**Mô phỏng lộ trình vận động đầu đời:** Chuỗi tiến triển từ lăn người, nằm sang quỳ, quỳ sang đứng đến đứng một chân giúp tái lập những kỹ năng cơ bản nhất con người học từ thuở nhỏ.",
+            "**Tích hợp ba trụ cột của locomotion:** Kết nối khả năng ổn định cột sống, phối hợp khớp hông – vai đã rèn trên sàn với kỹ năng kiểm soát chuyển trọng tâm sang hai bên.",
+            "**Thăng bằng gắn với chuyển trọng tâm ngang:** Mọi hoạt động như bò, đi, chạy, ném hay ra đòn đều đòi hỏi kiểm soát nhịp điệu dịch chuyển trọng tâm từ bên này sang bên kia."
+          ]
+        },
+        {
+          "heading": "Chương 6 — Bài tập vùng lõi (Core)",
+          "bullets": [
+            "**Cấu trúc toàn diện của vùng lõi:** Không chỉ gồm cơ bụng thẳng ('6 múi') mà bao gồm cả cơ bụng ngang, cơ liên sườn, cơ gập hông, lưng dưới, hông và xương chậu.",
+            "**Chức năng kháng chuyển động ngoài ý muốn:** Các bài tập plank và nằm ngửa chủ yếu xây dựng sức mạnh chống lại sự uốn cong hay xô lệch không mong muốn ở phần thân giữa.",
+            "**Cầu nối truyền lực thân trên – thân dưới:** Vùng lõi vững chắc giúp ổn định cột sống, hấp thụ lực an toàn, giảm đau lưng và truyền năng lượng bùng nổ mượt mà giữa chân và tay."
+          ]
+        },
+        {
+          "heading": "Chương 7 — Bài tập chân và hông (Gập hông / Hip Hinge)",
+          "bullets": [
+            "**Gập hông là tâm điểm tạo và hấp thụ lực:** Squat, cúi gập người, chùng chân hay bật nhảy đều vận hành quanh động tác gập tại khớp hông trong khi vẫn giữ cột sống trung lập.",
+            "**Hai bàn chân song song và đầu gối thẳng hàng:** Luôn giữ các ngón chân hướng thẳng về trước (không xoay ngoài hay chụm vào) và điều khiển đầu gối đi cùng chiều mũi chân.",
+            "**Khởi phát từ hông và giữ ngực mở:** Mọi động tác gập hông đều bắt đầu bằng việc đẩy hông ra sau, đồng thời siết chặt thân giữa và ưỡn nhẹ ngực lên để tạo thói quen tư thế chuẩn ngay cả ngoài giờ tập."
+          ]
+        },
+        {
+          "heading": "Chương 8 — Bài tập đẩy (Ngực, vai, tay sau & Thẳng hàng)",
+          "bullets": [
+            "**Đẩy cũng là bài tập core hạng nặng:** Khi đẩy thắng lực cản (trọng lượng cơ thể hoặc vật nặng ngoài đời thực), vùng lõi phía trước phải siết chặt để truyền lực không bị gãy khúc.",
+            "**Giữ yên toàn bộ phần không chuyển động:** Khi tập đẩy, cần kiểm soát toàn thân thẳng tắp từ đầu đến chân thay vì chỉ chú ý vào khớp vai hay khuỷu tay.",
+            "**Phân biệt góc đẩy theo trục cơ thể:** Các bài đẩy vuông góc với thân (như chống đẩy) tập trung lực nhiều hơn vào cơ ngực và tay sau, ít dồn lên vai hơn so với bài đẩy dọc trục thân."
+          ]
+        },
+        {
+          "heading": "Chương 9 — Bài tập kéo (Lưng, tay trước, cẳng tay)",
+          "bullets": [
+            "**Vai trò ổn định tư thế của cơ xô:** Các bài kéo phát triển cơ xô (kết nối từ cánh tay và xương bả vai xuống tận xương chậu), lưng trên, tay trước và cẳng tay, giúp cân bằng sức mạnh với nhóm cơ đẩy.",
+            "**Lộ trình từ kéo ngang đến kéo dọc:** Bài kéo vuông góc với thân (tác động mạnh lưng trên) dễ tiếp cận hơn và đóng vai trò bước đệm thiết yếu trước khi thực hiện kéo dọc trục thân (như hít xà).",
+            "**Sáng tạo điểm neo an toàn:** Có thể tận dụng bàn, lan can, cột trụ, xà đơn gắn khung cửa hoặc dây tập treo, luôn tuân thủ nguyên tắc bài tập có thể nặng nhưng tuyệt đối không gây đau."
+          ]
+        },
+        {
+          "heading": "Chương 10 — Bài tập tăng độ linh hoạt khớp (Mobility)",
+          "bullets": [
+            "**Phân biệt Mobility và Flexibility:** Độ dẻo dai (flexibility) chỉ là phạm vi chuyển động thụ động của khớp, trong khi độ linh hoạt khớp (mobility) là khả năng chủ động đưa cơ thể vào đúng vị trí nhờ kết hợp độ dẻo dai, phối hợp vận động và sức mạnh.",
+            "**Sự song hành giữa di chuyển và giữ vững:** Độ linh hoạt khớp là khả năng di chuyển tới vị trí tối ưu, còn độ ổn định (stability) là khả năng giữ bất động tại vị trí đó trước lực cản.",
+            "**Mở rộng biên độ gắn với thân người vươn dài:** Ở các chuỗi bài tập mở khớp toàn thân (như Người Nhện), biên độ chuyển động được mở dần qua tập đều đặn trong khi luôn giữ cơ thể vươn dài và thẳng nhất có thể."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "workout-design-progression",
+      "title": "Thiết kế Buổi tập, Lịch chia & Tiến bộ Dài hạn",
+      "shortTitle": "Thiết kế Buổi tập & Lịch chia",
+      "chapter": "Chương 11",
+      "icon": "fas fa-sliders-h",
+      "summary": "Hệ thống hóa 7 phương pháp tổ chức buổi tập, 3 kiểu lịch chia theo mục tiêu và nguyên tắc điều chỉnh khối lượng, cường độ cùng phục hồi để tiến bộ bền vững không chấn thương.",
+      "sections": [
+        {
+          "heading": "7 kiểu tổ chức buổi tập (Workout Formats)",
+          "bullets": [
+            "**Tập đều hiệp (Sets across):** Thực hiện cùng số rep qua nhiều hiệp; dễ điều chỉnh khối lượng và chuyển dịch mục tiêu bằng thời gian nghỉ (nghỉ dài thiên về sức mạnh, nghỉ ngắn thiên về sức bền).",
+            "**Tập siêu hiệp (Supersets):** Ghép hai bài tập bổ trợ có nhóm cơ chồng lấn thực hiện liên tiếp không nghỉ giữa chừng (hoặc ghép bài tập trên sàn với bài đẩy/kéo/chân/core) để tăng cường độ, độ đa dạng và lưu lượng bơm máu cơ.",
+            "**Tập bậc thang (Ladders):** Tăng dần số rep ở ngưỡng thấp (1–7 rep) kèm quãng nghỉ tăng nhẹ rồi đi xuống ngược lại trước khi kiệt sức; giúp tích lũy khối lượng thực hành kỹ thuật cao mà ít mệt mỏi.",
+            "**Hiệp tính giờ (Timed sets):** Quy định sẵn thời gian tập, thời gian nghỉ và số hiệp (ví dụ 40 giây tập / 20 giây nghỉ); cho phép người mới và người nâng cao tập cùng cấu trúc theo đúng năng lực cá nhân.",
+            "**Hiệp tốc độ (Speed sets):** Chọn bài tập làm được 8–12 rep nhưng chỉ thực hiện 8–10 hiệp ngắn (2–3 rep phát lực bùng nổ/hiệp, nghỉ 15–30 giây); tối ưu sức mạnh bùng nổ, bài bật nhảy (plyometric) và phá ngưỡng chững.",
+            "**Tập xoay vòng (Circuit training):** Xoay vòng liên tiếp qua chuỗi nhiều bài tập với thời gian nghỉ tối thiểu (thường kết hợp bấm giờ); rèn đồng thời sức mạnh, sức bền tim mạch và tối ưu không gian cho nhiều người tập.",
+            "**Chuỗi chuyển động liên hoàn (Flows):** Kết nối mượt mà các tư thế ở nhịp độ chậm theo trình tự bài tập sàn -> linh hoạt khớp -> chuyển đổi tư thế quỳ -> bài tập chân; phát triển cảm nhận cơ thể, độ dẻo dai động và chức năng khớp."
+          ]
+        },
+        {
+          "heading": "3 kiểu lịch chia buổi tập (Training Splits)",
+          "bullets": [
+            "**Tập toàn thân (Full-body):** Mỗi buổi chọn 1 bài cho cả 4 nhóm chuyển động (đẩy, kéo, chân, vùng lõi), điển hình 3 buổi/tuần (Thứ Hai, Tư, Sáu); mô phỏng sát vận động đời thực, kích thích trao đổi chất mạnh và cân đối toàn diện.",
+            "**Tập thân trên và thân dưới (Upper/Lower):** Gộp đẩy + kéo vào buổi thân trên và chân + vùng lõi (bao gồm hông) vào buổi thân dưới, mỗi nhóm 2 bài tập để tăng gấp đôi áp lực cục bộ; lịch mẫu 4 buổi/tuần (T2, T3, T5, T6) tập toàn thân 2 lần/tuần.",
+            "**Tập đẩy, kéo, chân và vùng lõi (Push/Pull/Legs/Core):** Tách riêng từng buổi chỉ tập 4 bài của một nhóm chuyển động duy nhất; giúp dồn áp lực chuyên sâu gấp đôi so với lịch thân trên/thân dưới, phù hợp khi trình độ và nhu cầu phục hồi tăng cao."
+          ]
+        },
+        {
+          "heading": "Kiểm soát Khối lượng, Cường độ & Chu kỳ",
+          "bullets": [
+            "**Khối lượng vs Cường độ:** Khối lượng (Volume) là tổng số lần lặp trong buổi tập, còn cường độ (Intensity) là độ khó cơ học của biến thể động tác; nguyên tắc chung là hai đại lượng này tỷ lệ nghịch với nhau.",
+            "**Lộ trình tăng tiến theo chu kỳ:** Người mới nên giữ cả hai ở mức thấp rồi tăng dần khối lượng trước; khi khối lượng đã cao sau vài tuần, hạ khối lượng xuống để nâng độ khó bài tập theo các chu kỳ kéo dài 2–6 tuần.",
+            "**Nhất quán kết hợp đa dạng:** Cần kiên trì đủ lâu theo một chu kỳ để đo lường tiến bộ và tập trung vào từng tố chất (sức mạnh, tốc độ, sức bền), đồng thời liên tục biến đổi nhỏ về biến thể, số hiệp/rep và kiểu buổi tập để cơ thể tiếp tục thích nghi.",
+            "**Chủ động giảm tải (Deload / Lùi bài):** Tiến bộ thực tế vận động theo nhịp sóng (tiến 2–3 bước, lùi 1 bước); giảm nhẹ khối lượng buổi giữa tuần hoặc dành hẳn tuần phục hồi chủ động mỗi tháng giúp tránh quá tải và chấn thương."
+          ]
+        },
+        {
+          "heading": "Nền tảng Khởi động, Thả lỏng & Phục hồi",
+          "bullets": [
+            "**Khởi động có chủ đích:** Thực hiện 4–8 rep cho một nhóm bài tập trên sàn (nằm ngửa, nằm nghiêng, nằm sấp hoặc tư thế bò) và luân phiên từng nhóm qua các ngày tập; nếu quá khó có thể giậm chân tại chỗ 60 giây hoặc 3 hiệp 40/20.",
+            "**Giãn cơ thả lỏng (Cool-down):** Cuối buổi nên tập nhẹ các chuyển động chuyển đổi tự nhiên (như lăn người, lên xuống tư thế quỳ) hoặc đi bộ chậm để cân bằng hông và thăng bằng; kết thúc bằng vài phút nằm ngửa gác cẳng chân lên ghế để thư giãn lưng.",
+            "**Tôn trọng phục hồi chủ động:** Cơ thể chỉ khỏe lên trong giai đoạn nghỉ ngơi chứ không phải lúc tập; lắng nghe giới hạn cá nhân và giữ nguyên tắc \"vừa đủ là đủ\" để duy trì đà tiến bộ lâu dài."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "13-week-and-9-minute-programs",
+      "title": "Chương trình 13 Tuần & Nguyên tắc Buổi tập 9 Phút",
+      "shortTitle": "Lộ trình 13 Tuần & Tập 9 Phút",
+      "chapter": "Chương 12 & Chương 16",
+      "icon": "fas fa-calendar-check",
+      "summary": "Tổng hợp cấu trúc lộ trình 13 tuần (3 giai đoạn tăng tiến + 1 tuần phục hồi chủ động) cùng phương pháp thiết kế buổi tập tối giản 9 phút theo chu kỳ 6 tuần.",
+      "sections": [
+        {
+          "heading": "Tổng quan & Quy tắc Chương trình 13 tuần",
+          "bullets": [
+            "**Cấu trúc tổng thể:** Gồm 3 giai đoạn (mỗi giai đoạn lặp lại 1 lịch tuần cố định suốt 4 tuần) cộng thêm Tuần 13 phục hồi chủ động; mỗi tuần tập 6 buổi (dưới 30 phút/buổi, tổng 2–3 giờ/tuần) và nghỉ hoàn toàn ngày Chủ Nhật.",
+            "**Lịch chia xen kẽ sức mạnh và khớp:** Thứ Hai, Tư, Sáu tập sức mạnh toàn thân (theo 3 hình thức: Hiệp tính giờ, AMRAP và Tập xoay vòng); Thứ Ba, Năm, Bảy tập nhẹ các bài trên sàn (nằm ngửa, tư thế bò, nằm sấp) để phục hồi và nuôi dưỡng khớp.",
+            "**Tùy biến theo quỹ thời gian và thể trạng:** Người bận rộn có thể chỉ tập 3 buổi sức mạnh (T2, T4, T6); người mới hoàn toàn hoặc hạn chế vận động có thể chỉ tập 3 buổi bài tập trên sàn (T3, T5, T7) trong một hoặc nhiều chu kỳ 13 tuần.",
+            "**Ưu tiên chất lượng vận động:** Không chạy theo số rep hay số vòng; luôn đặt kỹ thuật chuẩn và an toàn lên hàng đầu, chủ động nghỉ ngắn hoặc thay bài tương đương khi cần theo phương châm \"chậm sẽ mượt, mượt sẽ nhanh\"."
+          ]
+        },
+        {
+          "heading": "Logic tăng tiến & Tỷ lệ Làm việc/Nghỉ qua 3 Giai đoạn",
+          "bullets": [
+            "**Giai đoạn 1 (Tuần 1–4) — Làm quen nền tảng:** Thứ Hai (Hiệp tính giờ): 3 hiệp x 40s tập / 40s nghỉ; Thứ Tư (AMRAP): 16 phút; Thứ Sáu (Xoay vòng): 3 vòng x 40s tập / 20s nghỉ; các ngày sàn (T3, T5, T7): 1 hiệp x 6 rep mỗi bài.",
+            "**Giai đoạn 2 (Tuần 5–8) — Tăng khối lượng và độ khó:** Chuyển sang các biến thể bài tập nặng hơn; Thứ Hai tăng lên 4 hiệp x 35s tập / 35s nghỉ; Thứ Tư AMRAP 18 phút; Thứ Sáu xoay vòng 4 vòng x 35s tập / 20s nghỉ; bài tập sàn nâng lên 8 rep (T3, T5) và giữ 6 rep (T7).",
+            "**Giai đoạn 3 (Tuần 9–12) — Đỉnh thử thách:** Tiếp tục nâng cấp độ khó động tác; Thứ Hai đạt 5 hiệp x 30s tập / 30s nghỉ; Thứ Tư AMRAP 20 phút; Thứ Sáu xoay vòng 5 vòng x 30s tập / 20s nghỉ; cả 3 ngày tập sàn đều tăng lên 1 hiệp x 10 rep.",
+            "**Tuần 13 — Phục hồi chủ động:** Loại bỏ hoàn toàn 3 buổi sức mạnh nặng, chỉ tập các bài trên sàn suốt 6 ngày (luân phiên nằm ngửa T2 & T5, tư thế bò T3 & T6, nằm sấp T4 & T7) ở mức nhẹ 1 hiệp x 6 rep (riêng Thứ Sáu 10 rep) để cơ thể hồi phục hoàn toàn."
+          ]
+        },
+        {
+          "heading": "Nguyên tắc Buổi tập 9 phút (Chương 16)",
+          "bullets": [
+            "**Triết lý tối giản hiệu quả cao:** Loại bỏ rào cản thiếu thời gian, chi phí và không gian bằng chuỗi chuyển động sinh tồn cốt lõi; tập trung xây dựng sức mạnh và cơ bắp để tăng trao đổi chất khi nghỉ thay vì chạy theo cardio đốt calo đơn thuần.",
+            "**Ma trận 3 nhóm chuyển động:** Mỗi buổi chọn 1 bài Đẩy, 1 bài Kéo và 1 bài Gập hông (từ bảng 9 bài nền tảng), tập mỗi bài 1 phút và lặp lại 3 vòng liên tiếp thành trọn vẹn 9 phút rèn luyện toàn thân.",
+            "**Lộ trình tăng tiến 4 chu kỳ (mỗi chu kỳ 6 tuần):** Tập 3–5 buổi/tuần và thu hẹp dần quãng nghỉ trong mỗi phút làm việc: từ tỷ lệ 40s tập / 20s nghỉ lên 45/15, 50/10 và cuối cùng 60s liên tục không nghỉ; sau Chu kỳ 4 có thể lặp lại Chu kỳ 3–4 vô thời hạn.",
+            "**Kỹ thuật phân phối sức (Pacing):** Tránh bung hết sức đến kiệt cơ ngay đầu hiệp; thay vào đó chia nhỏ thành vài rep rồi nghỉ 1–2 nhịp thở để duy trì kỹ thuật chuẩn xuyên suốt quãng tập, hoặc tập trung kiểm soát pha hạ chậm ở bài khó.",
+            "**Biến thể buổi tập 9 phút chuyên biệt:** Ngoài cấu trúc đẩy-kéo-gập hông, có thể ghép 3 bài trong 3 vòng (40s tập / 20s nghỉ) để tập trung vào mục tiêu săn gọn thân giữa hoặc phát triển cơ mông."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "special-populations",
+      "title": "Tập luyện cho Phụ nữ Mang thai, Hạn chế Vận động & Trẻ em",
+      "shortTitle": "Đối tượng Đặc biệt & Trẻ em",
+      "chapter": "Chương 13–15",
+      "icon": "fas fa-heartbeat",
+      "summary": "Hướng dẫn nguyên tắc an toàn khi tập luyện trong thai kỳ, phục hồi nền tảng cho người hạn chế vận động hoặc cao tuổi qua chuyển động sàn, và phương pháp khơi gợi niềm vui vận động cho trẻ em.",
+      "sections": [
+        {
+          "heading": "Tập calisthenics an toàn khi mang thai & sau sinh (Chương 13)",
+          "bullets": [
+            "**Tham vấn y tế và nền tảng trước thai kỳ:** Luôn xin ý kiến bác sĩ sản khoa trước khi tập; lý tưởng nhất là xây nền tảng thể lực trước khi mang thai, còn nếu mới bắt đầu trong thai kỳ phải tập cực nhẹ dưới giám sát chuyên môn.",
+            "**4 rủi ro cần phòng tránh:** Tránh môn đối kháng/va đập mạnh và lưu ý *hormone relaxin* làm lỏng mô liên kết dễ gây chấn thương khớp; tránh tập nơi nóng ẩm gây tăng thân nhiệt quá mức; không gắng sức quá ngưỡng dễ kích thích co thắt tử cung sinh non; tránh nằm ngửa phẳng kéo dài sau 3 tháng đầu vì chèn ép tĩnh mạch chủ dưới làm giảm máu về tử cung.",
+            "**Ưu tiên khối lượng nhẹ hơn cường độ:** Khi muốn tăng thử thách, hãy chọn biến thể nhẹ hơn và tăng số buổi hoặc số hiệp thay vì tăng độ khó động tác.",
+            "**Lợi ích toàn diện và phục hồi sau sinh:** Giúp kiểm soát cân nặng, giảm nguy cơ tiểu đường thai kỳ, tăng sức bền chuyển dạ, giải phóng endorphin giảm trầm cảm; đồng thời củng cố vùng lõi, cơ sàn chậu để giảm đau lưng và phòng ngừa són tiểu sau sinh."
+          ]
+        },
+        {
+          "heading": "Người hạn chế vận động & Giá trị của đứng lên khỏi sàn (Chương 14)",
+          "bullets": [
+            "**Tránh cơ chế bù trừ và chiến lược né tránh:** Khi một khớp yếu khiến cơ thể mất thẳng hàng (như sợi cáp bị chùng trên tòa tháp), cơ thể sẽ bù trừ bằng khớp khỏe và sinh ra thói quen lệch lạc, âm thầm dẫn đến chấn thương mới.",
+            "**Điểm xuất phát an toàn trên sàn:** Người chấn thương, hạn chế vận động hoặc người cao tuổi nên lùi về chỉ tập các bài trên sàn (lịch Thứ Ba, Năm, Bảy của chương trình 13 tuần) qua 2–3 chu kỳ; giữ tư thế thẳng hàng chuẩn và chỉ mở rộng dần phạm vi chuyển động trong ngưỡng không đau.",
+            "**Chuỗi chuyển đổi Nằm – Quỳ – Đứng:** Rèn luyện 4 mắt xích (lăn người, nằm sấp sang quỳ, quỳ sang đứng và chuỗi tổng hợp nằm ngửa sang đứng) 3 lần/tuần giúp bảo tồn khả năng chuyển trọng tâm, thăng bằng và phòng chống té ngã ở tuổi già.",
+            "**Bảo tồn thiết kế tự nhiên của loài đi bằng hai chân:** Thói quen ngồi ghế kéo dài làm bào mòn chức năng hông và cột sống; duy trì kỹ năng đứng lên, ngồi xuống sàn giúp giữ sự độc lập và dẻo dai suốt đời."
+          ]
+        },
+        {
+          "heading": "Khởi đầu vận động cho Trẻ em (Chương 15)",
+          "bullets": [
+            "**Cha mẹ làm gương và cùng tập:** Trẻ nhỏ học qua bắt chước và vui chơi; thay vì chỉ thúc giục hay hy sinh hoàn toàn thời gian chăm sóc bản thân, cha mẹ cần tự rèn luyện để làm tấm gương khỏe mạnh và biến giờ tập thành gắn kết gia đình.",
+            "**Xây nền tảng khớp trước thể thao chuyên sâu:** Dùng các bài tập trên sàn (Chương 4) như \"bảng chữ cái\" vận động để chỉnh sớm tư thế gù vai, cổ rùa do dùng màn hình và giảm nguy cơ bong gân, căng cơ khi chơi thể thao.",
+            "**Nguyên tắc KIP và phần thưởng tích cực:** Áp dụng *Keep it playful* (vui nhộn), *Keep it positive* (tích cực), *Keep it progressing* (tiến bộ vừa sức); luôn khen thưởng nhẹ sau buổi tập và tuyệt đối không ép trẻ tập quá tải hay sai kỹ thuật."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ten-tips-nutrition",
+      "title": "10 Bí quyết Thành công, Phục hồi & Dinh dưỡng Sau tập",
+      "shortTitle": "10 Bí quyết & Dinh dưỡng",
+      "chapter": "Chương 17",
+      "icon": "fas fa-trophy",
+      "summary": "Đúc kết 10 nguyên tắc cốt lõi về thói quen, tâm lý, kỹ thuật tập đơn chi (tập bên yếu trước), giấc ngủ phục hồi và chiến lược dinh dưỡng trong cửa sổ vàng sau tập.",
+      "sections": [
+        {
+          "heading": "Thói quen, Kỷ luật lịch trình & Tâm lý tập luyện",
+          "bullets": [
+            "**Đều đặn và đúng giờ:** Những buổi tập ngắn nhưng thường xuyên mang lại hiệu quả vượt trội so với buổi dài thưa thớt; hãy cố định khung giờ tập phù hợp nhịp sinh học cá nhân mỗi ngày.",
+            "**Cứ có mặt và giữ tâm thế vui tươi:** Khi lười tập, hãy tự nhủ chỉ khởi động vài hiệp hoặc thử nghiệm vài động tác ngẫu hứng ngay tại chỗ; một buổi tập rút gọn vẫn giá trị hơn nhiều so với bỏ tập.",
+            "**Lắng nghe cơ thể và đếm chiến thắng:** Loại bỏ tư duy cực đoan \"không đau không có kết quả\"; ghi nhận từng bước tiến nhỏ (thêm 1 rep, làm chuẩn 1 động tác mới) để nuôi dưỡng động lực tích cực."
+          ]
+        },
+        {
+          "heading": "Nguyên tắc tập bên yếu trước & Kiểm soát tổng lượng tập",
+          "bullets": [
+            "**Ưu tiên bên yếu trước (Unilateral):** Khi tập từng chi, luôn bắt đầu với bên yếu hơn để khắc phục lệch cơ thường bị che khuất khi tập hai bên đồng thời.",
+            "**Vượt qua suy giảm sức mạnh hai bên (Bilateral deficit):** Khi hai tay hoặc hai chân đẩy/kéo cùng lúc, hệ thần kinh tự hãm bớt một số đơn vị vận động để tự vệ; do đó một chi tập độc lập có thể phát ra hơn 50% tổng sức mạnh của cả hai chi cộng lại.",
+            "**Không tập quá nhiều:** Với chương trình bài bản, chỉ khoảng 90 phút tập sức mạnh mỗi tuần là đủ cho cả người mới lẫn vận động viên nâng cao; tập dư thừa chỉ kéo dài thời gian hồi phục và làm chậm tiến độ."
+          ]
+        },
+        {
+          "heading": "Giấc ngủ phục hồi & Dinh dưỡng sau tập",
+          "bullets": [
+            "**Ngủ đủ 7–8 tiếng mỗi đêm:** Cơ thể không phát triển trong lúc tập mà tái tạo và thích nghi trong lúc nghỉ ngơi; thiếu ngủ làm suy giảm trực tiếp cả sức khỏe thể chất lẫn tinh thần.",
+            "**Cửa sổ vàng 45 phút sau tập:** Ngay sau buổi tập, cơ bắp rất nhạy bén hấp thụ protein và tinh bột (carb) để sửa chữa vi tổn thương sợi cơ và nạp lại glycogen dự trữ.",
+            "**Tránh chất béo ngay trong bữa sau tập:** Đây là thời điểm duy nhất nên hạn chế chất béo vì chất béo làm chậm hấp thu carb, làm dịu phản ứng insulin và trì hoãn quá trình phục hồi cơ.",
+            "**Mục tiêu dinh dưỡng cả ngày:** Tùy theo cân nặng cơ thể, hướng tới tổng lượng nạp hằng ngày khoảng 50–175 gram protein kết hợp với 200–300 gram tinh bột."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ten-myths-debunked",
+      "title": "Giải mã 10 Lầm tưởng Phổ biến về Thể hình & Bodyweight",
+      "shortTitle": "Giải mã 10 Lầm tưởng",
+      "chapter": "Chương 18",
+      "icon": "fas fa-lightbulb",
+      "summary": "Bóc tách 10 hiểu lầm phổ biến xoay quanh khác biệt giới tính, số rep cắt nét, nhịn đói giảm cân, vai trò của cardio, máy tập cô lập và khả năng tùy biến độ khó của calisthenics.",
+      "sections": [
+        {
+          "heading": "Lầm tưởng về Giới tính, Cơ bắp & Số lần lặp",
+          "bullets": [
+            "**Nam và nữ cần tập khác nhau (Sai):** Sợi cơ và cơ chế tăng cơ – giảm mỡ ở hai giới giống hệt nhau; phụ nữ muốn săn gọn và giữ dáng nên tập chính những bài sức mạnh toàn thân giúp tăng cơ nạc như nam giới.",
+            "**Phụ nữ tập sức mạnh sẽ bị đô con quá đà (Sai):** Hình thể khổng lồ của vận động viên chuyên nghiệp đòi hỏi steroid; tốc độ tăng cơ tự nhiên lý tưởng rất chậm (~0,23 kg/tháng ở nữ và ~0,68 kg/tháng ở nam), còn độ căng ban đầu chỉ do tăng bơm máu và thích nghi thần kinh.",
+            "**Bài tập cô lập đổi được hình dáng cơ (Sai):** Cơ bắp chỉ có thể to lên hoặc nhỏ đi, hình dáng do di truyền quyết định; chỉ có thể cải thiện thẩm mỹ tổng thể một vùng bằng cách chú trọng vào cơ thành phần (ví dụ tập vai sau giúp bờ vai cong đẹp).",
+            "**Nhiều rep để cắt nét, ít rep để tăng cơ (Sai):** Cắt nét thực chất là giảm mỡ để lộ cơ, phụ thuộc lớn nhất vào tốc độ trao đổi chất khi nghỉ do tổng khối lượng cơ quyết định; do đó cần huy động cả sợi co giật nhanh (ít rep bùng nổ) lẫn sợi co giật chậm."
+          ]
+        },
+        {
+          "heading": "Lầm tưởng về Chuyển hóa Cơ – Mỡ & Giảm cân",
+          "bullets": [
+            "**Cơ bắp có thể biến thành mỡ (Sai):** Tế bào cơ và tế bào mỡ hoàn toàn tách biệt và không thể chuyển hóa cho nhau; cảm giác \"mềm nhão\" xảy ra khi ngưng tập làm teo cơ, giảm trao đổi chất và tích mỡ song song.",
+            "**Không thể vừa tăng cơ vừa giảm mỡ cùng lúc (Sai):** Người mới tập từ trạng thái ít vận động rất dễ đạt cả hai cùng lúc; ngay cả người tập trình độ cao vẫn làm được khi cân bằng tốt tinh bột phức, chất béo tốt và đủ protein.",
+            "**Nhịn đói giúp giảm cân khỏe đẹp (Sai):** Thiếu hụt calo cực đoan buộc cơ thể hạ thấp tốc độ trao đổi chất để tích trữ năng lượng, dẫn tới tăng cân dội ngược khi ăn bình thường; giải pháp bền vững là chia nhiều bữa nhỏ cân bằng mỗi 2,5–3,5 giờ."
+          ]
+        },
+        {
+          "heading": "Lầm tưởng về Máy tập, Kháng lực Bodyweight & Cardio",
+          "bullets": [
+            "**Máy tập phòng gym tối ưu cho cơ thể (Sai):** Máy ép cơ di chuyển theo quỹ đạo cố định triệt tiêu độ ổn định và phối hợp tự nhiên, thường khởi đầu tại góc cơ kéo giãn hết cỡ dễ gây chấn thương (như máy ép ngực, ghế tay trước).",
+            "**Bài tập trọng lượng cơ thể không chỉnh được độ khó (Sai):** Có thể tăng giảm kháng lực linh hoạt từ mức siêu nhẹ đến cực khó qua 4 cách: thay đổi độ dài đòn bẩy, tập trên bề mặt không ổn định, thêm nhịp dừng (đầu/giữa/cuối) và chuyển sang động tác một chi.",
+            "**Cardio là cách duy nhất để đốt calo (Sai):** Đốt mỡ bằng cardio rất kém hiệu quả (~0,45 kg mỡ đủ cho 15 giờ cardio ở người nặng 59 kg) và cơ thể nhanh chóng thích nghi theo *hiệu suất tiết kiệm chuyển động* khiến tốn ít calo hơn và dễ teo cơ phụ trợ; tập sức mạnh mới là nền tảng đốt mỡ lâu dài."
+          ]
+        }
+      ]
+    }
+  ]
+}

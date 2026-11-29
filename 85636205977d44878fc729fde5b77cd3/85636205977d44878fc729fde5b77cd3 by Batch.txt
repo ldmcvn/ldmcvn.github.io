@@ -1,0 +1,14 @@
+Title: 85636205977d44878fc729fde5b77cd3
+URL: http://sketchfab.com/3d-models/85636205977d44878fc729fde5b77cd3
+Author: https://sketchfab.com/wanoco4D
+
+Vertices: 341047
+Polygons: 661704
+Animations: 0
+
+Download Date: 25/11/2026
+Download Format: GLTF
+Download Path: C:\Users\Giang\Desktop\3d_Ripper_Pro_v110b\Downloads\Batch\85636205977d44878fc729fde5b77cd3\
+Download File: 85636205977d44878fc729fde5b77cd3.gltf
+
+Textures: 0

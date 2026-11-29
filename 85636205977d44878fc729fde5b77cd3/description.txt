@@ -1,0 +1,3 @@
+I studied human muscles for character art. 
+
+To make this model, I used subdivision surface to proceed simple and beautiful shapes

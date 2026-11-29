@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>You Are Your Own Gym — Calo, Lịch Tập &amp; Bài Tập</title>
+  <link rel="stylesheet" href="vendor/fontawesome/css/all.min.css" />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <script>if (window.innerHeight > window.innerWidth * 1.2) document.body.classList.add("mobile-portrait");</script>
+  <div class="app-shell">
+    <!-- Left Navigation Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-logo"><i class="fas fa-dumbbell"></i></div>
+        <div>
+          <div class="brand-title">YOYG Tracker</div>
+          <div class="brand-sub">Mark Lauren Method</div>
+        </div>
+        <button type="button" class="icon-btn mobile-sidebar-close" id="btn-close-sidebar" title="Ẩn menu" aria-label="Ẩn menu">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+
+      <nav class="nav-list" aria-label="Điều hướng chính">
+        <button class="nav-btn active" data-tab="calo" id="nav-calo">
+          <span class="nav-icon"><i class="fas fa-fire"></i></span>
+          <span class="nav-label">Tính Calo (In / Out)</span>
+        </button>
+        <button class="nav-btn" data-tab="calendar" id="nav-calendar">
+          <span class="nav-icon"><i class="far fa-calendar-alt"></i></span>
+          <span class="nav-label">Lịch tập &amp; Calo</span>
+        </button>
+        <button class="nav-btn" data-tab="anatomy" id="nav-anatomy">
+          <span class="nav-icon"><i class="fas fa-male"></i></span>
+          <span class="nav-label">Bài tập</span>
+        </button>
+        <button class="nav-btn" data-tab="analytics" id="nav-analytics">
+          <span class="nav-icon"><i class="fas fa-chart-line"></i></span>
+          <span class="nav-label">Biểu đồ &amp; Dự đoán</span>
+        </button>
+        <button class="nav-btn" data-tab="knowledge" id="nav-knowledge">
+          <span class="nav-icon"><i class="fas fa-graduation-cap"></i></span>
+          <span class="nav-label">Kiến thức Gym</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-spacer"></div>
+
+      <!-- Compact Userdata / Storage Widget -->
+      <div class="storage-widget" id="storage-widget">
+        <div class="storage-status-row">
+          <div class="mode-select-wrap">
+            <i class="fas fa-circle fa-mode-dot off" id="mode-dot"></i>
+            <select id="storage-mode-select" class="mode-select" aria-label="Chế độ lưu trữ">
+              <option value="local">Static Web</option>
+              <option value="backend">Backend JSON</option>
+              <option value="userbase">Userbase</option>
+            </select>
+          </div>
+          <span class="save-indicator" id="save-indicator"></span>
+        </div>
+        <div class="userdata-row" id="backend-user-controls" style="display: none;">
+          <div id="backend-connected-box" class="userdata-subcol">
+            <div class="userdata-id-wrap">
+              <span class="userdata-label">User:</span>
+              <code class="userdata-id" id="current-user-id">--------</code>
+            </div>
+            <div class="userdata-actions">
+              <button class="mini-btn" id="btn-switch-user" title="Đổi sang userdata khác hoặc tạo mới"><i class="fas fa-sync-alt"></i> Đổi</button>
+              <button class="mini-btn btn-emoji-sm" id="btn-rename-user" title="Đổi tên userdata (6-16 ký tự)" aria-label="Chỉnh sửa tên userdata"><i class="fas fa-pen"></i></button>
+            </div>
+          </div>
+          <div id="backend-offline-box" class="userdata-subcol" style="display: none;">
+            <div class="userdata-hint">Chưa kết nối server.py (:8765)</div>
+            <div class="userdata-actions">
+              <button class="mini-btn" id="btn-retry-backend" title="Thử kết nối lại Python backend"><i class="fas fa-plug"></i> Thử lại</button>
+            </div>
+          </div>
+        </div>
+        <div class="userdata-row" id="local-user-controls" style="display: none;">
+          <div class="userdata-hint">Lưu trên trình duyệt (LocalStorage)</div>
+          <div class="userdata-actions">
+            <button class="mini-btn" id="btn-export-local" title="Xuất file JSON"><i class="fas fa-file-export"></i> Xuất</button>
+            <button class="mini-btn btn-emoji-sm" id="btn-import-local" title="Nhập file JSON" aria-label="Import file JSON"><i class="fas fa-file-import"></i></button>
+            <button class="mini-btn" id="btn-ping-backend" title="Thử kết nối lại Python backend"><i class="fas fa-plug"></i> Ping</button>
+          </div>
+          <input type="file" id="import-local-file" accept=".json,application/json" style="display:none" />
+        </div>
+        <div class="userdata-row" id="userbase-user-controls" style="display: none;">
+          <div id="ub-guest-box">
+            <button type="button" class="mini-btn btn-ub-auth" id="btn-ub-open-auth">
+              <i class="fas fa-sign-in-alt"></i> Login / Register
+            </button>
+          </div>
+          <div id="ub-logged-box" class="userdata-subcol" style="display: none;">
+            <div class="userdata-id-wrap">
+              <span class="userdata-label">User:</span>
+              <code class="userdata-id" id="ub-current-user">--------</code>
+            </div>
+            <div class="userdata-actions">
+              <button type="button" class="mini-btn" id="btn-ub-rename" title="Đổi tên username (6-16 ký tự)">
+                <i class="fas fa-pen"></i> Đổi tên
+              </button>
+              <button type="button" class="mini-btn cal-btn-danger" id="btn-ub-logout" title="Đăng xuất khỏi Userbase">
+                <i class="fas fa-sign-out-alt"></i> Logout
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop" aria-hidden="true"></div>
+
+    <!-- Main Workspace -->
+    <main class="main-area">
+      <div class="mobile-topbar" id="mobile-topbar">
+        <button type="button" class="icon-btn mobile-menu-btn" id="btn-toggle-sidebar" aria-label="Ẩn / Hiện Sidebar" aria-expanded="false">
+          <i class="fas fa-bars"></i>
+        </button>
+        <div class="mobile-topbar-title" id="mobile-topbar-title">Tính Calo (In / Out)</div>
+      </div>
+      <!-- TAB 1: CALO IN & CALO OUT -->
+      <section class="tab-panel active" id="panel-calo">
+        <header class="panel-header panel-header-compact">
+          <div>
+            <h1>Bảng Tính Calo In &amp; Calo Out</h1>
+          </div>
+          <div class="date-toolbar">
+            <button class="icon-btn" id="calo-prev-day" title="Ngày trước"><i class="fas fa-chevron-left"></i></button>
+            <input type="date" id="calo-date-input" class="date-input" />
+            <button class="icon-btn" id="calo-next-day" title="Ngày sau"><i class="fas fa-chevron-right"></i></button>
+            <button class="btn btn-secondary btn-sm" id="calo-today-btn">Hôm nay</button>
+          </div>
+        </header>
+
+        <div class="calo-layout">
+          <!-- CALO IN CARD -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title-group">
+                <h2><i class="fas fa-utensils"></i> Calo In</h2>
+              </div>
+              <div style="display:flex;align-items:center;gap:4px;">
+                <button class="btn btn-secondary btn-emoji" id="btn-calc-whey" title="Tính lượng Whey bù đủ Protein" aria-label="Tính Whey bù Protein"><i class="fas fa-blender"></i></button>
+                <button class="gear-btn btn-emoji" id="btn-custom-foods" title="Tùy chỉnh đồ ăn &amp; đơn vị custom" aria-label="Tùy chỉnh món"><i class="fas fa-cog"></i></button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table" id="calo-in-table">
+                <thead>
+                  <tr>
+                    <th class="col-name-short" style="width: 260px; max-width: 280px;">Thực phẩm</th>
+                    <th style="width: 145px;">Số lượng</th>
+                    <th class="num" style="width: 78px;">Carb (g)</th>
+                    <th class="num" style="width: 78px;">Pro (g)</th>
+                    <th class="num" style="width: 78px;">Lipid (g)</th>
+                    <th class="num" style="width: 88px;">Calo</th>
+                    <th style="min-width: 240px;">Ghi chú</th>
+                    <th style="width: 44px;"></th>
+                  </tr>
+                </thead>
+                <tbody id="calo-in-tbody"></tbody>
+                <tfoot>
+                  <tr class="sum-row">
+                    <td colspan="2">
+                      <strong>TỔNG CALO IN</strong>
+                      <span class="macro-split" id="calo-in-macro-split"></span>
+                    </td>
+                    <td class="num" id="sum-carb">0</td>
+                    <td class="num" id="sum-pro">0</td>
+                    <td class="num" id="sum-lipid">0</td>
+                    <td class="num highlight-kcal" id="sum-calo-in">0</td>
+                    <td colspan="2" class="sum-note" id="sum-in-gi-note"></td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+            <div class="card-footer-actions">
+              <button class="btn btn-primary btn-emoji" id="btn-add-food" title="Thêm món ăn" aria-label="Thêm món ăn"><i class="fas fa-plus"></i></button>
+            </div>
+          </div>
+
+          <!-- CALO OUT CARD -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title-group">
+                <h2><i class="fas fa-bolt"></i> Calo Out</h2>
+              </div>
+              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                <label class="work-factor-inline">
+                  <span>Hệ số:</span>
+                  <select id="calo-work-factor">
+                    <option value="1.2" title="1.2 — Văn phòng / Ngồi nhiều">1.2</option>
+                    <option value="1.375" title="1.375 — Đi lại nhẹ / Bán hàng">1.375</option>
+                    <option value="1.55" title="1.55 — Đứng &amp; di chuyển nhiều">1.55</option>
+                    <option value="1.725" title="1.725 — Lao động thể lực nặng">1.725</option>
+                  </select>
+                </label>
+                <button class="btn btn-secondary btn-emoji" id="btn-open-rmr" title="Cấu hình RMR" aria-label="Cấu hình RMR"><i class="fas fa-calculator"></i></button>
+              </div>
+            </div>
+
+            <div class="rmr-banner" id="rmr-banner" title="Bấm để mở hộp thoại chọn công thức RMR">
+              <div class="rmr-banner-left">
+                <div class="rmr-banner-title"><i class="fas fa-fire"></i> RMR</div>
+              </div>
+              <div class="rmr-banner-right">
+                <span class="rmr-kcal" id="rmr-base-kcal">0 kcal</span>
+                <button class="btn btn-primary btn-emoji" id="btn-edit-rmr-inline" title="Chỉnh sửa RMR" aria-label="Chỉnh sửa RMR"><i class="fas fa-pen"></i></button>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table" id="calo-out-table">
+                <thead>
+                  <tr>
+                    <th class="col-name-short" style="width: 260px; max-width: 280px;">Bài tập</th>
+                    <th style="width: 105px;">Rep / Giây</th>
+                    <th style="width: 74px;">Hiệp</th>
+                    <th style="width: 116px;">Kiểu nhập</th>
+                    <th style="width: 195px;">Thời gian / Quãng đường</th>
+                    <th style="min-width: 140px;">Nhóm &amp; MET</th>
+                    <th class="num" style="width: 82px;">Calo</th>
+                    <th style="width: 40px;"></th>
+                  </tr>
+                </thead>
+                <tbody id="calo-out-tbody"></tbody>
+                <tfoot>
+                  <tr class="sum-row">
+                    <td colspan="6"><strong id="sum-out-label">TỔNG CALO OUT</strong></td>
+                    <td class="num highlight-kcal" id="sum-calo-out">0</td>
+                    <td></td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+
+            <div class="card-footer-actions">
+              <button class="btn btn-primary btn-emoji" id="btn-add-workout" title="Thêm bài tập kháng lực" aria-label="Thêm bài tập"><i class="fas fa-plus"></i></button>
+              <button class="btn btn-secondary btn-emoji" id="btn-add-cardio" title="Thêm bài tập Cardio (Chạy, Bơi, Đạp xe...)" aria-label="Thêm Cardio"><i class="fas fa-plus"></i> <i class="fas fa-running" style="font-size:13px;margin-left:3px;"></i></button>
+            </div>
+          </div>
+
+          <!-- CONCLUSION CARD -->
+          <div class="card verdict-card" id="verdict-card">
+            <div class="verdict-top">
+              <div class="kpi-box">
+                <span class="kpi-label">Tổng Calo In</span>
+                <strong class="kpi-value" id="kpi-in">0 kcal</strong>
+              </div>
+              <div class="kpi-op">−</div>
+              <div class="kpi-box">
+                <span class="kpi-label">Tổng Calo Out</span>
+                <strong class="kpi-value" id="kpi-out">0 kcal</strong>
+              </div>
+              <div class="kpi-op">=</div>
+              <div class="kpi-box kpi-net">
+                <span class="kpi-label">Chênh lệch (Net)</span>
+                <strong class="kpi-value" id="kpi-net">0 kcal</strong>
+              </div>
+            </div>
+            <div class="verdict-body" id="verdict-body"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: MONTHLY CALENDAR -->
+      <section class="tab-panel" id="panel-calendar">
+        <header class="panel-header">
+          <div>
+            <h1>Lịch Tập Luyện &amp; Cân Bằng Calo</h1>
+            <p class="panel-subtitle">Bấm trực tiếp vào một ngày để sửa bài tập &amp; calo; bấm ra ngoài để kết thúc chỉnh sửa</p>
+          </div>
+          <div class="cal-controls">
+            <button class="btn btn-primary btn-emoji" id="cal-import-btn" title="Import lịch tập từ JSON" aria-label="Import lịch tập"><i class="fas fa-file-import"></i></button>
+            <button class="icon-btn" id="cal-prev-month" title="Tháng trước"><i class="fas fa-chevron-left"></i></button>
+            <div class="cal-month-label" id="cal-month-label">Tháng -- / ----</div>
+            <button class="icon-btn" id="cal-next-month" title="Tháng sau"><i class="fas fa-chevron-right"></i></button>
+            <button class="btn btn-secondary btn-sm" id="cal-today-btn">Tháng này</button>
+          </div>
+        </header>
+
+        <div class="cal-summary-bar" id="cal-summary-bar"></div>
+
+        <div class="cal-workspace">
+          <div class="card cal-grid-card">
+            <div class="cal-weekdays">
+              <div>T2</div><div>T3</div><div>T4</div><div>T5</div><div>T6</div><div>T7</div><div>CN</div>
+            </div>
+            <div class="cal-grid" id="cal-grid"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: 3D MODEL & BOOK EXERCISES -->
+      <section class="tab-panel" id="panel-anatomy" data-mobile-page="list">
+        <header class="panel-header panel-header-compact">
+          <div>
+            <h1>Bài Tập</h1>
+            <p class="panel-subtitle" id="anatomy-panel-subtitle">Bấm vào nhóm cơ trên mô hình 3D để lọc toàn bộ bài tập &amp; biến thể từ 2 sách Mark Lauren</p>
+          </div>
+          <div class="filter-bar" id="category-filters">
+            <button type="button" class="cat-toggle active" data-cat="push" style="--cat-color:#f85149">Đẩy</button>
+            <button type="button" class="cat-toggle active" data-cat="pull" style="--cat-color:#4493f8">Kéo</button>
+            <button type="button" class="cat-toggle active" data-cat="legs" style="--cat-color:#3fb950">Chân và Mông</button>
+            <button type="button" class="cat-toggle active" data-cat="core" style="--cat-color:#d29922">Cơ lõi</button>
+            <button type="button" class="cat-toggle active" data-cat="fullbody" style="--cat-color:#a371f7">Toàn thân</button>
+          </div>
+        </header>
+
+        <div class="anatomy-workspace" id="anatomy-workspace">
+          <!-- Left: 3D Viewport -->
+          <div class="card anatomy-viewport-card" id="anatomy-pane-1">
+            <div class="viewport-toolbar">
+              <button class="mini-btn" id="cam-front">Mặt trước</button>
+              <button class="mini-btn" id="cam-back">Mặt sau</button>
+              <button class="mini-btn" id="cam-reset">Đặt lại</button>
+              <button class="mini-btn active" id="btn-all-muscles">Tất cả cơ</button>
+            </div>
+            <div class="three-container" id="three-container">
+              <div class="three-tooltip" id="three-tooltip" style="display:none;"></div>
+            </div>
+            <div class="muscle-chips-bar" id="muscle-chips-bar"></div>
+          </div>
+
+          <div class="split-resizer" id="anatomy-resizer-1" role="separator" aria-orientation="vertical" title="Kéo để thay đổi độ rộng"></div>
+
+          <!-- Middle: Exercise Tree List -->
+          <div class="card anatomy-list-card" id="anatomy-pane-2">
+            <div class="list-header">
+              <div>
+                <div class="list-muscle-title" id="selected-muscle-title">Tất cả nhóm cơ</div>
+                <div class="list-count" id="exercise-list-count">0 bài tập</div>
+              </div>
+              <input type="search" id="exercise-search" class="search-input" placeholder="Tìm bài tập..." />
+            </div>
+            <div class="exercise-list" id="exercise-list"></div>
+          </div>
+
+          <div class="split-resizer" id="anatomy-resizer-2" role="separator" aria-orientation="vertical" title="Kéo để thay đổi độ rộng"></div>
+
+          <!-- Right: Exercise Detail Tab -->
+          <div class="card anatomy-detail-card" id="exercise-detail">
+            <div class="detail-empty">
+              <div style="font-size:2rem;margin-bottom:8px;"><i class="far fa-hand-point-left"></i></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: GYM KNOWLEDGE (CALISTHENICS FOR DUMMIES 2023) -->
+      <section class="tab-panel" id="panel-knowledge" data-mobile-page="list">
+        <header class="panel-header panel-header-compact">
+          <div>
+            <h1>Kiến Thức Gym Theo Quan Điểm Mới</h1>
+            <p class="panel-subtitle">Tổng hợp nguyên lý tập luyện, chuyển động chức năng, thiết kế buổi tập &amp; tư duy từ sách Calisthenics For Dummies (2023)</p>
+          </div>
+        </header>
+
+        <div class="knowledge-workspace">
+          <aside class="card knowledge-sub-sidebar" aria-label="Danh mục kiến thức">
+            <div class="knowledge-sidebar-head">
+              <div class="knowledge-sidebar-title-row">
+                <strong><i class="fas fa-list-ul"></i> Chuyên đề</strong>
+                <span class="list-count" id="knowledge-topic-count">0 chuyên đề</span>
+              </div>
+              <input type="search" id="knowledge-search" class="search-input" style="width:100%;" placeholder="Tìm kiến thức..." />
+            </div>
+            <div class="knowledge-topic-list" id="knowledge-topic-list"></div>
+          </aside>
+
+          <div class="card knowledge-article-card" id="knowledge-article-pane">
+            <div class="detail-empty">Chọn một chuyên đề bên trái để đọc nội dung chi tiết.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: ANALYTICS & PREDICTIONS (BODY METRICS, F2/F3 & NIH HALL PLANNER) -->
+      <section class="tab-panel" id="panel-analytics">
+        <header class="panel-header panel-header-compact">
+          <div>
+            <h1>Biểu Đồ Thông Số &amp; Dự Đoán Cân Nặng</h1>
+          </div>
+        </header>
+
+        <div class="analytics-layout">
+          <!-- SECTION 1: BODY METRICS LINE CHART -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title-group">
+                <h2><i class="fas fa-chart-line"></i> Biểu Đồ Theo Dõi Thông Số Cơ Thể</h2>
+              </div>
+            </div>
+            <div class="metrics-chart-wrap">
+              <canvas id="body-metrics-canvas"></canvas>
+              <div id="metrics-chart-tooltip" class="metrics-tooltip" style="display:none;"></div>
+            </div>
+            <div class="metrics-checkboxes" id="body-metrics-checkboxes"></div>
+          </div>
+
+          <!-- SECTION 2: FORMULA 2 & FORMULA 3 -->
+          <div class="analytics-grid-2">
+            <!-- Formula 2: 5-10% Weight Loss Timeframe -->
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title-group">
+                  <h2><i class="fas fa-hourglass-half"></i> Thời Gian Giảm Cân (5–10%)</h2>
+                </div>
+              </div>
+              <div class="util-box-body">
+                <div class="util-form-row">
+                  <label class="field">
+                    <span>Cân nặng hiện tại (kg)</span>
+                    <input type="number" id="f2-weight" min="30" max="250" step="0.1" value="70" />
+                  </label>
+                  <label class="field">
+                    <span>Mục tiêu giảm (%)</span>
+                    <div style="display:flex;gap:4px;">
+                      <input type="number" id="f2-loss-pct" min="1" max="50" step="0.5" value="10" style="width:72px;" />
+                      <button type="button" class="mini-btn" data-f2-preset="5">5%</button>
+                      <button type="button" class="mini-btn" data-f2-preset="10">10%</button>
+                    </div>
+                  </label>
+                  <label class="field">
+                    <span>Tốc độ (%/tuần)</span>
+                    <select id="f2-rate-pct">
+                      <option value="0.5">0.5% / tuần (Giữ cơ tối đa)</option>
+                      <option value="0.75" selected>0.75% / tuần (Cân bằng)</option>
+                      <option value="1.0">1.0% / tuần (Tối đa an toàn)</option>
+                    </select>
+                  </label>
+                </div>
+                <div class="table-wrap" style="margin-top:8px;">
+                  <table class="data-table compact-grid-table">
+                    <thead>
+                      <tr>
+                        <th>Mốc</th>
+                        <th class="num">Giảm</th>
+                        <th class="num">Cân đích</th>
+                        <th class="num">Số tuần</th>
+                        <th class="num">Ngày</th>
+                      </tr>
+                    </thead>
+                    <tbody id="f2-result-tbody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <!-- Formula 3: Target Weight by Desired Body Fat % -->
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title-group">
+                  <h2><i class="fas fa-percentage"></i> Cân Nặng Theo % Mỡ Mong Muốn</h2>
+                </div>
+                <button type="button" class="mini-btn" id="btn-f3-apply-hall"><i class="fas fa-arrow-down"></i> Nạp vào Hall</button>
+              </div>
+              <div class="util-box-body">
+                <div class="util-form-row util-form-row-4">
+                  <label class="field">
+                    <span>Cân nặng (kg)</span>
+                    <input type="number" id="f3-weight" min="30" max="250" step="0.1" value="70" />
+                  </label>
+                  <label class="field">
+                    <span>% Mỡ hiện tại</span>
+                    <input type="number" id="f3-bf-cur" min="3" max="60" step="0.1" value="20" />
+                  </label>
+                  <label class="field">
+                    <span>% Mỡ mong muốn</span>
+                    <input type="number" id="f3-bf-goal" min="3" max="50" step="0.5" value="15" />
+                  </label>
+                  <label class="field">
+                    <span>Mức chuẩn (ACE)</span>
+                    <select id="f3-bf-preset" title="Phân loại % mỡ cơ thể theo ACE">
+                      <option value="">-- Chọn mẫu --</option>
+                      <optgroup label="Nam giới (ACE)">
+                        <option value="4">Thiết yếu (2–5%)</option>
+                        <option value="10">Vận động viên (6–13%)</option>
+                        <option value="15" selected>Thể dục / Fitness (14–17%)</option>
+                        <option value="21">Trung bình (18–24%)</option>
+                        <option value="25">Béo phì (≥ 25%)</option>
+                      </optgroup>
+                      <optgroup label="Phụ nữ (ACE)">
+                        <option value="12">Thiết yếu (10–13%)</option>
+                        <option value="17">Vận động viên (14–20%)</option>
+                        <option value="22">Thể dục / Fitness (21–24%)</option>
+                        <option value="28">Trung bình (25–31%)</option>
+                        <option value="32">Béo phì (≥ 32%)</option>
+                      </optgroup>
+                    </select>
+                  </label>
+                </div>
+                <div id="f3-result-box" style="margin-top:8px;"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- SECTION 3: NIH NIDDK KEVIN HALL BODY WEIGHT PLANNER -->
+          <div class="card">
+            <div class="card-header bwp-card-header">
+              <div class="card-title-group">
+                <h2><i class="fas fa-project-diagram"></i> Body Weight Planner — Mô Hình Gốc Kevin Hall</h2>
+              </div>
+              <div class="bwp-header-right">
+                <button type="button" class="mini-btn" id="btn-bwp-sync-profile" title="Đồng bộ Cân nặng, % Mỡ &amp; RMR từ hồ sơ cá nhân"><i class="fas fa-sync-alt"></i> Nạp hồ sơ</button>
+                <button type="button" class="mini-btn" id="bwp-adv-toggle">Advanced Controls: ON</button>
+                <a class="bwp-source-link" id="bwp-source-link" href="https://www.niddk.nih.gov/bwp" target="_blank" rel="noopener noreferrer" title="Mở trang tính gốc của NIH NIDDK">nguồn: NIH NIDDK</a>
+              </div>
+            </div>
+
+            <div class="bwp-shell">
+              <!-- Left Column: Starting Information -->
+              <div class="bwp-left-col">
+                <div class="bwp-section-bar">Starting Information</div>
+                <div class="bwp-kv-row"><span>Weight (kg)</span><input type="number" id="bwp-weight" min="20" max="300" step="0.1" value="70" /></div>
+                <div class="bwp-kv-row">
+                  <span>Sex</span>
+                  <select id="bwp-sex"><option value="Male" selected>Male</option><option value="Female">Female</option></select>
+                </div>
+                <div class="bwp-kv-row"><span>Age (yrs)</span><input type="number" id="bwp-age" min="10" max="120" value="26" /></div>
+                <div class="bwp-kv-row"><span>Height (cm)</span><input type="number" id="bwp-height" min="100" max="240" step="0.5" value="160" /></div>
+                <div class="bwp-kv-row">
+                  <span>Physical Activity Level</span>
+                  <div style="display:flex;gap:4px;align-items:center;">
+                    <input type="number" id="bwp-pal" min="1.0" max="2.5" step="0.05" value="1.6" style="width:68px;" />
+                    <button type="button" class="mini-btn" id="btn-bwp-pal-est">Estimate</button>
+                  </div>
+                </div>
+
+                <div id="bwp-adv-fields">
+                  <div class="bwp-kv-row">
+                    <span>Uncertainty Range (%)</span>
+                    <select id="bwp-uncertainty">
+                      <option value="0">0%</option>
+                      <option value="5">5%</option>
+                      <option value="10" selected>10%</option>
+                      <option value="15">15%</option>
+                      <option value="20">20%</option>
+                    </select>
+                  </div>
+                  <div class="bwp-kv-row"><span>% Calories from Carbs</span><input type="number" id="bwp-carb-pct" min="1" max="100" step="1" value="50" /></div>
+                  <div class="bwp-kv-row"><span>Sodium Intake (mg/day)</span><input type="number" id="bwp-sodium" min="0" max="20000" step="50" value="4000" /></div>
+                  <div class="bwp-kv-row">
+                    <span>% Body Fat</span>
+                    <div style="display:flex;gap:4px;">
+                      <input type="number" id="bwp-bfp" min="2" max="65" step="0.1" value="23.1" style="width:62px;" />
+                      <select id="bwp-bfp-mode" style="width:94px;"><option value="Estimated" selected>Estimated</option><option value="Custom">Custom</option></select>
+                    </div>
+                  </div>
+                  <div class="bwp-kv-row">
+                    <span>RMR (Cal/day)</span>
+                    <div style="display:flex;gap:4px;">
+                      <input type="number" id="bwp-rmr" min="500" max="5000" step="1" value="1576" style="width:62px;" />
+                      <select id="bwp-rmr-mode" style="width:94px;"><option value="Estimated" selected>Estimated</option><option value="Custom">Custom</option></select>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right Area: Goal / Lifestyle + Simulation -->
+              <div class="bwp-right-col">
+                <div class="bwp-tabs-row">
+                  <button type="button" class="bwp-tab-btn active" data-bwp-mode-tab="weight">Goal Weight</button>
+                  <button type="button" class="bwp-tab-btn" data-bwp-mode-tab="lifestyle">Lifestyle Change</button>
+                  <span class="form-error" id="bwp-error-msg" style="margin:0 0 0 10px;"></span>
+                </div>
+                <div class="bwp-warning-banner" id="bwp-warning-box" style="display:none;"></div>
+
+                <!-- Mode 1: Goal Weight -->
+                <div class="bwp-top-grid" id="bwp-panel-goal">
+                  <div class="bwp-subbox">
+                    <div class="bwp-subhead">Weight Goal</div>
+                    <div class="bwp-kv-row"><span>Goal Weight (kg)</span><input type="number" id="bwp-goal-weight" min="25" max="250" step="0.5" value="60" /></div>
+                    <div class="bwp-kv-row"><span>Reach goal in (days)</span><input type="number" id="bwp-goal-days" min="1" max="1825" step="1" value="180" /></div>
+                    <div class="bwp-kv-row"><span>Target Date</span><input type="date" id="bwp-goal-date" class="date-input bwp-date-inp" /></div>
+                    <div class="bwp-healthy-hint" id="bwp-healthy-range-hint">BMI chuẩn (18.5–25): -- kg</div>
+                  </div>
+                  <div class="bwp-subbox">
+                    <div class="bwp-subhead">Physical Activity Change (%)</div>
+                    <div class="bwp-kv-row">
+                      <span>Weight Change Phase (%)</span>
+                      <div style="display:flex;gap:4px;align-items:center;">
+                        <input type="number" id="bwp-act-chg-goal" min="-100" max="500" step="5" value="0" style="width:68px;" />
+                        <button type="button" class="mini-btn" data-bwp-act-est="bwp-act-chg-goal" title="Ước tính % thay đổi vận động từ bài tập"><i class="fas fa-calculator"></i></button>
+                      </div>
+                    </div>
+                    <div class="bwp-kv-row">
+                      <span>Maintenance Phase (%)</span>
+                      <div style="display:flex;gap:4px;align-items:center;">
+                        <input type="number" id="bwp-act-chg-maint" min="-100" max="500" step="5" value="0" style="width:68px;" />
+                        <button type="button" class="mini-btn" data-bwp-act-est="bwp-act-chg-maint" title="Ước tính % thay đổi vận động từ bài tập"><i class="fas fa-calculator"></i></button>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="bwp-subbox">
+                    <div class="bwp-subhead" style="display:flex;justify-content:space-between;align-items:center;">
+                      <span>Results</span>
+                      <div class="bwp-unit-toggle">
+                        <button type="button" class="mini-btn active" data-bwp-unit="kcal">Calories</button>
+                        <button type="button" class="mini-btn" data-bwp-unit="kj">Kilojoules</button>
+                      </div>
+                    </div>
+                    <div class="bwp-res-card"><span>Maintain current weight:</span><strong id="bwp-res-maint">0 kcal/ngày</strong></div>
+                    <div class="bwp-res-card"><span>Reach goal weight:</span><strong id="bwp-res-goal" style="color:var(--accent);">0 kcal/ngày</strong></div>
+                    <div class="bwp-res-card"><span>Maintain goal weight:</span><strong id="bwp-res-goal-maint" style="color:var(--green);">0 kcal/ngày</strong></div>
+                  </div>
+                </div>
+
+                <!-- Mode 2: Lifestyle Change -->
+                <div class="bwp-top-grid-2" id="bwp-panel-lifestyle" style="display:none;">
+                  <div class="bwp-subbox">
+                    <div class="bwp-subhead" style="display:flex;justify-content:space-between;align-items:center;">
+                      <span>Change 1</span>
+                      <label style="font-size:11.5px;display:flex;gap:8px;align-items:center;">
+                        <input type="checkbox" id="bwp-c1-on" checked /> On
+                        <input type="checkbox" id="bwp-c1-ramp" /> Ramp
+                      </label>
+                    </div>
+                    <div class="bwp-kv-row"><span>Starts on day</span><input type="number" id="bwp-c1-day" min="1" max="1800" value="90" /></div>
+                    <div class="bwp-kv-row"><span>Intake (Cal/day)</span><input type="number" id="bwp-c1-cals" min="0" max="8000" step="50" value="2000" /></div>
+                    <div class="bwp-kv-row">
+                      <span>Activity Change (%)</span>
+                      <div style="display:flex;gap:4px;align-items:center;">
+                        <input type="number" id="bwp-c1-act" min="-100" max="500" step="5" value="0" style="width:68px;" />
+                        <button type="button" class="mini-btn" data-bwp-act-est="bwp-c1-act" title="Ước tính % thay đổi vận động từ bài tập"><i class="fas fa-calculator"></i></button>
+                      </div>
+                    </div>
+                    <div class="bwp-kv-row"><span>Carbs (%)</span><input type="number" id="bwp-c1-carb" min="0" max="100" value="50" /></div>
+                    <div class="bwp-kv-row">
+                      <span>Sodium (mg/day)</span>
+                      <div style="display:flex;gap:4px;">
+                        <input type="number" id="bwp-c1-sodium" min="0" max="20000" value="3172" style="width:66px;" />
+                        <select id="bwp-c1-sodium-mode" style="width:88px;"><option value="Estimated" selected>Estimated</option><option value="Custom">Custom</option></select>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="bwp-subbox">
+                    <div class="bwp-subhead" style="display:flex;justify-content:space-between;align-items:center;">
+                      <span>Change 2</span>
+                      <label style="font-size:11.5px;display:flex;gap:8px;align-items:center;">
+                        <input type="checkbox" id="bwp-c2-on" checked /> On
+                        <input type="checkbox" id="bwp-c2-ramp" /> Ramp
+                      </label>
+                    </div>
+                    <div class="bwp-kv-row"><span>Starts on day</span><input type="number" id="bwp-c2-day" min="1" max="1800" value="180" /></div>
+                    <div class="bwp-kv-row"><span>Intake (Cal/day)</span><input type="number" id="bwp-c2-cals" min="0" max="8000" step="50" value="2500" /></div>
+                    <div class="bwp-kv-row">
+                      <span>Activity Change (%)</span>
+                      <div style="display:flex;gap:4px;align-items:center;">
+                        <input type="number" id="bwp-c2-act" min="-100" max="500" step="5" value="0" style="width:68px;" />
+                        <button type="button" class="mini-btn" data-bwp-act-est="bwp-c2-act" title="Ước tính % thay đổi vận động từ bài tập"><i class="fas fa-calculator"></i></button>
+                      </div>
+                    </div>
+                    <div class="bwp-kv-row"><span>Carbs (%)</span><input type="number" id="bwp-c2-carb" min="0" max="100" value="50" /></div>
+                    <div class="bwp-kv-row">
+                      <span>Sodium (mg/day)</span>
+                      <div style="display:flex;gap:4px;">
+                        <input type="number" id="bwp-c2-sodium" min="0" max="20000" value="3965" style="width:66px;" />
+                        <select id="bwp-c2-sodium-mode" style="width:88px;"><option value="Estimated" selected>Estimated</option><option value="Custom">Custom</option></select>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Simulation Displayed -->
+                <div class="bwp-sim-box">
+                  <div class="bwp-sim-top">
+                    <div style="display:flex;align-items:center;gap:6px;">
+                      <span>Length of Simulation</span>
+                      <input type="number" id="bwp-sim-days" min="14" max="1825" step="1" value="365" style="width:68px;" />
+                      <span>days</span>
+                    </div>
+                    <div class="bwp-kpi-strip">
+                      <span>Initial Weight: <strong class="bwp-pill" id="bwp-init-w">70</strong></span>
+                      <span>Initial % Fat: <strong class="bwp-pill" id="bwp-init-bf">23.1</strong></span>
+                      <span>Initial BMI: <strong class="bwp-pill" id="bwp-init-bmi">27.3</strong></span>
+                      <span>Final Weight: <strong class="bwp-pill" id="bwp-fin-w">60.2</strong></span>
+                      <span>Final % Fat: <strong class="bwp-pill" id="bwp-fin-bf">17.2</strong></span>
+                      <span>Final BMI: <strong class="bwp-pill" id="bwp-fin-bmi">23.5</strong></span>
+                    </div>
+                  </div>
+
+                  <div class="bwp-chart-toolbar">
+                    <div class="bwp-tabs-row" style="margin:0;">
+                      <button type="button" class="bwp-tab-btn active" data-bwp-chart-tab="Weight">Weight</button>
+                      <button type="button" class="bwp-tab-btn" data-bwp-chart-tab="BFP">Body Fat %</button>
+                      <button type="button" class="bwp-tab-btn" data-bwp-chart-tab="Energy">Intake &amp; Expenditure</button>
+                      <button type="button" class="bwp-tab-btn" data-bwp-chart-tab="Tabular">Tabular</button>
+                    </div>
+                    <button type="button" class="mini-btn" id="btn-bwp-export-csv"><i class="fas fa-download"></i> Export CSV</button>
+                  </div>
+
+                  <div id="bwp-chart-wrap" class="bwp-chart-wrap">
+                    <canvas id="bwp-chart-canvas"></canvas>
+                    <div id="bwp-chart-tooltip" class="metrics-tooltip" style="display:none;"></div>
+                  </div>
+
+                  <div id="bwp-table-wrap" style="display:none;">
+                    <div class="table-wrap">
+                      <table class="data-table compact-grid-table">
+                        <thead>
+                          <tr>
+                            <th class="num">Day</th>
+                            <th>Date</th>
+                            <th class="num">Weight (kg)</th>
+                            <th class="num">Range (Low–High)</th>
+                            <th class="num">% Fat</th>
+                            <th class="num">BMI</th>
+                            <th class="num">Fat (kg)</th>
+                            <th class="num">Lean/FFM (kg)</th>
+                            <th class="num">Intake</th>
+                            <th class="num">TEE</th>
+                          </tr>
+                        </thead>
+                        <tbody id="bwp-tbl-body"></tbody>
+                      </table>
+                    </div>
+                    <div style="display:flex;align-items:center;justify-content:space-between;margin-top:6px;">
+                      <span id="bwp-tbl-page-info" style="font-size:12px;color:var(--text-muted);">Trang 1 / 1</span>
+                      <div style="display:flex;gap:4px;">
+                        <button type="button" class="mini-btn" id="bwp-tbl-prev"><i class="fas fa-chevron-left"></i></button>
+                        <button type="button" class="mini-btn" id="bwp-tbl-next"><i class="fas fa-chevron-right"></i></button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODAL: RMR CALCULATOR (LEFT 3-FORMULA SIDEBAR) -->
+  <div class="modal-backdrop" id="modal-rmr" style="display:none;">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-header">
+        <h3><i class="fas fa-calculator"></i> Cấu Hình RMR &amp; Môi Trường Đi Làm</h3>
+        <button class="modal-close" data-close="modal-rmr" aria-label="Đóng"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="modal-body rmr-modal-split">
+        <aside class="rmr-formula-nav" id="rmr-formula-nav" aria-label="Chọn công thức RMR">
+          <input type="hidden" id="rmr-formula" value="mifflin" />
+          <button type="button" class="rmr-formula-btn active" data-rmr-formula="mifflin">
+            <span class="rmr-fn-title">Mifflin-St Jeor</span>
+            <small>không cần InBody</small>
+          </button>
+          <button type="button" class="rmr-formula-btn" data-rmr-formula="katch">
+            <span class="rmr-fn-title">Katch-McArdle</span>
+            <small>cho người mới</small>
+          </button>
+          <button type="button" class="rmr-formula-btn" data-rmr-formula="cunningham">
+            <span class="rmr-fn-title">Cunningham</span>
+            <small>cho người cũ</small>
+          </button>
+        </aside>
+
+        <div class="rmr-modal-right">
+          <div class="form-grid">
+            <label class="field rmr-mifflin-field">
+              <span>Giới tính</span>
+              <select id="rmr-gender">
+                <option value="male">Nam giới (+5)</option>
+                <option value="female">Nữ giới (-161)</option>
+              </select>
+            </label>
+            <label class="field rmr-mifflin-field">
+              <span>Tuổi</span>
+              <input type="number" id="rmr-age" min="10" max="100" value="28" />
+            </label>
+            <label class="field">
+              <span>Cân nặng hiện tại (kg)</span>
+              <input type="number" id="rmr-weight" min="30" max="250" step="0.1" value="70" />
+            </label>
+            <label class="field rmr-mifflin-field">
+              <span>Chiều cao (cm)</span>
+              <input type="number" id="rmr-height" min="100" max="230" step="0.5" value="170" />
+            </label>
+            <div id="rmr-katch-fields" class="field-full form-grid" style="display:none;">
+              <label class="field">
+                <span>Tỷ lệ mỡ cơ thể (% Body Fat)</span>
+                <input type="number" id="rmr-bodyfat" min="3" max="60" step="0.1" value="18" />
+              </label>
+              <label class="field">
+                <span>Khối lượng cơ nạc LBM (kg)</span>
+                <input type="number" id="rmr-lbm" min="15" max="150" step="0.1" value="57.4" />
+              </label>
+            </div>
+            <label class="field field-full">
+              <span>Hệ số môi trường đi làm (x)</span>
+              <select id="rmr-work-factor">
+                <option value="1.2">1.2 — Văn phòng / Ngồi nhiều</option>
+                <option value="1.375">1.375 — Đi lại nhẹ / Bán hàng</option>
+                <option value="1.55">1.55 — Đứng &amp; di chuyển nhiều</option>
+                <option value="1.725">1.725 — Lao động thể lực nặng</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Mục tiêu</span>
+              <select id="rmr-goal">
+                <option value="cut">Giảm mỡ (-10% đến -25% TDEE)</option>
+                <option value="maintain">Duy trì / Recomp (-10% đến +5% TDEE)</option>
+                <option value="bulk">Tăng cơ (+5% đến +15% TDEE)</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Cân nặng mục tiêu (kg)</span>
+              <input type="number" id="rmr-target-weight" min="30" max="250" step="0.5" value="65" />
+            </label>
+          </div>
+          <div class="formula-preview" id="rmr-formula-preview"></div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-close="modal-rmr">Hủy</button>
+        <button class="btn btn-primary" id="btn-save-rmr">OK — Lưu RMR</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: CUSTOM FOODS (GEAR BUTTON) -->
+  <div class="modal-backdrop" id="modal-custom-foods" style="display:none;">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-header">
+        <h3><i class="fas fa-cog"></i> Quản Lý Đồ Ăn &amp; Đơn Vị Custom</h3>
+        <button class="modal-close" data-close="modal-custom-foods" aria-label="Đóng"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-desc">Thêm món ăn với đơn vị tự định nghĩa (ví dụ: <strong>bát</strong> cơm trắng, <strong>quả</strong> trứng, <strong>cốc</strong> sữa, <strong>lạng</strong>...). Khi chọn trong bảng Calo In, hệ thống sẽ nhân theo đúng đơn vị này.</p>
+        <div class="form-grid custom-food-form">
+          <input type="hidden" id="cf-edit-id" />
+          <label class="field">
+            <span>Tên món ăn *</span>
+            <input type="text" id="cf-name" placeholder="VD: Cơm trắng (bát tự cân)" />
+          </label>
+          <label class="field">
+            <span>Đơn vị tính *</span>
+            <input type="text" id="cf-unit" placeholder="VD: bát, quả, lạng, cái" value="bát" />
+          </label>
+          <label class="field">
+            <span>Carb (g / 1 đơn vị)</span>
+            <input type="number" id="cf-carb" min="0" step="0.1" value="0" />
+          </label>
+          <label class="field">
+            <span>Protein (g / 1 đơn vị)</span>
+            <input type="number" id="cf-pro" min="0" step="0.1" value="0" />
+          </label>
+          <label class="field">
+            <span>Lipid (g / 1 đơn vị)</span>
+            <input type="number" id="cf-lipid" min="0" step="0.1" value="0" />
+          </label>
+          <label class="field">
+            <span>Calo (tự tính 4C+4P+9L hoặc sửa)</span>
+            <input type="number" id="cf-kcal" min="0" step="1" value="0" />
+          </label>
+          <label class="field">
+            <span>Chỉ số GI</span>
+            <select id="cf-gi">
+              <option value="Thấp">Thấp (≤55)</option>
+              <option value="Trung bình">Trung bình (56–69)</option>
+              <option value="Cao">Cao (≥70)</option>
+              <option value="Không đáng kể">Không đáng kể (Đạm/Béo)</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Ghi chú (ưu/nhược)</span>
+            <input type="text" id="cf-note" placeholder="VD: Cân thực tế 150g/bát" />
+          </label>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:10px;">
+          <button class="btn btn-primary btn-sm" id="btn-cf-save"><i class="fas fa-save"></i> Lưu món custom</button>
+          <button class="btn btn-secondary btn-sm" id="btn-cf-reset" style="display:none;">Hủy sửa</button>
+        </div>
+        <hr class="divider" />
+        <div class="cf-list-wrap" id="cf-list"></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-close="modal-custom-foods">Đóng</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: SWITCH USERDATA (BACKEND) -->
+  <div class="modal-backdrop" id="modal-switch-user" style="display:none;">
+    <div class="modal-dialog modal-sm">
+      <div class="modal-header">
+        <h3><i class="fas fa-sync-alt"></i> Đổi Userdata</h3>
+        <button class="modal-close" data-close="modal-switch-user" aria-label="Đóng"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="modal-body">
+        <label class="field field-full">
+          <span>Nhập mã / tên Userdata hiện có</span>
+          <input type="text" id="switch-user-input" placeholder="VD: a7K9mP2x" maxlength="16" />
+        </label>
+        <div class="form-error" id="switch-user-error"></div>
+        <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-primary btn-sm" id="btn-do-switch-user">Tải dữ liệu này</button>
+          <button class="btn btn-secondary btn-sm" id="btn-create-new-user"><i class="fas fa-magic"></i> Tạo mã 8 ký tự mới</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: RENAME USERDATA (BACKEND / USERBASE) -->
+  <div class="modal-backdrop" id="modal-rename-user" style="display:none;">
+    <div class="modal-dialog modal-sm">
+      <div class="modal-header">
+        <h3 id="rename-modal-title"><i class="fas fa-pen"></i> Đổi Tên Userdata</h3>
+        <button class="modal-close" data-close="modal-rename-user" aria-label="Đóng"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-desc" id="rename-modal-desc">Chỉ dùng <code>a-z</code>, <code>A-Z</code>, <code>0-9</code>, <code>-</code>, <code>_</code>. Không dấu cách, dài 6–16 ký tự. Backend sẽ kiểm tra trùng lặp.</p>
+        <label class="field field-full">
+          <span>Tên mới</span>
+          <input type="text" id="rename-user-input" placeholder="6-16 ký tự (VD: Giang_2026)" maxlength="16" />
+        </label>
+        <div class="form-error" id="rename-user-error"></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-close="modal-rename-user">Hủy</button>
+        <button class="btn btn-primary" id="btn-do-rename-user">Xác nhận đổi</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: USERBASE LOGIN / REGISTER -->
+  <div class="modal-backdrop" id="modal-userbase-auth" style="display:none;">
+    <div class="modal-dialog modal-sm">
+      <div class="modal-header">
+        <h3><i class="fas fa-user-shield"></i> Userbase — Tài Khoản</h3>
+        <button class="modal-close" data-close="modal-userbase-auth" aria-label="Đóng"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="ub-auth-tabs" role="tablist" aria-label="Chọn đăng nhập hoặc đăng ký">
+          <button type="button" class="ub-auth-tab active" data-ub-tab="login" id="ub-tab-login" role="tab" aria-selected="true">Login</button>
+          <button type="button" class="ub-auth-tab" data-ub-tab="register" id="ub-tab-register" role="tab" aria-selected="false">Register</button>
+        </div>
+        <form id="ub-auth-form" class="ub-auth-form" novalidate>
+          <label class="field field-full" id="ub-field-username">
+            <span>Username</span>
+            <input type="text" id="ub-auth-username" placeholder="6–16 ký tự (a-z, A-Z, 0-9, -, _)" maxlength="16" autocomplete="username" />
+          </label>
+          <label class="field field-full" id="ub-field-email" style="display:none;">
+            <span>Email</span>
+            <input type="email" id="ub-auth-email" placeholder="VD: user@example.com" autocomplete="email" />
+          </label>
+          <label class="field field-full" id="ub-field-password">
+            <span>Password</span>
+            <input type="password" id="ub-auth-password" placeholder="Tối thiểu 6 ký tự, chữ hoa, thường &amp; số" autocomplete="current-password" />
+          </label>
+          <label class="field field-full" id="ub-field-confirm" style="display:none;">
+            <span>Confirm Password</span>
+            <input type="password" id="ub-auth-confirm" placeholder="Nhập lại mật khẩu" autocomplete="new-password" />
+          </label>
+          <div class="ub-rule-hint" id="ub-register-rules" style="display:none;">
+            • Username: <code>6–16</code> ký tự (<code>a-z</code>, <code>A-Z</code>, <code>0-9</code>, <code>-</code>, <code>_</code>), không khoảng trắng.<br />
+            • Password: tối thiểu <code>6</code> ký tự, gồm chữ hoa, chữ thường và số.
+          </div>
+          <div class="form-error" id="ub-auth-error"></div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-close="modal-userbase-auth">Hủy</button>
+        <button type="submit" form="ub-auth-form" class="btn btn-primary" id="btn-ub-submit">Login</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: IMPORT SCHEDULE JSON -->
+  <div class="modal-backdrop" id="modal-import-schedule" style="display:none;">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-header">
+        <h3><i class="fas fa-file-import"></i> Import Lịch Tập Từ JSON (AI-Friendly)</h3>
+        <button class="modal-close" data-close="modal-import-schedule" aria-label="Đóng"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-desc">Dán chuỗi JSON lịch tập theo mẫu bên dưới. Bạn có thể bấm <strong>Copy mẫu cho AI</strong> để gửi cho AI tự sinh lịch tập nhiều tuần theo đúng cấu trúc.</p>
+        <div class="import-template-box">
+          <div class="import-template-head">
+            <span>Mẫu chuẩn JSON</span>
+            <button type="button" class="mini-btn" id="btn-copy-schedule-sample"><i class="far fa-clipboard"></i> Copy mẫu cho AI</button>
+          </div>
+          <pre class="import-sample-pre" id="import-sample-pre"></pre>
+        </div>
+        <label class="field field-full" style="margin-top:10px;">
+          <span>Dán JSON lịch tập vào đây</span>
+          <textarea id="import-schedule-textarea" class="import-textarea" rows="8" placeholder='[{"date": "2026-11-26", "label": "Tập chân", "workouts": [{"exercise": "Squats", "reps": 15, "sets": 4}]}]'></textarea>
+        </label>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:10px;">
+          <label style="display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--text-muted);">
+            <span>Chế độ nhập:</span>
+            <select id="import-schedule-mode">
+              <option value="overwrite">Ghi đè các ngày trùng</option>
+              <option value="merge">Gộp thêm bài tập vào ngày trùng</option>
+            </select>
+          </label>
+          <span class="form-error" id="import-schedule-msg" style="margin:0;"></span>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-close="modal-import-schedule">Đóng</button>
+        <button class="btn btn-primary btn-emoji" id="btn-do-import-schedule" title="Import vào lịch" aria-label="Import vào lịch"><i class="fas fa-file-import"></i></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: RESOURCE SUMMARY & FULL TRANSLATION READER -->
+  <div class="modal-backdrop" id="modal-resource-reader" style="display:none;">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-header">
+        <h3 id="res-reader-title" style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"><i class="far fa-file-alt"></i> Tài liệu tham khảo</h3>
+        <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">
+          <a id="res-reader-ext" class="mini-btn" href="#" target="_blank" rel="noopener noreferrer" style="text-decoration:none;"><i class="fas fa-external-link-alt"></i> Mở gốc</a>
+          <button class="modal-close" data-close="modal-resource-reader" aria-label="Đóng"><i class="fas fa-times"></i></button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <!-- SUMMARY SECTION (visible by default) -->
+        <div id="res-summary-section">
+          <div class="reader-section-head">
+            <div style="display:flex;align-items:center;gap:8px;">
+              <button type="button" class="reader-chevron-btn" id="btn-toggle-summary" title="Ẩn / Hiện tóm tắt"><i class="fas fa-chevron-down"></i></button>
+              <strong class="reader-section-title"><i class="fas fa-thumbtack"></i> Tóm tắt ý chính</strong>
+              <span class="badge badge-blue" id="res-summary-custom-badge" style="display:none;">Đã sửa</span>
+            </div>
+            <button type="button" class="inline-pen-btn" id="btn-edit-summary" title="Sửa tóm tắt" aria-label="Sửa tóm tắt"><i class="fas fa-pen"></i></button>
+          </div>
+          <div id="res-summary-body" class="reader-section-body"></div>
+          <div class="reader-switch-row">
+            <button type="button" class="btn btn-primary btn-sm" id="btn-read-more"><i class="fas fa-book-open"></i> Read more — Xem nội dung dịch đầy đủ</button>
+          </div>
+        </div>
+
+        <!-- FULL TRANSLATION SECTION (hidden until Read more is clicked) -->
+        <div id="res-full-section" style="display:none;">
+          <div class="reader-switch-row" style="margin-top:0;margin-bottom:10px;">
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-back-summary"><i class="fas fa-arrow-left"></i> Quay lại Tóm tắt</button>
+          </div>
+          <div class="reader-section-head">
+            <div style="display:flex;align-items:center;gap:8px;">
+              <button type="button" class="reader-chevron-btn" id="btn-toggle-full" title="Ẩn / Hiện nội dung dịch"><i class="fas fa-chevron-down"></i></button>
+              <strong class="reader-section-title"><i class="fas fa-scroll"></i> Nội dung dịch đầy đủ</strong>
+              <span class="badge badge-blue" id="res-full-custom-badge" style="display:none;">Đã sửa</span>
+            </div>
+            <button type="button" class="inline-pen-btn" id="btn-edit-full" title="Sửa nội dung dịch" aria-label="Sửa nội dung dịch"><i class="fas fa-pen"></i></button>
+          </div>
+          <div id="res-full-body" class="reader-section-body"></div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-close="modal-resource-reader">Đóng</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: WHEY PROTEIN CALCULATOR -->
+  <div class="modal-backdrop" id="modal-whey-calc" style="display:none;">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3><i class="fas fa-blender"></i> Tính Lượng Whey Bù Đủ Protein Trong Ngày</h3>
+        <button class="modal-close" data-close="modal-whey-calc" aria-label="Đóng"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="formula-preview" id="whey-status-box" style="margin-top:0;margin-bottom:12px;"></div>
+        <div class="form-grid">
+          <label class="field">
+            <span>Mục tiêu Protein (Sách mới: 50–175g/ngày)</span>
+            <select id="whey-target-mode">
+              <option value="1.2">Cơ bản — 1.2 g/kg (khung 50–175g)</option>
+              <option value="1.6" selected>Cân bằng — 1.6 g/kg (khuyên dùng, 50–175g)</option>
+              <option value="2.0">Tập nặng — 2.0 g/kg (trần 175g)</option>
+              <option value="custom">Tự nhập mục tiêu (g)</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Mục tiêu Protein ngày (g)</span>
+            <input type="number" id="whey-target-pro" min="20" max="400" step="1" value="150" />
+          </label>
+          <label class="field field-full">
+            <span>Loại Whey (Pro / Calo mỗi muỗng)</span>
+            <select id="whey-type-select"></select>
+          </label>
+          <label class="field field-full">
+            <span>Số muỗng cần thêm vào bảng Calo In (có thể chỉnh tay)</span>
+            <input type="number" id="whey-scoops-input" min="0.5" max="10" step="0.5" value="1" />
+          </label>
+        </div>
+        <div class="formula-preview" id="whey-add-preview"></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-close="modal-whey-calc">Hủy</button>
+        <button class="btn btn-primary" id="btn-add-whey-to-calo"><i class="fas fa-plus"></i> Thêm vào Calo In</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: DAILY BODY METRICS TRACKER (CALENDAR) -->
+  <div class="modal-backdrop" id="modal-body-metrics" style="display:none;">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="track-metrics-title"><i class="fas fa-ruler-combined"></i> Track Thông Số Cơ Thể</h3>
+        <button class="modal-close" data-close="modal-body-metrics" aria-label="Đóng"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="table-wrap">
+          <table class="data-table compact-grid-table" id="track-metrics-table">
+            <thead>
+              <tr>
+                <th style="min-width:155px;">Tên thông số</th>
+                <th class="num" style="width:95px;">Số đo</th>
+                <th style="width:85px;">Đơn vị</th>
+                <th style="width:42px;"></th>
+              </tr>
+            </thead>
+            <tbody id="track-metrics-tbody"></tbody>
+          </table>
+        </div>
+        <div style="margin-top:8px;">
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-tm-add"><i class="fas fa-plus"></i> Thêm thông số</button>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-close="modal-body-metrics">Cancel</button>
+        <button type="button" class="btn btn-primary" id="btn-tm-save"><i class="fas fa-save"></i> Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: NIDDK PAL ESTIMATOR -->
+  <div class="modal-backdrop" id="modal-bwp-pal" style="display:none;">
+    <div class="modal-dialog modal-sm">
+      <div class="modal-header">
+        <h3><i class="fas fa-running"></i> Estimate Physical Activity Level</h3>
+        <button class="modal-close" data-close="modal-bwp-pal" aria-label="Đóng"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="form-grid" style="grid-template-columns:1fr;">
+          <label class="field">
+            <span>Work Activity Level</span>
+            <select id="bwp-pal-work">
+              <option value="Very Light">Very Light (Ngồi máy tính/bàn làm việc)</option>
+              <option value="Light" selected>Light (Bán hàng/văn phòng nhẹ)</option>
+              <option value="Moderate">Moderate (Dọn dẹp, bếp, giao hàng)</option>
+              <option value="Heavy">Heavy (Xây dựng, nông nghiệp nặng)</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Leisure Activity Level</span>
+            <select id="bwp-pal-leisure">
+              <option value="Very Light">Very Light (Hầu như không vận động)</option>
+              <option value="Light">Light (Đi bộ nhẹ ~1 lần/tuần)</option>
+              <option value="Moderate" selected>Moderate (Vận động đều >= 1 lần/tuần)</option>
+              <option value="Active">Active (Tập luyện > 1 lần/tuần)</option>
+              <option value="Very Active">Very Active (Tập nặng nhiều lần/tuần)</option>
+            </select>
+          </label>
+        </div>
+        <div class="formula-preview" id="bwp-pal-preview">PAL ước tính = 1.6</div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-close="modal-bwp-pal">Cancel</button>
+        <button type="button" class="btn btn-primary" id="btn-bwp-pal-apply">Apply PAL</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: NIDDK PHYSICAL ACTIVITY CHANGE ESTIMATOR -->
+  <div class="modal-backdrop" id="modal-bwp-act-change" style="display:none;">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-header">
+        <h3><i class="fas fa-running"></i> Estimate % Change in Physical Activity (NIH NIDDK)</h3>
+        <button class="modal-close" data-close="modal-bwp-act-change" aria-label="Đóng"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-desc">Thêm hoặc bớt hoạt động thể chất so với mức vận động nền hiện tại. Hệ thống tự quy đổi theo công thức MET của NIH NIDDK ra <code>% thay đổi</code>.</p>
+        <div id="bwp-act-rows" class="bwp-act-rows"></div>
+        <div style="margin-top:8px;">
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-bwp-act-add"><i class="fas fa-plus"></i> Thêm hoạt động</button>
+        </div>
+        <div class="formula-preview" id="bwp-act-preview">Thay đổi tương đương: 0% so với vận động nền</div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-close="modal-bwp-act-change">Cancel</button>
+        <button type="button" class="btn btn-primary" id="btn-bwp-act-apply">Apply % Change</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: IMAGE LIGHTBOX -->
+  <div class="modal-backdrop" id="modal-lightbox" style="display:none;">
+    <div class="lightbox-inner">
+      <button class="lightbox-close" data-close="modal-lightbox" aria-label="Đóng"><i class="fas fa-times"></i></button>
+      <img id="lightbox-img" src="" alt="Minh họa bài tập" />
+      <div id="lightbox-caption" class="lightbox-caption"></div>
+    </div>
+  </div>
+
+  <!-- Classic Scripts (No ES Modules, works directly via file://) -->
+  <script src="vendor/three.min.js"></script>
+  <script src="vendor/OrbitControls.js"></script>
+  <script src="vendor/GLTFLoader.js"></script>
+  <script src="data/anatomy_model.js"></script>
+  <script src="data/foods.js"></script>
+  <script src="data/exercises.js"></script>
+  <script src="data/knowledge.js"></script>
+  <script src="vendor/userbase.js"></script>
+  <script src="assets/storage.js"></script>
+  <script src="assets/calo.js"></script>
+  <script src="assets/calendar.js"></script>
+  <script src="assets/anatomy3d.js"></script>
+  <script src="assets/knowledge.js"></script>
+  <script src="assets/hall_bwp.js"></script>
+  <script src="assets/analytics.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

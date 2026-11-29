@@ -1,0 +1,817 @@
+(function () {
+  const LOCAL_DATA_KEY = "yoyg_local_data_v1";
+  const BACKEND_UID_KEY = "yoyg_backend_user_id";
+  const USERBASE_APP_ID = "3524161b-599a-4758-a7a5-b39b763cbb91";
+  const USERBASE_DB_NAME = "yoyg_userdata_v1";
+  const USER_ID_RE = /^[a-zA-Z0-9_-]{6,16}$/;
+  const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  const UB_MAX_ITEM_BYTES = 8000;
+  const UB_MAX_TX_OPS = 10;
+
+  function isValidPassword(pw) {
+    return (
+      typeof pw === "string" &&
+      pw.length >= 6 &&
+      /[a-z]/.test(pw) &&
+      /[A-Z]/.test(pw) &&
+      /[0-9]/.test(pw)
+    );
+  }
+
+  function defaultData() {
+    return {
+      profile: {
+        gender: "male",
+        weightKg: 70,
+        heightCm: 170,
+        age: 28,
+        rmrFormula: "mifflin",
+        bodyFatPct: 18,
+        lbmKg: 57.4,
+        workFactor: 1.2,
+        activityFactor: 1.2,
+        goal: "cut",
+        targetWeightKg: 65,
+        rmr: 1628,
+        baseOut: 1954,
+      },
+      customFoods: [],
+      days: {},
+      exerciseNotes: {},
+      deletedRefs: {},
+      resourceEdits: {},
+    };
+  }
+
+  function clone(obj) {
+    return JSON.parse(JSON.stringify(obj));
+  }
+
+  function snapWorkFactor(raw) {
+    const allowed = [1.2, 1.375, 1.55, 1.725];
+    const num = Number(raw);
+    if (!Number.isFinite(num)) return 1.2;
+    let best = 1.2;
+    let bestDiff = Infinity;
+    for (const a of allowed) {
+      const d = Math.abs(num - a);
+      if (d < bestDiff) {
+        bestDiff = d;
+        best = a;
+      }
+    }
+    return best;
+  }
+
+  function ensureDayShape(day) {
+    const out = day && typeof day === "object" ? day : {};
+    if (!Array.isArray(out.foods)) out.foods = [];
+    if (!Array.isArray(out.workouts)) out.workouts = [];
+    out.workouts = out.workouts.map((w) => {
+      if (!w || typeof w !== "object") return w;
+      if (w.minutes !== null && w.minutes !== undefined && w.minutes !== "") {
+        const wm = Number(w.minutes);
+        w.minutes = Number.isFinite(wm) && wm >= 0 ? wm : null;
+      } else {
+        w.minutes = null;
+      }
+      return w;
+    });
+    if (!Array.isArray(out.cardios)) out.cardios = [];
+    if (out.workoutMinutes !== null && out.workoutMinutes !== undefined && out.workoutMinutes !== "") {
+      const m = Number(out.workoutMinutes);
+      out.workoutMinutes = Number.isFinite(m) && m >= 0 ? m : null;
+    } else {
+      out.workoutMinutes = null;
+    }
+    if (!out.metrics || typeof out.metrics !== "object" || Array.isArray(out.metrics)) {
+      out.metrics = null;
+    }
+    return out;
+  }
+
+  function ensureShape(data) {
+    const base = defaultData();
+    const out = Object.assign(base, data || {});
+    const rawProfile = (data && data.profile) || {};
+    out.profile = Object.assign(defaultData().profile, rawProfile);
+
+    if (!["mifflin", "katch", "cunningham"].includes(out.profile.rmrFormula)) {
+      out.profile.rmrFormula = "mifflin";
+    }
+    const w = Number(out.profile.weightKg) || 70;
+    let bf = Number(out.profile.bodyFatPct);
+    if (!Number.isFinite(bf) || bf < 3 || bf > 60) bf = 18;
+    out.profile.bodyFatPct = Math.round(bf * 10) / 10;
+
+    let lbm = Number(out.profile.lbmKg);
+    if (!Number.isFinite(lbm) || lbm <= 0 || lbm > w) {
+      lbm = Math.round(w * (1 - out.profile.bodyFatPct / 100) * 10) / 10;
+    }
+    out.profile.lbmKg = lbm;
+
+    const wf = snapWorkFactor(
+      rawProfile.workFactor != null
+        ? rawProfile.workFactor
+        : rawProfile.allInFactor != null
+          ? rawProfile.allInFactor
+          : rawProfile.activityFactor
+    );
+    out.profile.workFactor = wf;
+    out.profile.activityFactor = wf;
+
+    if (!Array.isArray(out.customFoods)) out.customFoods = [];
+    if (!out.days || typeof out.days !== "object") out.days = {};
+    Object.keys(out.days).forEach((k) => {
+      out.days[k] = ensureDayShape(out.days[k]);
+    });
+    if (!out.exerciseNotes || typeof out.exerciseNotes !== "object") out.exerciseNotes = {};
+    if (!out.deletedRefs || typeof out.deletedRefs !== "object") out.deletedRefs = {};
+    if (!out.resourceEdits || typeof out.resourceEdits !== "object") out.resourceEdits = {};
+    return out;
+  }
+
+  function getApiBases() {
+    const bases = [];
+    if (window.location.protocol === "http:" || window.location.protocol === "https:") {
+      bases.push(window.location.origin);
+    }
+    if (!bases.includes("http://127.0.0.1:8765")) bases.push("http://127.0.0.1:8765");
+    if (!bases.includes("http://localhost:8765")) bases.push("http://localhost:8765");
+    return bases;
+  }
+
+  async function fetchWithTimeout(url, options, timeoutMs) {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), timeoutMs || 1200);
+    try {
+      return await fetch(url, Object.assign({}, options || {}, { signal: ctrl.signal }));
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  function utf8ByteLength(str) {
+    if (window.TextEncoder) {
+      return new TextEncoder().encode(str).length;
+    }
+    return unescape(encodeURIComponent(str)).length;
+  }
+
+  function buildUbChunks(jsonStr, rev) {
+    const chunks = [];
+    let pos = 0;
+    let idx = 0;
+    while (pos < jsonStr.length || idx === 0) {
+      let step = Math.min(3200, jsonStr.length - pos);
+      let slice = jsonStr.slice(pos, pos + step);
+      while (step > 200 && utf8ByteLength(JSON.stringify({ rev, idx, d: slice })) > UB_MAX_ITEM_BYTES) {
+        step = Math.floor(step * 0.7);
+        slice = jsonStr.slice(pos, pos + step);
+      }
+      chunks.push({ rev, idx, d: slice });
+      pos += step;
+      idx += 1;
+      if (pos >= jsonStr.length) break;
+    }
+    return chunks;
+  }
+
+  function formatUbError(err, attemptedUsername) {
+    if (!err) return "Có lỗi xảy ra với Userbase.";
+    const name = err.name || "";
+    switch (name) {
+      case "UsernameAlreadyExists":
+        return `Username '${attemptedUsername || ""}' đã tồn tại, vui lòng chọn tên khác.`;
+      case "UsernameOrPasswordMismatch":
+        return "Sai username hoặc mật khẩu.";
+      case "UserNotFound":
+        return "Không tìm thấy tài khoản này.";
+      case "EmailNotValid":
+        return "Địa chỉ email không hợp lệ.";
+      case "PasswordTooShort":
+        return "Mật khẩu tối thiểu 6 ký tự.";
+      case "PasswordAttemptLimitExceeded":
+        return "Thử sai quá nhiều lần. Vui lòng đợi giây lát rồi thử lại.";
+      case "DomainNotWhitelisted":
+        return `Tên miền (${window.location.origin}) chưa được whitelist trong Userbase Dashboard.`;
+      case "AppIdNotValid":
+        return "Mã App ID Userbase không hợp lệ.";
+      case "Timeout":
+        return "Kết nối Userbase bị quá thời gian (Timeout).";
+      case "Reconnecting":
+        return "Userbase đang kết nối lại, vui lòng thử lại sau giây lát.";
+      case "UserNotSignedIn":
+        return "Bạn chưa đăng nhập Userbase.";
+      default:
+        return err.message || "Lỗi kết nối Userbase.";
+    }
+  }
+
+  const Store = {
+    mode: "local", // "local" | "backend" | "userbase"
+    apiBase: null,
+    userId: null,
+    ubUser: null,
+    _ubInitialized: false,
+    _ubDbOpen: false,
+    _ubDbReady: false,
+    _ubItems: new Map(),
+    _ubWriteQueue: Promise.resolve(),
+    _lastSavedUbRev: null,
+    _pendingMode: null,
+    data: defaultData(),
+    _saveTimer: null,
+    _listeners: [],
+    _remoteListeners: [],
+
+    onChange(fn) {
+      this._listeners.push(fn);
+    },
+
+    onRemoteData(fn) {
+      this._remoteListeners.push(fn);
+    },
+
+    _notify(statusText) {
+      this._listeners.forEach((fn) => fn(this, statusText));
+    },
+
+    _notifyRemoteData() {
+      this._remoteListeners.forEach((fn) => fn(this));
+    },
+
+    getUbUsername() {
+      if (!this.ubUser) return null;
+      const profileName = this.ubUser.profile && this.ubUser.profile.displayName;
+      return profileName || this.ubUser.username || null;
+    },
+
+    loadLocalData() {
+      try {
+        const raw = localStorage.getItem(LOCAL_DATA_KEY);
+        if (raw) return ensureShape(JSON.parse(raw));
+      } catch (e) {}
+      return defaultData();
+    },
+
+    saveLocalData() {
+      try {
+        localStorage.setItem(LOCAL_DATA_KEY, JSON.stringify(this.data));
+      } catch (e) {}
+    },
+
+    async findBackendBase() {
+      for (const base of getApiBases()) {
+        try {
+          const res = await fetchWithTimeout(`${base}/api/ping`, { method: "GET" }, 900);
+          if (res.ok) {
+            const json = await res.json();
+            if (json && json.ok) return base;
+          }
+        } catch (e) {}
+      }
+      return null;
+    },
+
+    async detectBackend() {
+      const base = await this.findBackendBase();
+      if (base) {
+        this.apiBase = base;
+        this.mode = "backend";
+        return true;
+      }
+      this.apiBase = null;
+      this.mode = "local";
+      return false;
+    },
+
+    async _loadOrCreateBackendUser() {
+      const savedId = localStorage.getItem(BACKEND_UID_KEY);
+      if (savedId && USER_ID_RE.test(savedId)) {
+        try {
+          const r = await fetchWithTimeout(`${this.apiBase}/api/user/${encodeURIComponent(savedId)}`, {}, 2000);
+          if (r.ok) {
+            const j = await r.json();
+            this.userId = j.id;
+            this.data = ensureShape(j.data);
+            this._notify("Đã đồng bộ Backend");
+            return;
+          }
+        } catch (e) {}
+      }
+      await this.createNewBackendUser(this.loadLocalData());
+    },
+
+    async init() {
+      const base = await this.findBackendBase();
+      if (base) {
+        this.apiBase = base;
+        this.mode = "backend";
+        await this._loadOrCreateBackendUser();
+      } else {
+        this.apiBase = null;
+        this.mode = "local";
+        this.userId = null;
+        this.data = this.loadLocalData();
+        this._notify("Static Web");
+      }
+    },
+
+    async flushPendingSave() {
+      if (!this._saveTimer) return;
+      clearTimeout(this._saveTimer);
+      this._saveTimer = null;
+      const modeToFlush = this._pendingMode || this.mode;
+      this._pendingMode = null;
+      if (modeToFlush === "backend" && this.apiBase && this.userId) {
+        await this._pushToBackend();
+      } else if (modeToFlush === "userbase" && this.ubUser && this._ubDbOpen) {
+        await this._pushToUserbase();
+      }
+    },
+
+    async setMode(targetMode) {
+      if (!["local", "backend", "userbase"].includes(targetMode)) return;
+      await this.flushPendingSave();
+
+      if (targetMode === "local") {
+        this.mode = "local";
+        this.data = this.loadLocalData();
+        this._notify("LocalStorage");
+        return;
+      }
+
+      if (targetMode === "backend") {
+        this.mode = "backend";
+        this._notify("Đang kết nối...");
+        const base = await this.findBackendBase();
+        if (base) {
+          this.apiBase = base;
+          await this._loadOrCreateBackendUser();
+        } else {
+          this.apiBase = null;
+          this.userId = null;
+          this.data = this.loadLocalData();
+          this._notify("Chưa bật Backend");
+        }
+        return;
+      }
+
+      // targetMode === "userbase"
+      this.mode = "userbase";
+      this._notify("Đang kiểm tra...");
+      try {
+        const session = await this.ensureUserbaseInit();
+        if (session && session.user) {
+          this.ubUser = session.user;
+          await this.openUserbaseDb(this.loadLocalData());
+          this._notify("Đã đồng bộ Userbase");
+        } else {
+          this.ubUser = null;
+          this._ubDbOpen = false;
+          this._ubDbReady = false;
+          this._ubItems.clear();
+          this.data = this.loadLocalData();
+          this._notify("Chưa đăng nhập");
+        }
+      } catch (e) {
+        this.ubUser = null;
+        this._ubDbOpen = false;
+        this._ubDbReady = false;
+        this._notify(e.message || "Lỗi Userbase");
+      }
+    },
+
+    async ensureUserbaseInit() {
+      if (!window.userbase) {
+        throw new Error("Không tải được thư viện Userbase SDK.");
+      }
+      if (!window.crypto || !window.crypto.subtle) {
+        throw new Error("Trình duyệt không hỗ trợ WebCrypto (cần HTTPS hoặc localhost để dùng Userbase).");
+      }
+      const session = await window.userbase.init({
+        appId: USERBASE_APP_ID,
+        updateUserHandler: (payload) => {
+          if (payload && payload.user) {
+            this.ubUser = payload.user;
+            if (this.mode === "userbase") {
+              this._notify("Đã cập nhật User");
+            }
+          }
+        },
+      });
+      this._ubInitialized = true;
+      return session;
+    },
+
+    _assembleFromUbItems(map) {
+      const meta = map.get("meta");
+      if (!meta || !Number.isInteger(meta.totalChunks) || meta.totalChunks <= 0) {
+        return null;
+      }
+      const parts = [];
+      for (let i = 0; i < meta.totalChunks; i++) {
+        const chunk = map.get(`chunk_${i}`);
+        if (!chunk || chunk.rev !== meta.rev || typeof chunk.d !== "string") {
+          return null;
+        }
+        parts.push(chunk.d);
+      }
+      try {
+        return ensureShape(JSON.parse(parts.join("")));
+      } catch (e) {
+        return null;
+      }
+    },
+
+    async openUserbaseDb(seedData) {
+      this._ubDbOpen = false;
+      this._ubDbReady = false;
+      this._ubItems = new Map();
+
+      await window.userbase.openDatabase({
+        databaseName: USERBASE_DB_NAME,
+        changeHandler: (items) => {
+          const nextMap = new Map();
+          for (const entry of items || []) {
+            nextMap.set(entry.itemId, entry.item);
+          }
+          this._ubItems = nextMap;
+
+          if (this._ubDbReady && this.mode === "userbase") {
+            const meta = nextMap.get("meta");
+            if (meta && meta.rev === this._lastSavedUbRev) return;
+            const assembled = this._assembleFromUbItems(nextMap);
+            if (assembled) {
+              this.data = assembled;
+              this._notify("Đồng bộ Userbase");
+              this._notifyRemoteData();
+            }
+          }
+        },
+      });
+
+      this._ubDbOpen = true;
+      this._ubDbReady = true;
+
+      const existing = this._assembleFromUbItems(this._ubItems);
+      if (existing) {
+        this.data = existing;
+      } else if (this._ubItems.size === 0) {
+        this.data = ensureShape(seedData || defaultData());
+        await this._pushToUserbase();
+      }
+    },
+
+    async _pushToUserbase() {
+      const payloadData = clone(this.data);
+      this._ubWriteQueue = this._ubWriteQueue
+        .catch(() => {})
+        .then(async () => {
+          if (!this.ubUser || !this._ubDbOpen) return;
+          const rev = `${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+          this._lastSavedUbRev = rev;
+
+          const jsonStr = JSON.stringify(payloadData);
+          const chunks = buildUbChunks(jsonStr, rev);
+          const existingKeys = new Set(this._ubItems.keys());
+          const ops = [];
+
+          for (let i = 0; i < chunks.length; i++) {
+            const itemId = `chunk_${i}`;
+            ops.push({
+              command: existingKeys.has(itemId) ? "Update" : "Insert",
+              itemId,
+              item: chunks[i],
+            });
+          }
+
+          for (const key of existingKeys) {
+            if (key.startsWith("chunk_")) {
+              const idx = Number(key.slice(6));
+              if (Number.isInteger(idx) && idx >= chunks.length) {
+                ops.push({ command: "Delete", itemId: key });
+              }
+            }
+          }
+
+          const metaItem = {
+            v: 1,
+            rev,
+            totalChunks: chunks.length,
+            updatedAt: new Date().toISOString(),
+          };
+          ops.push({
+            command: existingKeys.has("meta") ? "Update" : "Insert",
+            itemId: "meta",
+            item: metaItem,
+          });
+
+          for (let i = 0; i < ops.length; i += UB_MAX_TX_OPS) {
+            const batch = ops.slice(i, i + UB_MAX_TX_OPS);
+            await window.userbase.putTransaction({
+              databaseName: USERBASE_DB_NAME,
+              operations: batch,
+            });
+            for (const op of batch) {
+              if (op.command === "Delete") {
+                this._ubItems.delete(op.itemId);
+              } else {
+                this._ubItems.set(op.itemId, op.item);
+              }
+            }
+          }
+        });
+
+      return this._ubWriteQueue;
+    },
+
+    async registerUserbase({ username, email, password, confirmPassword }) {
+      const cleanUser = String(username || "").trim();
+      const cleanEmail = String(email || "").trim();
+      const pw = String(password || "");
+      const confirmPw = String(confirmPassword || "");
+
+      if (!USER_ID_RE.test(cleanUser)) {
+        throw new Error("Username phải dài 6-16 ký tự, chỉ gồm a-z, A-Z, 0-9, -, _ (không khoảng trắng).");
+      }
+      if (!EMAIL_RE.test(cleanEmail)) {
+        throw new Error("Vui lòng nhập địa chỉ email hợp lệ.");
+      }
+      if (!isValidPassword(pw)) {
+        throw new Error("Mật khẩu tối thiểu 6 ký tự, phải có chữ hoa, chữ thường và số.");
+      }
+      if (pw !== confirmPw) {
+        throw new Error("Mật khẩu xác nhận không khớp.");
+      }
+
+      await this.ensureUserbaseInit();
+      if (this.ubUser) {
+        try {
+          await window.userbase.signOut();
+        } catch (e) {}
+      }
+
+      try {
+        const user = await window.userbase.signUp({
+          username: cleanUser,
+          password: pw,
+          email: cleanEmail,
+          profile: { displayName: cleanUser },
+          rememberMe: "local",
+        });
+        this.ubUser = user;
+        this.mode = "userbase";
+        await this.openUserbaseDb(this.data);
+        this._notify("Đã đăng ký Userbase");
+        return user;
+      } catch (err) {
+        throw new Error(formatUbError(err, cleanUser));
+      }
+    },
+
+    async loginUserbase({ username, password }) {
+      const cleanUser = String(username || "").trim();
+      const pw = String(password || "");
+
+      if (!USER_ID_RE.test(cleanUser)) {
+        throw new Error("Username phải dài 6-16 ký tự, chỉ gồm a-z, A-Z, 0-9, -, _.");
+      }
+      if (!pw) {
+        throw new Error("Vui lòng nhập mật khẩu.");
+      }
+
+      await this.ensureUserbaseInit();
+      if (this.ubUser) {
+        try {
+          await window.userbase.signOut();
+        } catch (e) {}
+      }
+
+      try {
+        const user = await window.userbase.signIn({
+          username: cleanUser,
+          password: pw,
+          rememberMe: "local",
+        });
+        this.ubUser = user;
+        this.mode = "userbase";
+        await this.openUserbaseDb(this.loadLocalData());
+        this._notify("Đã đăng nhập Userbase");
+        return user;
+      } catch (err) {
+        throw new Error(formatUbError(err, cleanUser));
+      }
+    },
+
+    async renameUserbaseUser(newUsername) {
+      const clean = String(newUsername || "").trim();
+      if (!USER_ID_RE.test(clean)) {
+        throw new Error("Chỉ dùng a-z, A-Z, 0-9, -, _, không khoảng trắng, dài 6-16 ký tự.");
+      }
+      if (!this.ubUser) {
+        throw new Error("Bạn chưa đăng nhập Userbase.");
+      }
+      const nextProfile = Object.assign({}, this.ubUser.profile || {}, { displayName: clean });
+      const sameLower = clean.toLowerCase() === String(this.ubUser.username || "").toLowerCase();
+      try {
+        if (sameLower) {
+          await window.userbase.updateUser({ profile: nextProfile });
+        } else {
+          await window.userbase.updateUser({ username: clean, profile: nextProfile });
+        }
+        this.ubUser = Object.assign({}, this.ubUser, {
+          username: clean.toLowerCase(),
+          profile: nextProfile,
+        });
+        this._notify("Đã đổi tên User");
+        return clean;
+      } catch (err) {
+        throw new Error(formatUbError(err, clean));
+      }
+    },
+
+    async logoutUserbase() {
+      await this.flushPendingSave();
+      try {
+        await window.userbase.signOut();
+      } catch (e) {
+        if (!e || e.name !== "UserNotSignedIn") {
+          throw new Error(formatUbError(e));
+        }
+      }
+      this.ubUser = null;
+      this._ubDbOpen = false;
+      this._ubDbReady = false;
+      this._ubItems = new Map();
+      this._lastSavedUbRev = null;
+      this.data = this.loadLocalData();
+      this._notify("Đã đăng xuất");
+    },
+
+    async createNewBackendUser(seedData) {
+      const r = await fetchWithTimeout(
+        `${this.apiBase}/api/user/create`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ data: ensureShape(seedData || defaultData()) }),
+        },
+        2500
+      );
+      const j = await r.json();
+      if (!r.ok || !j.ok) throw new Error(j.error || "Không tạo được userdata mới");
+      this.userId = j.id;
+      this.data = ensureShape(j.data);
+      localStorage.setItem(BACKEND_UID_KEY, this.userId);
+      this._notify("Đã tạo User mới");
+      return this.userId;
+    },
+
+    async switchBackendUser(targetId) {
+      const clean = String(targetId || "").trim();
+      if (!USER_ID_RE.test(clean)) {
+        throw new Error("Mã phải dài 6-16 ký tự, chỉ gồm a-z, A-Z, 0-9, -, _.");
+      }
+      if (!this.apiBase) {
+        throw new Error("Chưa kết nối tới Python backend.");
+      }
+      const r = await fetchWithTimeout(`${this.apiBase}/api/user/${encodeURIComponent(clean)}`, {}, 2500);
+      const j = await r.json();
+      if (!r.ok || !j.ok) {
+        throw new Error(j.error || "Không tìm thấy userdata này.");
+      }
+      this.userId = j.id;
+      this.data = ensureShape(j.data);
+      localStorage.setItem(BACKEND_UID_KEY, this.userId);
+      this._notify("Đã đổi User");
+      return this.userId;
+    },
+
+    async renameBackendUser(newId) {
+      const clean = String(newId || "").trim();
+      if (!USER_ID_RE.test(clean)) {
+        throw new Error("Chỉ dùng a-z, A-Z, 0-9, -, _, không khoảng trắng, dài 6-16 ký tự.");
+      }
+      if (!this.apiBase || !this.userId) {
+        throw new Error("Chưa kết nối tới Python backend.");
+      }
+      const r = await fetchWithTimeout(
+        `${this.apiBase}/api/user/${encodeURIComponent(this.userId)}/rename`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ newId: clean }),
+        },
+        2500
+      );
+      const j = await r.json();
+      if (!r.ok || !j.ok) {
+        throw new Error(j.error || "Không thể đổi tên userdata.");
+      }
+      this.userId = j.id;
+      localStorage.setItem(BACKEND_UID_KEY, this.userId);
+      this._notify("Đã đổi tên User");
+      return this.userId;
+    },
+
+    async _pushToBackend() {
+      if (!this.apiBase || !this.userId) return;
+      try {
+        const r = await fetchWithTimeout(
+          `${this.apiBase}/api/user/${encodeURIComponent(this.userId)}`,
+          {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ data: this.data }),
+          },
+          3000
+        );
+        if (r.ok) {
+          this._notify("Đã lưu JSON");
+        } else {
+          this._notify("Lỗi lưu Backend");
+        }
+      } catch (e) {
+        this._notify("Mất kết nối Backend");
+      }
+    },
+
+    save() {
+      if (this.mode === "local") {
+        this.saveLocalData();
+        this._notify("Đã lưu Local");
+        return;
+      }
+
+      if (this.mode === "backend") {
+        this.saveLocalData();
+        if (!this.apiBase || !this.userId) {
+          this._notify("Chưa kết nối Backend");
+          return;
+        }
+        this._notify("Đang lưu...");
+        this._pendingMode = "backend";
+        clearTimeout(this._saveTimer);
+        this._saveTimer = setTimeout(async () => {
+          this._saveTimer = null;
+          this._pendingMode = null;
+          await this._pushToBackend();
+        }, 300);
+        return;
+      }
+
+      if (this.mode === "userbase") {
+        if (!this.ubUser || !this._ubDbOpen) {
+          this._notify("Chưa đăng nhập");
+          return;
+        }
+        this._notify("Đang lưu...");
+        this._pendingMode = "userbase";
+        clearTimeout(this._saveTimer);
+        this._saveTimer = setTimeout(async () => {
+          this._saveTimer = null;
+          this._pendingMode = null;
+          try {
+            await this._pushToUserbase();
+            if (this.mode === "userbase" && this.ubUser) {
+              this._notify("Đã lưu Userbase");
+            }
+          } catch (e) {
+            if (this.mode === "userbase") {
+              this._notify("Lỗi lưu Userbase");
+            }
+          }
+        }, 400);
+      }
+    },
+
+    getDay(dateStr) {
+      if (!this.data.days[dateStr]) {
+        this.data.days[dateStr] = ensureDayShape({});
+      } else {
+        this.data.days[dateStr] = ensureDayShape(this.data.days[dateStr]);
+      }
+      return this.data.days[dateStr];
+    },
+
+    exportJson() {
+      return JSON.stringify(this.data, null, 2);
+    },
+
+    importJson(rawText) {
+      const parsed = JSON.parse(rawText);
+      this.data = ensureShape(parsed);
+      this.save();
+    },
+
+    USER_ID_RE,
+    EMAIL_RE,
+    isValidPassword,
+    USERBASE_APP_ID,
+    clone,
+  };
+
+  window.YOYGStore = Store;
+})();
