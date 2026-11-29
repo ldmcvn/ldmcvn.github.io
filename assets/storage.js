@@ -801,8 +801,22 @@
     },
 
     importJson(rawText) {
+      if (typeof rawText !== "string" || !rawText.trim()) {
+        throw new Error("Vui lòng nhập nội dung JSON.");
+      }
       const parsed = JSON.parse(rawText);
-      this.data = ensureShape(parsed);
+      if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+        throw new Error("Dữ liệu phải là một JSON Object ({ ... }).");
+      }
+      const payload =
+        parsed.data &&
+        typeof parsed.data === "object" &&
+        !Array.isArray(parsed.data) &&
+        !parsed.profile &&
+        !parsed.days
+          ? parsed.data
+          : parsed;
+      this.data = ensureShape(payload);
       this.save();
     },
 

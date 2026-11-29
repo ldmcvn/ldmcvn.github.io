@@ -211,9 +211,93 @@ code {
 .fa-mode-dot.on { color: var(--green); }
 .fa-mode-dot.off { color: var(--amber); }
 .fa-fw { margin-right: 4px; }
-.save-indicator {
-  font-size: 11px;
-  color: var(--text-muted);
+.mode-dot-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+.mode-dot-btn {
+  background: transparent;
+  border: none;
+  padding: 4px;
+  margin: -4px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  transition: background 0.12s ease;
+}
+.mode-dot-btn:hover,
+.mode-dot-wrap.is-open .mode-dot-btn {
+  background: rgba(177, 186, 196, 0.14);
+}
+.mode-dot-popup {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: -4px;
+  z-index: 95;
+  width: max-content;
+  max-width: 200px;
+  white-space: normal;
+  word-break: break-word;
+  background: var(--surface-sidebar);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 5px 9px;
+  box-shadow: 0 6px 18px rgba(1, 4, 9, 0.65);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(4px);
+  transition: opacity 0.14s ease, transform 0.14s ease, visibility 0.14s ease;
+}
+.mode-dot-popup::before,
+.mode-dot-popup::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 8px;
+  border-style: solid;
+  border-color: transparent;
+}
+.mode-dot-popup::before {
+  border-width: 6px;
+  border-top-color: var(--border);
+}
+.mode-dot-popup::after {
+  left: 9px;
+  border-width: 5px;
+  border-top-color: var(--surface-sidebar);
+}
+.mode-dot-wrap.is-open .mode-dot-popup {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+@media (hover: hover) and (pointer: fine) {
+  .mode-dot-wrap:hover .mode-dot-popup {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+}
+.save-indicator,
+.mode-dot-popup-text {
+  font-size: 11.5px;
+  color: var(--text);
+  line-height: 1.35;
+  display: block;
+}
+.btn-imex {
+  flex-shrink: 0;
+  font-weight: 600;
+  padding: 2px 8px;
+  white-space: nowrap;
 }
 .userdata-row {
   display: flex;
@@ -945,6 +1029,77 @@ select:focus, input:focus {
   resize: vertical;
 }
 .import-textarea:focus { outline: none; border-color: var(--accent); }
+
+/* Import / Export User JSON Modal */
+.imex-source-label {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+.imex-code-box {
+  position: relative;
+  background: var(--bg-inset);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.imex-copy-btn {
+  position: absolute;
+  top: 8px;
+  right: 14px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--surface-3);
+}
+.imex-code-pre {
+  margin: 0;
+  padding: 12px 14px;
+  max-height: 320px;
+  overflow: auto;
+  font-family: ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--text);
+  white-space: pre;
+}
+.imex-code-pre code {
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
+  font-size: inherit;
+  color: inherit;
+}
+.imex-import-section {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.imex-import-label {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+.imex-import-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.imex-import-input {
+  flex: 1;
+  min-width: 0;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 12px;
+}
+.imex-import-btn {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
 
 /* ANATOMY 3D WORKSPACE */
 .filter-bar { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }

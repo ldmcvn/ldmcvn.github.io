@@ -16,6 +16,8 @@
     _historyDepth: 0,
     _suppressNextPop: false,
     _wasMobilePortrait: null,
+    _lastStorageStatus: "",
+    _imexCopyTimer: null,
 
     isMobilePortrait() {
       return window.innerHeight > window.innerWidth * 1.2;
@@ -234,6 +236,13 @@
           window.YOYGAnalytics.seedFromLatestProfile();
         }
       }
+      const imexModal = document.getElementById("modal-imex");
+      if (imexModal && imexModal.style.display !== "none") {
+        const codeEl = document.getElementById("imex-json-code");
+        const srcEl = document.getElementById("imex-source-label");
+        if (codeEl) codeEl.textContent = Store.exportJson();
+        if (srcEl) srcEl.textContent = this.getImexSourceLabel(Store);
+      }
     },
 
     switchTab(tabName) {
@@ -313,6 +322,9 @@
           if (this.closeTopmostModal()) {
             e.preventDefault();
             e.stopPropagation();
+          } else if (document.getElementById("mode-dot-wrap")?.classList.contains("is-open")) {
+            e.preventDefault();
+            this.closeModeDotPopup();
           } else if (this.sidebarOpen) {
             e.preventDefault();
             this.setSidebarOpen(false);
@@ -324,6 +336,89 @@
         },
         true
       );
+    },
+
+    closeModeDotPopup() {
+      const wrap = document.getElementById("mode-dot-wrap");
+      const btn = document.getElementById("mode-dot-btn");
+      if (wrap) wrap.classList.remove("is-open");
+      if (btn) btn.setAttribute("aria-expanded", "false");
+    },
+
+    getDefaultStorageStatus(store) {
+      if (store.mode === "userbase") {
+        return store.getUbUsername() ? "Đã đồng bộ Userbase" : "Chưa đăng nhập";
+      }
+      if (store.mode === "backend") {
+        return store.apiBase && store.userId ? "Đã kết nối Backend" : "Chưa kết nối Backend";
+      }
+      return "Static Web (LocalStorage)";
+    },
+
+    getImexSourceLabel(store) {
+      if (store.mode === "userbase") {
+        const ubName = store.getUbUsername();
+        return ubName
+          ? `Nơi lưu đang chọn: Userbase (${ubName})`
+          : "Nơi lưu đang chọn: Userbase (Chưa đăng nhập)";
+      }
+      if (store.mode === "backend") {
+        return store.apiBase && store.userId
+          ? `Nơi lưu đang chọn: Backend JSON (${store.userId})`
+          : "Nơi lưu đang chọn: Backend JSON (Chưa kết nối)";
+      }
+      return "Nơi lưu đang chọn: Static Web (LocalStorage)";
+    },
+
+    openImexModal() {
+      if (this.sidebarOpen) this.setSidebarOpen(false);
+      this.closeModeDotPopup();
+      const srcEl = document.getElementById("imex-source-label");
+      const codeEl = document.getElementById("imex-json-code");
+      const preEl = document.getElementById("imex-code-pre");
+      const inputEl = document.getElementById("imex-import-input");
+      const msgEl = document.getElementById("imex-import-msg");
+      const copyBtn = document.getElementById("btn-imex-copy");
+      const modal = document.getElementById("modal-imex");
+
+      if (srcEl) srcEl.textContent = this.getImexSourceLabel(Store);
+      if (codeEl) codeEl.textContent = Store.exportJson();
+      if (inputEl) inputEl.value = "";
+      if (msgEl) {
+        msgEl.textContent = "";
+        msgEl.style.color = "";
+      }
+      if (copyBtn) {
+        clearTimeout(this._imexCopyTimer);
+        copyBtn.innerHTML = '<i class="far fa-copy"></i> Copy';
+      }
+      if (modal) modal.style.display = "flex";
+      if (preEl) preEl.scrollTop = 0;
+    },
+
+    async copyTextToClipboard(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        try {
+          await navigator.clipboard.writeText(text);
+          return true;
+        } catch (e) {}
+      }
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.top = "-9999px";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      let ok = false;
+      try {
+        ok = document.execCommand("copy");
+      } catch (e) {
+        ok = false;
+      }
+      document.body.removeChild(ta);
+      return ok;
     },
 
     renderStorageWidget(store, statusText) {
@@ -367,7 +462,14 @@
         localBox.style.display = "flex";
         ubBox.style.display = "none";
       }
-      saveInd.textContent = statusText || "";
+      if (statusText) this._lastStorageStatus = statusText;
+      saveInd.textContent = statusText || this._lastStorageStatus || this.getDefaultStorageStatus(store);
+
+      const imexModal = document.getElementById("modal-imex");
+      if (imexModal && imexModal.style.display !== "none") {
+        const srcEl = document.getElementById("imex-source-label");
+        if (srcEl) srcEl.textContent = this.getImexSourceLabel(store);
+      }
     },
 
     setUserbaseAuthTab(tabName) {
@@ -427,6 +529,8 @@
       const modeSelect = document.getElementById("storage-mode-select");
       modeSelect.addEventListener("change", async (e) => {
         const nextMode = e.target.value;
+        this._lastStorageStatus = "";
+        this.closeModeDotPopup();
         modeSelect.disabled = true;
         try {
           await Store.setMode(nextMode);
@@ -435,6 +539,101 @@
           modeSelect.disabled = false;
         }
       });
+
+      const dotWrap = document.getElementById("mode-dot-wrap");
+      const dotBtn = document.getElementById("mode-dot-btn");
+      const dotPopup = document.getElementById("mode-dot-popup");
+      if (dotBtn && dotWrap) {
+        dotBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const willOpen = !dotWrap.classList.contains("is-open");
+          dotWrap.classList.toggle("is-open", willOpen);
+          dotBtn.setAttribute("aria-expanded", willOpen ? "true" : "false");
+        });
+      }
+      if (dotPopup) {
+        dotPopup.addEventListener("click", (e) => e.stopPropagation());
+      }
+      document.addEventListener("click", () => this.closeModeDotPopup());
+
+      // Shared Import / Export Modal (im/ex)
+      document.getElementById("btn-open-imex").addEventListener("click", () => {
+        this.openImexModal();
+      });
+
+      document.getElementById("btn-imex-copy").addEventListener("click", async () => {
+        const btn = document.getElementById("btn-imex-copy");
+        const ok = await this.copyTextToClipboard(Store.exportJson());
+        clearTimeout(this._imexCopyTimer);
+        if (ok) {
+          btn.innerHTML = '<i class="fas fa-check"></i> Đã copy';
+        } else {
+          btn.innerHTML = '<i class="fas fa-times"></i> Lỗi copy';
+        }
+        this._imexCopyTimer = setTimeout(() => {
+          btn.innerHTML = '<i class="far fa-copy"></i> Copy';
+        }, 1600);
+      });
+
+      const imexInput = document.getElementById("imex-import-input");
+      const imexMsg = document.getElementById("imex-import-msg");
+      const doImexImport = () => {
+        const raw = imexInput.value.trim();
+        imexMsg.style.color = "var(--red)";
+        if (!raw) {
+          imexMsg.textContent = "Vui lòng dán chuỗi JSON cần import.";
+          return;
+        }
+        if (Store.mode === "userbase" && (!Store.ubUser || !Store._ubDbOpen)) {
+          imexMsg.textContent = "Vui lòng đăng nhập Userbase trước khi Import dữ liệu vào Userbase.";
+          return;
+        }
+        if (Store.mode === "backend" && (!Store.apiBase || !Store.userId)) {
+          imexMsg.textContent = "Chưa kết nối Backend JSON (server.py). Hãy kết nối trước khi Import.";
+          return;
+        }
+        try {
+          Store.importJson(raw);
+          document.getElementById("imex-json-code").textContent = Store.exportJson();
+          imexInput.value = "";
+          this.refreshAllViews();
+          imexMsg.style.color = "var(--green)";
+          imexMsg.textContent = "Đã ghi đè và lưu dữ liệu thành công!";
+        } catch (err) {
+          imexMsg.style.color = "var(--red)";
+          imexMsg.textContent =
+            err instanceof SyntaxError
+              ? "Chuỗi JSON không hợp lệ. Vui lòng kiểm tra cú pháp."
+              : err.message || "Lỗi khi import JSON.";
+        }
+      };
+
+      imexInput.addEventListener("paste", (e) => {
+        const clip = e.clipboardData && e.clipboardData.getData("text");
+        if (clip && /[\r\n]/.test(clip)) {
+          e.preventDefault();
+          const flattened = clip.replace(/[\r\n]+/g, " ").trim();
+          const start = typeof imexInput.selectionStart === "number" ? imexInput.selectionStart : imexInput.value.length;
+          const end = typeof imexInput.selectionEnd === "number" ? imexInput.selectionEnd : imexInput.value.length;
+          imexInput.value = imexInput.value.slice(0, start) + flattened + imexInput.value.slice(end);
+          const caret = start + flattened.length;
+          imexInput.setSelectionRange(caret, caret);
+          imexMsg.textContent = "";
+        }
+      });
+
+      imexInput.addEventListener("input", () => {
+        imexMsg.textContent = "";
+      });
+
+      imexInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          doImexImport();
+        }
+      });
+
+      document.getElementById("btn-imex-import").addEventListener("click", doImexImport);
 
       const retryBackend = async () => {
         modeSelect.disabled = true;

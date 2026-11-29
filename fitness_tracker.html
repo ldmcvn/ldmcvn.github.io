@@ -52,14 +52,21 @@
       <div class="storage-widget" id="storage-widget">
         <div class="storage-status-row">
           <div class="mode-select-wrap">
-            <i class="fas fa-circle fa-mode-dot off" id="mode-dot"></i>
+            <div class="mode-dot-wrap" id="mode-dot-wrap">
+              <button type="button" class="mode-dot-btn" id="mode-dot-btn" aria-label="Xem trạng thái đồng bộ" aria-expanded="false">
+                <i class="fas fa-circle fa-mode-dot off" id="mode-dot"></i>
+              </button>
+              <div class="mode-dot-popup" id="mode-dot-popup" role="status">
+                <span class="mode-dot-popup-text" id="save-indicator">Static Web</span>
+              </div>
+            </div>
             <select id="storage-mode-select" class="mode-select" aria-label="Chế độ lưu trữ">
               <option value="local">Static Web</option>
               <option value="backend">Backend JSON</option>
               <option value="userbase">Userbase</option>
             </select>
           </div>
-          <span class="save-indicator" id="save-indicator"></span>
+          <button type="button" class="mini-btn btn-imex" id="btn-open-imex" title="Import / Export dữ liệu JSON">im/ex</button>
         </div>
         <div class="userdata-row" id="backend-user-controls" style="display: none;">
           <div id="backend-connected-box" class="userdata-subcol">
@@ -965,6 +972,42 @@
       <div class="modal-footer">
         <button type="button" class="btn btn-secondary" data-close="modal-userbase-auth">Hủy</button>
         <button type="submit" form="ub-auth-form" class="btn btn-primary" id="btn-ub-submit">Login</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: IMPORT / EXPORT USER JSON DATA -->
+  <div class="modal-backdrop" id="modal-imex" style="display:none;">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-header">
+        <h3><i class="fas fa-exchange-alt"></i> Import / Export Dữ Liệu User (JSON)</h3>
+        <button class="modal-close" data-close="modal-imex" aria-label="Đóng"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="imex-source-label" id="imex-source-label">Nơi lưu hiện tại: Static Web</div>
+        <div class="imex-code-box">
+          <button type="button" class="mini-btn imex-copy-btn" id="btn-imex-copy" title="Copy JSON" aria-label="Copy JSON">
+            <i class="far fa-copy"></i> Copy
+          </button>
+          <pre class="imex-code-pre" id="imex-code-pre"><code id="imex-json-code"></code></pre>
+        </div>
+        <div class="imex-import-section">
+          <label class="imex-import-label" for="imex-import-input">Import JSON (ghi đè toàn bộ dữ liệu nơi đang chọn)</label>
+          <div class="imex-import-row">
+            <input
+              type="text"
+              id="imex-import-input"
+              class="imex-import-input"
+              placeholder="Dán chuỗi JSON object của user vào đây..."
+              autocomplete="off"
+              spellcheck="false"
+            />
+            <button type="button" class="btn btn-primary btn-sm imex-import-btn" id="btn-imex-import">
+              <i class="fas fa-file-import"></i> Import
+            </button>
+          </div>
+          <div class="form-error" id="imex-import-msg"></div>
+        </div>
       </div>
     </div>
   </div>
