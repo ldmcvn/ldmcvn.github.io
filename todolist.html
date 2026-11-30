@@ -1,0 +1,4059 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TodoList — 3-Pane Tree Manager</title>
+  <link rel="stylesheet" href="vendor/fontawesome/css/all.min.css" />
+  <style>
+    :root,
+    html[data-theme="dark"] {
+      --bg: #0d1117;
+      --bg-inset: #080b10;
+      --surface: #131820;
+      --surface-2: #1c222b;
+      --surface-3: #252c37;
+      --surface-hover: rgba(255, 255, 255, 0.045);
+      --surface-active: rgba(68, 147, 248, 0.14);
+      --pane-border: #30363d;
+      --divider: rgba(240, 246, 252, 0.08);
+      --text: #e6edf3;
+      --text-muted: #8d96a0;
+      --accent: #4493f8;
+      --accent-soft: rgba(68, 147, 248, 0.16);
+      --btn-primary-bg: #238636;
+      --btn-primary-hover: #2ea043;
+      --green: #3fb950;
+      --red: #f85149;
+      --amber: #d29922;
+      --tooltip-bg: #21262d;
+      --tooltip-text: #f0f6fc;
+      --shadow: 0 8px 24px rgba(1, 4, 9, 0.65);
+      --radius: 6px;
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+    }
+
+    html[data-theme="light"] {
+      --bg: #f6f8fa;
+      --bg-inset: #eef1f5;
+      --surface: #ffffff;
+      --surface-2: #eaeef2;
+      --surface-3: #dfe5ec;
+      --surface-hover: rgba(0, 0, 0, 0.04);
+      --surface-active: rgba(9, 105, 218, 0.10);
+      --pane-border: #d0d7de;
+      --divider: #e5e9ee;
+      --text: #1f2328;
+      --text-muted: #656d76;
+      --accent: #0969da;
+      --accent-soft: rgba(9, 105, 218, 0.12);
+      --btn-primary-bg: #1f883d;
+      --btn-primary-hover: #1a7f37;
+      --green: #1a7f37;
+      --red: #cf222e;
+      --amber: #9a6700;
+      --tooltip-bg: #1f2328;
+      --tooltip-text: #ffffff;
+      --shadow: 0 8px 24px rgba(31, 35, 40, 0.16);
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      font-size: 13.5px;
+      line-height: 1.4;
+      height: 100%;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--pane-border); border-radius: 4px; }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace;
+      font-size: 11.5px;
+      background: var(--surface-2);
+      color: var(--accent);
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    .tdl-app {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      padding: 0 8px 8px;
+      overflow: hidden;
+    }
+
+    /* TOP CONTROL BAR (BORDERLESS) */
+    .tdl-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 8px 2px;
+      flex-shrink: 0;
+    }
+    .tdl-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: 700;
+      font-size: 14.5px;
+      color: var(--text);
+      padding: 0 4px;
+    }
+    .tdl-brand i { color: var(--accent); }
+
+    .tdl-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-left: auto;
+    }
+
+    .tdl-ctrl-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 3px 6px;
+    }
+
+    /* BORDERLESS BUTTONS & INPUTS */
+    .tdl-btn {
+      background: var(--surface-2);
+      border: none;
+      color: var(--text);
+      border-radius: 5px;
+      padding: 5px 10px;
+      font-size: 12.5px;
+      font-weight: 500;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: background 0.12s ease, color 0.12s ease;
+    }
+    .tdl-btn:hover { background: var(--surface-3); }
+    .tdl-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .tdl-btn-primary {
+      background: var(--btn-primary-bg);
+      color: #ffffff;
+      font-weight: 600;
+    }
+    .tdl-btn-primary:hover { background: var(--btn-primary-hover); }
+    .tdl-btn-danger:hover {
+      background: rgba(248, 81, 73, 0.18);
+      color: var(--red);
+    }
+
+    .tdl-icon-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      border-radius: 5px;
+      padding: 5px 7px;
+      font-size: 13px;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      flex-shrink: 0;
+      transition: background 0.12s ease, color 0.12s ease;
+    }
+    .tdl-icon-btn:hover {
+      background: var(--surface-2);
+      color: var(--text);
+    }
+    .tdl-icon-btn.is-surface { background: var(--surface-2); color: var(--text); }
+    .tdl-icon-btn.is-surface:hover { background: var(--surface-3); }
+    .tdl-trash-btn:hover {
+      background: rgba(248, 81, 73, 0.16);
+      color: var(--red);
+    }
+    .tdl-import-btn:hover {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .tdl-input,
+    .tdl-select,
+    .tdl-textarea {
+      background: var(--surface-2);
+      border: none;
+      color: var(--text);
+      border-radius: 5px;
+      padding: 6px 9px;
+      font-size: 12.5px;
+      font-family: inherit;
+    }
+    .tdl-select { padding: 4px 7px; cursor: pointer; font-weight: 500; }
+    .tdl-input:focus,
+    .tdl-select:focus,
+    .tdl-textarea:focus {
+      outline: none;
+      box-shadow: inset 0 0 0 1px var(--accent);
+    }
+
+    /* STORAGE STATUS DOT POPUP */
+    .mode-dot-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+    .mode-dot-btn {
+      background: transparent;
+      border: none;
+      padding: 4px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .mode-dot-btn:hover,
+    .mode-dot-wrap.is-open .mode-dot-btn { background: var(--surface-2); }
+    .fa-mode-dot { font-size: 8px; }
+    .fa-mode-dot.on { color: var(--green); }
+    .fa-mode-dot.off { color: var(--amber); }
+
+    .mode-dot-popup {
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      z-index: 150;
+      width: max-content;
+      max-width: 210px;
+      background: var(--tooltip-bg);
+      color: var(--tooltip-text);
+      border-radius: 5px;
+      padding: 5px 8px;
+      font-size: 11.5px;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.12s ease, visibility 0.12s ease;
+    }
+    .mode-dot-wrap.is-open .mode-dot-popup {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .mode-dot-wrap:hover .mode-dot-popup {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+      }
+    }
+
+    .userdata-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* 3-PANE WORKSPACE (ONLY THE 3 PANES HAVE BOX BORDERS) */
+    .tdl-workspace {
+      display: flex;
+      align-items: stretch;
+      flex: 1;
+      min-height: 0;
+      gap: 0;
+      padding: 0;
+    }
+
+    .tdl-pane {
+      flex: 0 0 calc(33.333% - 7px);
+      min-width: 160px;
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--pane-border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      padding: 0;
+    }
+    .tdl-pane.drop-pane-active {
+      box-shadow: inset 0 0 0 2px var(--accent);
+    }
+
+    .split-resizer {
+      flex: 0 0 10px;
+      width: 10px;
+      cursor: col-resize;
+      position: relative;
+      user-select: none;
+      touch-action: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+    }
+    .split-resizer::before {
+      content: "";
+      width: 2px;
+      height: 32px;
+      border-radius: 2px;
+      background: var(--pane-border);
+      transition: background 0.14s ease, height 0.14s ease, width 0.14s ease;
+    }
+    .split-resizer:hover::before,
+    .split-resizer.dragging::before {
+      width: 3px;
+      height: 100%;
+      background: var(--accent);
+    }
+    body.is-resizing,
+    body.is-resizing * {
+      cursor: col-resize !important;
+      user-select: none !important;
+    }
+
+    .mobile-pane-back-bar {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 8px;
+      background: var(--bg-inset);
+      border-bottom: 1px solid var(--divider);
+      flex-shrink: 0;
+    }
+    .mobile-pane-back-bar.drop-target-hover {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .tdl-pane-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 7px 10px;
+      background: var(--bg-inset);
+      border-bottom: 1px solid var(--divider);
+      flex-shrink: 0;
+      min-height: 38px;
+    }
+    .tdl-pane-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      flex: 1;
+    }
+    .tdl-pane-title {
+      font-weight: 600;
+      font-size: 13px;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .tdl-pane-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      flex-shrink: 0;
+    }
+
+    .tdl-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 0;
+      margin: 0;
+    }
+
+    .tdl-empty {
+      height: 100%;
+      min-height: 120px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      color: var(--text-muted);
+      font-size: 12.5px;
+      text-align: center;
+      padding: 12px;
+    }
+    .tdl-empty i { font-size: 20px; opacity: 0.7; }
+
+    /* LIST ROWS: NO BOX BORDERS, SINGLE DIVIDER LINE BETWEEN ITEMS */
+    .tdl-row {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 10px;
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+      transition: background 0.1s ease, opacity 0.15s ease;
+    }
+    .tdl-row:not(:last-child) {
+      border-bottom: 1px solid var(--divider);
+    }
+    .tdl-row:hover { background: var(--surface-hover); }
+    .tdl-row.active { background: var(--surface-active); }
+    .tdl-row.is-dimmed { opacity: 0.42; }
+    .tdl-row.is-drag-source { opacity: 0.28; }
+
+    .tdl-row.drop-before::before,
+    .tdl-row.drop-after::after {
+      content: "";
+      position: absolute;
+      left: 6px;
+      right: 6px;
+      height: 2px;
+      background: var(--accent);
+      pointer-events: none;
+      z-index: 4;
+    }
+    .tdl-row.drop-before::before { top: 0; }
+    .tdl-row.drop-after::after { bottom: 0; }
+    .tdl-folder-row.drop-into {
+      background: var(--accent-soft);
+      box-shadow: inset 0 0 0 2px var(--accent);
+    }
+
+    .tdl-right-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+
+    .tdl-color-stripe {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      pointer-events: none;
+    }
+
+    /* FOLDER ROW: NAME ON LEFT, IMPORT + EDIT + TRASH ON RIGHT */
+    .tdl-folder-main {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      text-align: left;
+    }
+    .tdl-folder-ico { color: var(--amber); font-size: 13.5px; flex-shrink: 0; }
+    .tdl-folder-text {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 1px;
+    }
+    .tdl-folder-name {
+      font-weight: 600;
+      font-size: 13px;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .tdl-folder-link {
+      text-decoration: none;
+      display: block;
+    }
+    .tdl-folder-link:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+    .tdl-count-pill {
+      font-size: 11px;
+      color: var(--text-muted);
+      flex-shrink: 0;
+      padding: 0 3px;
+    }
+
+    /* ITEM ROW: NAME & LINK ON LEFT, CHECKBOXES + EDIT + TRASH ON RIGHT */
+    .tdl-chk-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .tdl-chk-item {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 2px;
+    }
+    .tdl-chk-box {
+      width: 17px;
+      height: 17px;
+      border: 2px solid var(--chk-color, var(--accent));
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      color: #ffffff;
+      font-size: 10px;
+      transition: background 0.12s ease, transform 0.08s ease;
+    }
+    .tdl-chk-item.checked .tdl-chk-box {
+      background: var(--chk-color, var(--accent));
+    }
+    .tdl-chk-item:active .tdl-chk-box { transform: scale(0.92); }
+    .tdl-chk-lbl {
+      display: none;
+      font-size: 9.5px;
+      line-height: 1.15;
+      color: var(--text-muted);
+      margin-top: 2px;
+      max-width: 50px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .tdl-item-main {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      text-align: left;
+      gap: 1px;
+    }
+    .tdl-item-title {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .tdl-item-link {
+      font-size: 11px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .tdl-item-link i {
+      font-size: 10px;
+      margin-right: 3px;
+    }
+
+    .tdl-inline-edit-wrap {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .tdl-inline-input {
+      width: 100%;
+      background: var(--surface-2);
+      border: none;
+      color: var(--text);
+      border-radius: 4px;
+      padding: 3px 6px;
+      font-family: inherit;
+      font-size: 13px;
+      box-shadow: inset 0 0 0 1px var(--accent);
+    }
+    .tdl-inline-input:focus {
+      outline: none;
+      box-shadow: inset 0 0 0 1.5px var(--accent);
+    }
+    .tdl-inline-link {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      padding: 2px 6px;
+    }
+    .tdl-row.is-editing {
+      cursor: default;
+      user-select: text;
+      -webkit-user-select: text;
+      background: var(--surface-hover);
+    }
+
+    .tdl-row-edit-btn {
+      opacity: 0.72;
+      transition: opacity 0.12s ease, background 0.12s ease, color 0.12s ease;
+    }
+    .tdl-row:hover .tdl-row-edit-btn,
+    .tdl-row.is-editing .tdl-row-edit-btn,
+    body.mobile-portrait .tdl-row-edit-btn {
+      opacity: 1;
+    }
+    .tdl-row.is-editing .tdl-row-edit-btn {
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    /* PC CHECKBOX HOVER TOOLTIP */
+    .tdl-chk-tooltip {
+      position: fixed;
+      z-index: 300;
+      pointer-events: none;
+      background: var(--tooltip-bg);
+      color: var(--tooltip-text);
+      border-radius: 5px;
+      padding: 4px 8px;
+      font-size: 11.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      box-shadow: var(--shadow);
+      display: none;
+    }
+
+    /* DRAG GHOST */
+    body.is-dragging-node,
+    body.is-dragging-node * {
+      cursor: grabbing !important;
+      user-select: none !important;
+    }
+    .tdl-drag-ghost {
+      position: fixed;
+      z-index: 400;
+      pointer-events: none;
+      background: var(--surface-2);
+      color: var(--text);
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      box-shadow: var(--shadow);
+      max-width: 240px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: none;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* MODALS (PADDING <= 15PX) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(1, 4, 9, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+      z-index: 200;
+    }
+    .modal-dialog {
+      background: var(--surface);
+      border: 1px solid var(--pane-border);
+      border-radius: 8px;
+      width: 100%;
+      max-width: 540px;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .modal-lg { max-width: 720px; }
+    .modal-sm { max-width: 400px; }
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      background: var(--bg-inset);
+      border-bottom: 1px solid var(--divider);
+    }
+    .modal-header h3 {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .modal-body {
+      padding: 10px 12px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .modal-footer {
+      padding: 8px 12px;
+      background: var(--bg-inset);
+      border-top: 1px solid var(--divider);
+      display: flex;
+      justify-content: flex-end;
+      gap: 6px;
+    }
+    .modal-desc {
+      margin: 0;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .form-error {
+      color: var(--red);
+      font-size: 12px;
+      min-height: 15px;
+    }
+
+    /* CHECKBOX MANAGER TABLE */
+    .chk-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .chk-table th {
+      text-align: left;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      padding: 6px 8px;
+      border-bottom: 1px solid var(--divider);
+    }
+    .chk-table td {
+      padding: 6px 8px;
+      border-bottom: 1px solid var(--divider);
+      vertical-align: middle;
+    }
+    .chk-table tr:last-child td { border-bottom: none; }
+    .chk-color-inp {
+      width: 32px;
+      height: 26px;
+      padding: 0;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+    }
+    .chk-dim-toggle {
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+      accent-color: var(--accent);
+    }
+
+    /* IMPORT PREVIEW */
+    .import-preview {
+      max-height: 170px;
+      overflow-y: auto;
+      background: var(--bg-inset);
+      border-radius: 5px;
+      padding: 6px 8px;
+      font-size: 12px;
+    }
+    .import-preview-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 4px 0;
+    }
+    .import-preview-row:not(:last-child) {
+      border-bottom: 1px solid var(--divider);
+    }
+    .import-preview-name {
+      font-weight: 500;
+      color: var(--text);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .import-preview-link {
+      color: var(--text-muted);
+      font-size: 11px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 50%;
+    }
+
+    /* IMEX MODAL */
+    .imex-code-box {
+      position: relative;
+      background: var(--bg-inset);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    .imex-copy-btn {
+      position: absolute;
+      top: 6px;
+      right: 8px;
+      z-index: 2;
+    }
+    .imex-code-pre {
+      margin: 0;
+      padding: 10px 12px;
+      max-height: 260px;
+      overflow: auto;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 11.5px;
+      color: var(--text);
+      white-space: pre;
+    }
+    .imex-import-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .imex-import-row .tdl-input { flex: 1; min-width: 0; font-family: ui-monospace, Consolas, monospace; }
+
+    /* USERBASE AUTH TABS */
+    .ub-auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      padding: 3px;
+      background: var(--bg-inset);
+      border-radius: 6px;
+    }
+    .ub-auth-tab {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      border-radius: 4px;
+      padding: 6px 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .ub-auth-tab.active {
+      background: var(--accent);
+      color: #ffffff;
+    }
+    .ub-rule-hint {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      background: var(--bg-inset);
+      border-radius: 5px;
+      padding: 6px 8px;
+      line-height: 1.45;
+    }
+    .tdl-inline-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    /* MOBILE PORTRAIT MODE (height > 1.2 * width) */
+    body.mobile-portrait .tdl-app {
+      padding: 0 6px 6px;
+    }
+    body.mobile-portrait .tdl-workspace {
+      display: block;
+    }
+    body.mobile-portrait .split-resizer {
+      display: none !important;
+    }
+    body.mobile-portrait .tdl-pane {
+      display: none;
+      width: 100% !important;
+      flex: none !important;
+      height: 100%;
+    }
+    body.mobile-portrait .tdl-workspace[data-mobile-pane="1"] #tdl-pane-1,
+    body.mobile-portrait .tdl-workspace[data-mobile-pane="2"] #tdl-pane-2,
+    body.mobile-portrait .tdl-workspace[data-mobile-pane="3"] #tdl-pane-3 {
+      display: flex;
+    }
+    body.mobile-portrait .tdl-workspace[data-mobile-pane="2"] #tdl-pane-2 .mobile-pane-back-bar,
+    body.mobile-portrait .tdl-workspace[data-mobile-pane="3"] #tdl-pane-3 .mobile-pane-back-bar {
+      display: flex;
+    }
+    body.mobile-portrait .tdl-chk-lbl {
+      display: block;
+    }
+    body.mobile-portrait .tdl-chk-group {
+      align-items: flex-start;
+    }
+    body.mobile-portrait .tdl-row {
+      padding: 8px 8px;
+    }
+  </style>
+</head>
+<body>
+  <script>
+    if (window.innerHeight > window.innerWidth * 1.2) document.body.classList.add("mobile-portrait");
+    try {
+      const cachedTheme = localStorage.getItem("tdl_theme_cache");
+      if (cachedTheme === "light" || cachedTheme === "dark") {
+        document.documentElement.setAttribute("data-theme", cachedTheme);
+      }
+    } catch (_) {}
+  </script>
+
+  <div class="tdl-app">
+    <!-- TOP CONTROL BAR -->
+    <header class="tdl-topbar">
+      <div class="tdl-brand">
+        <i class="fas fa-stream"></i>
+        <span>TodoList</span>
+      </div>
+
+      <div class="tdl-controls">
+        <!-- Checkbox Manager Button -->
+        <button type="button" class="tdl-btn" id="btn-open-checkboxes" title="Quản lý Checkbox">
+          <i class="fas fa-tasks"></i>
+          <span>Checkbox</span>
+        </button>
+
+        <!-- Theme Toggle Button -->
+        <button type="button" class="tdl-btn" id="btn-toggle-theme" title="Đổi theme Sáng / Tối" aria-label="Đổi theme">
+          <i class="fas fa-sun" id="theme-toggle-icon"></i>
+        </button>
+
+        <!-- 3-Mode User Storage Control -->
+        <div class="tdl-ctrl-group" id="storage-widget">
+          <div class="mode-dot-wrap" id="mode-dot-wrap">
+            <button type="button" class="mode-dot-btn" id="mode-dot-btn" aria-label="Trạng thái đồng bộ" aria-expanded="false">
+              <i class="fas fa-circle fa-mode-dot off" id="mode-dot"></i>
+            </button>
+            <div class="mode-dot-popup" id="mode-dot-popup" role="status">
+              <span id="save-indicator">Static Web</span>
+            </div>
+          </div>
+
+          <select id="storage-mode-select" class="tdl-select" aria-label="Chế độ lưu trữ">
+            <option value="local">Static Web</option>
+            <option value="backend">Backend JSON</option>
+            <option value="userbase">Userbase</option>
+          </select>
+
+          <!-- Local controls -->
+          <div class="userdata-inline" id="local-user-controls" style="display:none;">
+            <button type="button" class="tdl-icon-btn is-surface" id="btn-export-local" title="Xuất file JSON"><i class="fas fa-file-export"></i></button>
+            <button type="button" class="tdl-icon-btn is-surface" id="btn-import-local" title="Nhập file JSON"><i class="fas fa-file-import"></i></button>
+            <button type="button" class="tdl-icon-btn is-surface" id="btn-ping-backend" title="Kết nối Python Backend"><i class="fas fa-plug"></i></button>
+            <input type="file" id="import-local-file" accept=".json,application/json" style="display:none;" />
+          </div>
+
+          <!-- Backend controls -->
+          <div class="userdata-inline" id="backend-user-controls" style="display:none;">
+            <div class="userdata-inline" id="backend-connected-box">
+              <code id="current-user-id">TDL_--------</code>
+              <button type="button" class="tdl-icon-btn is-surface" id="btn-switch-user" title="Đổi hoặc tạo User mới"><i class="fas fa-sync-alt"></i></button>
+              <button type="button" class="tdl-icon-btn is-surface" id="btn-rename-user" title="Đổi tên User (TDL_...)"><i class="fas fa-pen"></i></button>
+            </div>
+            <div class="userdata-inline" id="backend-offline-box" style="display:none;">
+              <button type="button" class="tdl-icon-btn is-surface" id="btn-retry-backend" title="Thử kết nối Backend (:8765)"><i class="fas fa-plug"></i></button>
+            </div>
+          </div>
+
+          <!-- Userbase controls -->
+          <div class="userdata-inline" id="userbase-user-controls" style="display:none;">
+            <div class="userdata-inline" id="ub-guest-box">
+              <button type="button" class="tdl-btn" id="btn-ub-open-auth" style="padding:4px 8px;">
+                <i class="fas fa-sign-in-alt"></i>
+                <span>Login</span>
+              </button>
+            </div>
+            <div class="userdata-inline" id="ub-logged-box" style="display:none;">
+              <code id="ub-current-user">TDL_--------</code>
+              <button type="button" class="tdl-icon-btn is-surface" id="btn-ub-rename" title="Đổi tên Userbase (TDL_...)"><i class="fas fa-pen"></i></button>
+              <button type="button" class="tdl-icon-btn is-surface tdl-trash-btn" id="btn-ub-logout" title="Đăng xuất Userbase"><i class="fas fa-sign-out-alt"></i></button>
+            </div>
+          </div>
+
+          <button type="button" class="tdl-icon-btn is-surface" id="btn-open-imex" title="Import / Export JSON Object"><i class="fas fa-exchange-alt"></i></button>
+        </div>
+      </div>
+    </header>
+
+    <!-- 3-PANE TREE WORKSPACE -->
+    <main class="tdl-workspace" id="tdl-workspace" data-mobile-pane="1">
+      <!-- PANE 1: ROOT -->
+      <section class="tdl-pane" id="tdl-pane-1" data-pane="1">
+        <div class="tdl-pane-header">
+          <div class="tdl-pane-title-wrap">
+            <i class="fas fa-folder-open" style="color:var(--amber);"></i>
+            <span class="tdl-pane-title" id="pane1-title">Root</span>
+          </div>
+          <div class="tdl-pane-actions">
+            <button type="button" class="tdl-icon-btn tdl-import-btn" id="btn-pane1-import" title="Import items vào Root"><i class="fas fa-file-import"></i></button>
+            <button type="button" class="tdl-icon-btn" id="btn-pane1-add-folder" title="Thêm thư mục con trong Root"><i class="fas fa-folder-plus"></i></button>
+            <button type="button" class="tdl-icon-btn" id="btn-pane1-add-item" title="Thêm mục mới trong Root"><i class="fas fa-plus"></i></button>
+          </div>
+        </div>
+        <div class="tdl-list" id="pane1-list"></div>
+      </section>
+
+      <div class="split-resizer" id="tdl-resizer-1" role="separator" aria-orientation="vertical" title="Kéo để căn chỉnh độ rộng"></div>
+
+      <!-- PANE 2: SUBFOLDER EXPLORER -->
+      <section class="tdl-pane" id="tdl-pane-2" data-pane="2">
+        <div class="mobile-pane-back-bar" id="mobile-back-bar-2">
+          <button type="button" class="tdl-btn" id="btn-mobile-back-2"><i class="fas fa-arrow-left"></i> <span id="mobile-back-label-2">Quay lại</span></button>
+        </div>
+        <div class="tdl-pane-header">
+          <div class="tdl-pane-title-wrap">
+            <button type="button" class="tdl-icon-btn" id="btn-pane2-up" title="Lên thư mục cha" style="display:none;"><i class="fas fa-arrow-left"></i></button>
+            <i class="fas fa-folder-open" style="color:var(--amber);"></i>
+            <span class="tdl-pane-title" id="pane2-title">Thư mục con</span>
+          </div>
+          <div class="tdl-pane-actions" id="pane2-actions" style="display:none;">
+            <button type="button" class="tdl-icon-btn tdl-import-btn" id="btn-pane2-import" title="Import items vào thư mục này"><i class="fas fa-file-import"></i></button>
+            <button type="button" class="tdl-icon-btn" id="btn-pane2-add-folder" title="Thêm thư mục con"><i class="fas fa-folder-plus"></i></button>
+            <button type="button" class="tdl-icon-btn" id="btn-pane2-add-item" title="Thêm mục mới"><i class="fas fa-plus"></i></button>
+          </div>
+        </div>
+        <div class="tdl-list" id="pane2-list"></div>
+      </section>
+
+      <div class="split-resizer" id="tdl-resizer-2" role="separator" aria-orientation="vertical" title="Kéo để căn chỉnh độ rộng"></div>
+
+      <!-- PANE 3: LEAF SUBFOLDER ITEMS -->
+      <section class="tdl-pane" id="tdl-pane-3" data-pane="3">
+        <div class="mobile-pane-back-bar" id="mobile-back-bar-3">
+          <button type="button" class="tdl-btn" id="btn-mobile-back-3"><i class="fas fa-arrow-left"></i> <span id="mobile-back-label-3">Quay lại</span></button>
+        </div>
+        <div class="tdl-pane-header">
+          <div class="tdl-pane-title-wrap">
+            <i class="fas fa-list-ul" style="color:var(--accent);"></i>
+            <span class="tdl-pane-title" id="pane3-title">Danh sách mục</span>
+          </div>
+          <div class="tdl-pane-actions" id="pane3-actions" style="display:none;">
+            <button type="button" class="tdl-icon-btn tdl-import-btn" id="btn-pane3-import" title="Import items vào thư mục này"><i class="fas fa-file-import"></i></button>
+            <button type="button" class="tdl-icon-btn" id="btn-pane3-add-folder" title="Thêm thư mục con"><i class="fas fa-folder-plus"></i></button>
+            <button type="button" class="tdl-icon-btn" id="btn-pane3-add-item" title="Thêm mục mới"><i class="fas fa-plus"></i></button>
+          </div>
+        </div>
+        <div class="tdl-list" id="pane3-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- FLOATING TOOLTIP & DRAG GHOST -->
+  <div class="tdl-chk-tooltip" id="tdl-chk-tooltip"></div>
+  <div class="tdl-drag-ghost" id="tdl-drag-ghost"></div>
+
+  <!-- MODAL: IMPORT ITEMS (NAME + TAB + LINK) -->
+  <div class="modal-backdrop" id="modal-import-items">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-header">
+        <h3><i class="fas fa-file-import"></i> Import danh sách vào <span id="import-target-name">Root</span></h3>
+        <button type="button" class="tdl-icon-btn" data-close="modal-import-items" aria-label="Đóng"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-desc">Mỗi dòng dạng <code>Tên</code> + <code>Tab</code> + <code>Link</code>. Thụt đầu dòng bằng <code>2</code> hoặc <code>4</code> dấu cách mỗi tầng để tạo cây thư mục lồng nhau (có con → Folder, không có con → Item).</p>
+        <textarea id="import-items-textarea" class="tdl-textarea" rows="8" placeholder="item1&#9;https://example.com&#10;folder&#9;https://youtube.com/playlist?list=...&#10;  item2&#10;  folder2&#10;    folder3&#10;      item3"></textarea>
+        <div class="imex-import-row">
+          <input type="text" id="import-yt-url" class="tdl-input" placeholder="Dán link YouTube Playlist để crawl..." autocomplete="off" spellcheck="false" />
+          <button type="button" class="tdl-btn" id="btn-crawl-yt"><i class="fab fa-youtube" style="color:var(--red);"></i> <span>Crawl</span></button>
+        </div>
+        <div class="form-error" id="import-yt-status" style="min-height:0;"></div>
+        <div class="modal-desc" id="import-preview-count">0 mục hợp lệ</div>
+        <div class="import-preview" id="import-preview-box" style="display:none;"></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="tdl-btn" data-close="modal-import-items">Hủy</button>
+        <button type="button" class="tdl-btn tdl-btn-primary" id="btn-do-import-items"><i class="fas fa-check"></i> Import</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: CREATE / EDIT FOLDER OR ITEM -->
+  <div class="modal-backdrop" id="modal-node-form">
+    <div class="modal-dialog modal-sm">
+      <div class="modal-header">
+        <h3 id="node-form-title"><i class="fas fa-plus"></i> Thêm mới</h3>
+        <button type="button" class="tdl-icon-btn" data-close="modal-node-form" aria-label="Đóng"><i class="fas fa-times"></i></button>
+      </div>
+      <form id="node-form" class="modal-body">
+        <label class="field">
+          <span id="node-form-name-label">Tên</span>
+          <input type="text" id="node-form-name" class="tdl-input" required placeholder="Nhập tên..." />
+        </label>
+        <label class="field" id="node-form-link-wrap" style="display:none;">
+          <span>Link (YouTube hoặc URL bất kỳ)</span>
+          <input type="text" id="node-form-link" class="tdl-input" placeholder="https://..." />
+        </label>
+        <div class="form-error" id="node-form-error"></div>
+      </form>
+      <div class="modal-footer">
+        <button type="button" class="tdl-btn" data-close="modal-node-form">Hủy</button>
+        <button type="submit" form="node-form" class="tdl-btn tdl-btn-primary" id="btn-node-form-save"><i class="fas fa-save"></i> Lưu</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: CHECKBOX MANAGER -->
+  <div class="modal-backdrop" id="modal-checkboxes">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-header">
+        <h3><i class="fas fa-tasks"></i> Cấu hình Checkbox</h3>
+        <button type="button" class="tdl-icon-btn" data-close="modal-checkboxes" aria-label="Đóng"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-desc">Bật <strong>Ẩn khi ấn</strong> để các mục đã tick tự xuống cuối danh sách và mờ đi khi hiển thị (vị trí trong JSON vẫn giữ nguyên để uncheck quay lại đúng chỗ cũ).</p>
+        <table class="chk-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Màu</th>
+              <th>Tên checkbox</th>
+              <th style="text-align:center;">Ẩn khi ấn</th>
+              <th style="width:36px;"></th>
+            </tr>
+          </thead>
+          <tbody id="chk-manager-tbody"></tbody>
+        </table>
+      </div>
+      <div class="modal-footer" style="justify-content:space-between;">
+        <button type="button" class="tdl-btn" id="btn-add-checkbox"><i class="fas fa-plus"></i> Thêm Checkbox</button>
+        <button type="button" class="tdl-btn tdl-btn-primary" data-close="modal-checkboxes">Xong</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: SWITCH USERDATA (BACKEND) -->
+  <div class="modal-backdrop" id="modal-switch-user">
+    <div class="modal-dialog modal-sm">
+      <div class="modal-header">
+        <h3><i class="fas fa-sync-alt"></i> Đổi Userdata</h3>
+        <button type="button" class="tdl-icon-btn" data-close="modal-switch-user" aria-label="Đóng"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="modal-body">
+        <label class="field">
+          <span>Nhập mã / tên Userdata hiện có</span>
+          <input type="text" id="switch-user-input" class="tdl-input" placeholder="VD: TDL_a7K9mP2x" maxlength="16" />
+        </label>
+        <div class="form-error" id="switch-user-error"></div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button type="button" class="tdl-btn tdl-btn-primary" id="btn-do-switch-user"><i class="fas fa-sign-in-alt"></i> Tải dữ liệu</button>
+          <button type="button" class="tdl-btn" id="btn-create-new-user"><i class="fas fa-magic"></i> Tạo mã TDL_ mới</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: RENAME USERDATA (BACKEND / USERBASE) -->
+  <div class="modal-backdrop" id="modal-rename-user">
+    <div class="modal-dialog modal-sm">
+      <div class="modal-header">
+        <h3 id="rename-modal-title"><i class="fas fa-pen"></i> Đổi Tên Userdata</h3>
+        <button type="button" class="tdl-icon-btn" data-close="modal-rename-user" aria-label="Đóng"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-desc" id="rename-modal-desc">Chỉ dùng <code>a-z</code>, <code>A-Z</code>, <code>0-9</code>, <code>-</code>, <code>_</code>, tổng 6–16 ký tự (tự gắn <code>TDL_</code> ở đầu nếu chưa có).</p>
+        <label class="field">
+          <span>Tên mới</span>
+          <input type="text" id="rename-user-input" class="tdl-input" placeholder="VD: ldmc" maxlength="16" />
+        </label>
+        <div class="modal-desc">Tên thực tế: <code id="rename-preview-id">TDL_</code></div>
+        <div class="form-error" id="rename-user-error"></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="tdl-btn" data-close="modal-rename-user">Hủy</button>
+        <button type="button" class="tdl-btn tdl-btn-primary" id="btn-do-rename-user">Xác nhận</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: USERBASE LOGIN / REGISTER -->
+  <div class="modal-backdrop" id="modal-userbase-auth">
+    <div class="modal-dialog modal-sm">
+      <div class="modal-header">
+        <h3><i class="fas fa-user-shield"></i> Userbase — Tài Khoản</h3>
+        <button type="button" class="tdl-icon-btn" data-close="modal-userbase-auth" aria-label="Đóng"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="ub-auth-tabs" role="tablist">
+          <button type="button" class="ub-auth-tab active" data-ub-tab="login" id="ub-tab-login" role="tab" aria-selected="true">Login</button>
+          <button type="button" class="ub-auth-tab" data-ub-tab="register" id="ub-tab-register" role="tab" aria-selected="false">Register</button>
+        </div>
+        <form id="ub-auth-form" style="display:flex;flex-direction:column;gap:8px;" novalidate>
+          <label class="field">
+            <span>Username</span>
+            <input type="text" id="ub-auth-username" class="tdl-input" placeholder="VD: ldmc hoặc TDL_ldmc" maxlength="16" autocomplete="username" />
+          </label>
+          <div class="modal-desc" id="ub-username-preview-row">Tài khoản thực tế: <code id="ub-username-preview">TDL_</code></div>
+          <label class="tdl-inline-check" id="ub-login-prefix-row">
+            <input type="checkbox" id="ub-login-auto-prefix" checked />
+            <span>Tự gắn tiền tố <code>TDL_</code> khi đăng nhập</span>
+          </label>
+          <label class="field" id="ub-field-email" style="display:none;">
+            <span>Email</span>
+            <input type="email" id="ub-auth-email" class="tdl-input" placeholder="user@example.com" autocomplete="email" />
+          </label>
+          <label class="field">
+            <span>Password</span>
+            <input type="password" id="ub-auth-password" class="tdl-input" placeholder="Tối thiểu 6 ký tự, hoa, thường &amp; số" autocomplete="current-password" />
+          </label>
+          <label class="field" id="ub-field-confirm" style="display:none;">
+            <span>Confirm Password</span>
+            <input type="password" id="ub-auth-confirm" class="tdl-input" placeholder="Nhập lại mật khẩu" autocomplete="new-password" />
+          </label>
+          <div class="ub-rule-hint" id="ub-register-rules" style="display:none;">
+            • Username sau khi gắn <code>TDL_</code> dài <code>6–16</code> ký tự (<code>a-z</code>, <code>A-Z</code>, <code>0-9</code>, <code>-</code>, <code>_</code>).<br />
+            • Password tối thiểu <code>6</code> ký tự gồm chữ hoa, thường và số.
+          </div>
+          <div class="form-error" id="ub-auth-error"></div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="tdl-btn" data-close="modal-userbase-auth">Hủy</button>
+        <button type="submit" form="ub-auth-form" class="tdl-btn tdl-btn-primary" id="btn-ub-submit">Login</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: IMPORT / EXPORT SINGLE JSON OBJECT -->
+  <div class="modal-backdrop" id="modal-imex">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-header">
+        <h3><i class="fas fa-exchange-alt"></i> Import / Export JSON Object</h3>
+        <button type="button" class="tdl-icon-btn" data-close="modal-imex" aria-label="Đóng"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-desc" id="imex-source-label">Nơi lưu: Static Web</div>
+        <div class="imex-code-box">
+          <button type="button" class="tdl-btn imex-copy-btn" id="btn-imex-copy"><i class="far fa-copy"></i> Copy</button>
+          <pre class="imex-code-pre" id="imex-code-pre"><code id="imex-json-code"></code></pre>
+        </div>
+        <label class="field">
+          <span>Import JSON (ghi đè toàn bộ object hiện tại)</span>
+          <div class="imex-import-row">
+            <input type="text" id="imex-import-input" class="tdl-input" placeholder="Dán chuỗi JSON object vào đây..." autocomplete="off" spellcheck="false" />
+            <button type="button" class="tdl-btn tdl-btn-primary" id="btn-imex-import"><i class="fas fa-file-import"></i> Import</button>
+          </div>
+        </label>
+        <div class="form-error" id="imex-import-msg"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="vendor/userbase.js"></script>
+  <script>
+    (function () {
+      "use strict";
+
+      /* ================= HELPERS & PURE TREE UTILITIES ================= */
+      const LOCAL_DATA_KEY = "tdl_local_data_v1";
+      const BACKEND_UID_KEY = "tdl_backend_user_id";
+      const LAST_USER_MODE_KEY = "tdl_last_user_mode";
+      const VALID_MODES = ["local", "backend", "userbase"];
+      const SPLIT_STORAGE_KEY = "tdl_split_v1";
+      const THEME_CACHE_KEY = "tdl_theme_cache";
+      const USERBASE_APP_ID = "3524161b-599a-4758-a7a5-b39b763cbb91";
+      const USERBASE_DB_NAME = "yoyg_userdata_v1";
+      const YOUTUBE_API_KEY = "AIzaSyBKy5iwnUFy6PUkmVyj2CCPQ08HjJ4r1TA";
+      const USER_ID_RE = /^[a-zA-Z0-9_-]{6,16}$/;
+      const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      const UB_MAX_ITEM_BYTES = 8000;
+      const UB_MAX_TX_OPS = 10;
+
+      function escHtml(s) {
+        return String(s == null ? "" : s)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function genId(prefix) {
+        return `${prefix}_${Math.random().toString(36).slice(2, 8)}${Date.now().toString(36).slice(-3)}`;
+      }
+
+      function clone(obj) {
+        return JSON.parse(JSON.stringify(obj));
+      }
+
+      function ensureTdlPrefix(raw) {
+        const s = String(raw || "").trim();
+        if (!s) return "";
+        if (s.startsWith("TDL_")) return s;
+        if (/^tdl_/i.test(s)) return "TDL_" + s.slice(4);
+        return "TDL_" + s;
+      }
+
+      function isValidPassword(pw) {
+        return (
+          typeof pw === "string" &&
+          pw.length >= 6 &&
+          /[a-z]/.test(pw) &&
+          /[A-Z]/.test(pw) &&
+          /[0-9]/.test(pw)
+        );
+      }
+
+      function convertISO8601ToTime(duration) {
+        const match = String(duration || "").match(/^P(?:(\d+)D)?T?(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?$/i);
+        if (!match) return "";
+        const d = parseInt(match[1], 10) || 0;
+        const h = (parseInt(match[2], 10) || 0) + d * 24;
+        const m = parseInt(match[3], 10) || 0;
+        const s = parseInt(match[4], 10) || 0;
+        if (h === 0 && m === 0 && s === 0) return "";
+        const mm = m < 10 ? "0" + m : String(m);
+        const ss = s < 10 ? "0" + s : String(s);
+        return h > 0 ? `${h}:${mm}:${ss}` : `${mm}:${ss}`;
+      }
+
+      function cleanInlineTitle(str) {
+        return String(str || "").replace(/[\t\r\n]+/g, " ").trim();
+      }
+
+      function formatCrawledPlaylistText(playlistTitle, playlistUrl, videos) {
+        const lines = [];
+        lines.push(`${cleanInlineTitle(playlistTitle) || "YouTube Playlist"}\t${playlistUrl}`);
+        for (const v of videos || []) {
+          const title = cleanInlineTitle(v.title) || v.id;
+          const dur = v.duration ? ` [${v.duration}]` : "";
+          const url = v.url || `https://www.youtube.com/watch?v=${v.id}`;
+          lines.push(`  ${title}${dur}\t${url}`);
+        }
+        return lines.join("\n");
+      }
+
+      function normalizeUrl(raw) {
+        const u = String(raw || "").trim();
+        if (!u) return "";
+        if (/^(javascript|vbscript|data):/i.test(u)) return "";
+        if (/^https?:\/\//i.test(u)) return u;
+        return "https://" + u;
+      }
+
+      function parseImportLineContent(content) {
+        const line = String(content || "").trim();
+        if (!line) return null;
+        const tabIdx = line.indexOf("\t");
+        if (tabIdx !== -1) {
+          const left = line.slice(0, tabIdx).trim();
+          const right = line.slice(tabIdx + 1).trim();
+          const name = left || right;
+          const link = left ? right : "";
+          return name ? { name, link } : null;
+        }
+        if (/^(https?:\/\/|www\.)/i.test(line)) {
+          return { name: line, link: line };
+        }
+        return { name: line, link: "" };
+      }
+
+      function parseImportText(rawText) {
+        const rawLines = String(rawText || "").split(/\r?\n/);
+        const entries = [];
+        for (const rawLine of rawLines) {
+          if (!rawLine.trim()) continue;
+          const leadingSpaces = rawLine.match(/^ */)[0].length;
+          const parsed = parseImportLineContent(rawLine.slice(leadingSpaces));
+          if (!parsed) continue;
+          entries.push({ spaces: leadingSpaces, name: parsed.name, link: parsed.link });
+        }
+        if (entries.length === 0) return [];
+
+        const positiveSpaces = entries.map((e) => e.spaces).filter((s) => s > 0);
+        const unit =
+          positiveSpaces.length > 0 && positiveSpaces.every((s) => s % 4 === 0)
+            ? 4
+            : 2;
+
+        const roots = [];
+        const stack = [];
+        for (const entry of entries) {
+          const level = Math.floor(entry.spaces / unit);
+          const rawNode = { name: entry.name, link: entry.link, children: [] };
+          while (stack.length > 0 && stack[stack.length - 1].level >= level) {
+            stack.pop();
+          }
+          if (stack.length === 0) {
+            roots.push(rawNode);
+          } else {
+            stack[stack.length - 1].node.children.push(rawNode);
+          }
+          stack.push({ level, node: rawNode });
+        }
+
+        const finalize = (n) => {
+          if (n.children.length > 0) {
+            return {
+              type: "folder",
+              name: n.name,
+              link: n.link,
+              children: n.children.map(finalize),
+            };
+          }
+          return {
+            type: "item",
+            name: n.name,
+            link: n.link,
+          };
+        };
+
+        return roots.map(finalize);
+      }
+
+      function materializeImportNodes(parsedNodes) {
+        return (parsedNodes || []).map((n) => {
+          if (n.type === "folder") {
+            return {
+              id: genId("fld"),
+              type: "folder",
+              name: n.name,
+              link: n.link || "",
+              children: materializeImportNodes(n.children),
+            };
+          }
+          return {
+            id: genId("itm"),
+            type: "item",
+            name: n.name,
+            link: n.link || "",
+            checks: {},
+          };
+        });
+      }
+
+      function defaultData() {
+        return {
+          tdlTheme: "dark",
+          tdlCheckboxes: [
+            { id: "chk_done", name: "Done", color: "#3fb950", dimOnCheck: true },
+          ],
+          tdlRoot: {
+            id: "root",
+            type: "folder",
+            name: "Root",
+            link: "",
+            children: [],
+          },
+        };
+      }
+
+      function sanitizeNode(node, isRoot) {
+        const obj = node && typeof node === "object" && !Array.isArray(node) ? node : {};
+        if (isRoot || obj.type === "folder") {
+          const children = Array.isArray(obj.children)
+            ? obj.children.map((ch) => sanitizeNode(ch, false))
+            : [];
+          return {
+            id: isRoot ? "root" : (typeof obj.id === "string" && obj.id ? obj.id : genId("fld")),
+            type: "folder",
+            name: isRoot ? "Root" : String(obj.name || "Untitled Folder"),
+            link: isRoot ? "" : String(obj.link || ""),
+            children,
+          };
+        }
+        const checks = obj.checks && typeof obj.checks === "object" && !Array.isArray(obj.checks)
+          ? Object.assign({}, obj.checks)
+          : {};
+        return {
+          id: typeof obj.id === "string" && obj.id ? obj.id : genId("itm"),
+          type: "item",
+          name: String(obj.name || "Untitled Item"),
+          link: String(obj.link || ""),
+          checks,
+        };
+      }
+
+      function ensureShape(raw) {
+        const src = raw && typeof raw === "object" && !Array.isArray(raw) ? clone(raw) : {};
+        const out = Object.assign({}, src);
+        out.tdlTheme = out.tdlTheme === "light" ? "light" : "dark";
+        if (!Array.isArray(out.tdlCheckboxes)) {
+          out.tdlCheckboxes = defaultData().tdlCheckboxes;
+        } else {
+          out.tdlCheckboxes = out.tdlCheckboxes.map((c) => ({
+            id: typeof c?.id === "string" && c.id ? c.id : genId("chk"),
+            name: String(c?.name ?? "Checkbox"),
+            color: /^#[0-9a-fA-F]{6}$/.test(String(c?.color || "")) ? c.color : "#4493f8",
+            dimOnCheck: Boolean(c?.dimOnCheck),
+          }));
+        }
+        out.tdlRoot = sanitizeNode(out.tdlRoot || defaultData().tdlRoot, true);
+        return out;
+      }
+
+      function hasSubfolders(folder) {
+        return Boolean(folder && Array.isArray(folder.children) && folder.children.some((c) => c.type === "folder"));
+      }
+
+      function findNodePath(targetId, current, chain) {
+        const path = chain ? [...chain, current] : [current];
+        if (!current) return null;
+        if (current.id === targetId) return path;
+        if (current.type === "folder" && Array.isArray(current.children)) {
+          for (const child of current.children) {
+            const res = findNodePath(targetId, child, path);
+            if (res) return res;
+          }
+        }
+        return null;
+      }
+
+      function findFolderById(folderId, root) {
+        const path = findNodePath(folderId, root);
+        if (!path) return null;
+        const node = path[path.length - 1];
+        return node.type === "folder" ? node : null;
+      }
+
+      function isDescendantOrSelf(candidateFolderId, ancestorFolderId, root) {
+        if (candidateFolderId === ancestorFolderId) return true;
+        const path = findNodePath(candidateFolderId, root);
+        if (!path) return false;
+        return path.some((n) => n.id === ancestorFolderId);
+      }
+
+      function isItemDimmed(node, dimIds) {
+        if (!node || node.type !== "item" || !node.checks) return false;
+        for (const id of dimIds) {
+          if (node.checks[id]) return true;
+        }
+        return false;
+      }
+
+      function getOrderedChildrenForRender(folder, checkboxes) {
+        const dimIds = new Set((checkboxes || []).filter((c) => c.dimOnCheck).map((c) => c.id));
+        const list = Array.isArray(folder?.children) ? folder.children : [];
+        if (dimIds.size === 0) return list.slice();
+        const normal = [];
+        const dimmed = [];
+        for (const node of list) {
+          if (isItemDimmed(node, dimIds)) dimmed.push(node);
+          else normal.push(node);
+        }
+        return normal.concat(dimmed);
+      }
+
+      function getLastCheckedColor(node, checkboxes) {
+        const list = Array.isArray(checkboxes) ? checkboxes : [];
+        if (!node || list.length === 0) return null;
+        if (node.type === "item") {
+          if (!node.checks) return null;
+          for (let i = list.length - 1; i >= 0; i--) {
+            if (node.checks[list[i].id]) return list[i].color;
+          }
+          return null;
+        }
+        if (node.type === "folder") {
+          let maxIdx = -1;
+          const scan = (n) => {
+            if (!n) return;
+            if (n.type === "item" && n.checks) {
+              for (let i = list.length - 1; i > maxIdx; i--) {
+                if (n.checks[list[i].id]) {
+                  maxIdx = i;
+                  break;
+                }
+              }
+            } else if (n.type === "folder" && Array.isArray(n.children)) {
+              for (const ch of n.children) {
+                if (maxIdx === list.length - 1) return;
+                scan(ch);
+              }
+            }
+          };
+          scan(node);
+          return maxIdx >= 0 ? list[maxIdx].color : null;
+        }
+        return null;
+      }
+
+      /* ================= SHARED STORAGE ENGINE ================= */
+      function getApiBases() {
+        const bases = [];
+        if (window.location.protocol === "http:" || window.location.protocol === "https:") {
+          bases.push(window.location.origin);
+        }
+        if (!bases.includes("http://127.0.0.1:8765")) bases.push("http://127.0.0.1:8765");
+        if (!bases.includes("http://localhost:8765")) bases.push("http://localhost:8765");
+        return bases;
+      }
+
+      async function fetchWithTimeout(url, options, timeoutMs) {
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), timeoutMs || 1200);
+        try {
+          return await fetch(url, Object.assign({}, options || {}, { signal: ctrl.signal }));
+        } finally {
+          clearTimeout(timer);
+        }
+      }
+
+      function utf8ByteLength(str) {
+        if (window.TextEncoder) return new TextEncoder().encode(str).length;
+        return unescape(encodeURIComponent(str)).length;
+      }
+
+      function buildUbChunks(jsonStr, rev) {
+        const chunks = [];
+        let pos = 0;
+        let idx = 0;
+        while (pos < jsonStr.length || idx === 0) {
+          let step = Math.min(3200, jsonStr.length - pos);
+          let slice = jsonStr.slice(pos, pos + step);
+          while (step > 200 && utf8ByteLength(JSON.stringify({ rev, idx, d: slice })) > UB_MAX_ITEM_BYTES) {
+            step = Math.floor(step * 0.7);
+            slice = jsonStr.slice(pos, pos + step);
+          }
+          chunks.push({ rev, idx, d: slice });
+          pos += step;
+          idx += 1;
+          if (pos >= jsonStr.length) break;
+        }
+        return chunks;
+      }
+
+      function formatUbError(err, attemptedUsername) {
+        if (!err) return "Có lỗi xảy ra với Userbase.";
+        switch (err.name || "") {
+          case "UsernameAlreadyExists":
+            return `Username '${attemptedUsername || ""}' đã tồn tại, vui lòng chọn tên khác.`;
+          case "UsernameOrPasswordMismatch":
+            return "Sai username hoặc mật khẩu.";
+          case "UserNotFound":
+            return "Không tìm thấy tài khoản này.";
+          case "EmailNotValid":
+            return "Địa chỉ email không hợp lệ.";
+          case "PasswordTooShort":
+            return "Mật khẩu tối thiểu 6 ký tự.";
+          case "PasswordAttemptLimitExceeded":
+            return "Thử sai quá nhiều lần. Vui lòng đợi giây lát rồi thử lại.";
+          case "DomainNotWhitelisted":
+            return `Tên miền (${window.location.origin}) chưa được whitelist trong Userbase.`;
+          case "Timeout":
+            return "Kết nối Userbase bị quá thời gian.";
+          case "UserNotSignedIn":
+            return "Bạn chưa đăng nhập Userbase.";
+          default:
+            return err.message || "Lỗi kết nối Userbase.";
+        }
+      }
+
+      const Store = {
+        mode: "local",
+        apiBase: null,
+        userId: null,
+        ubUser: null,
+        _ubDbOpen: false,
+        _ubDbReady: false,
+        _ubItems: new Map(),
+        _ubWriteQueue: Promise.resolve(),
+        _lastSavedUbRev: null,
+        _pendingMode: null,
+        _saveTimer: null,
+        data: defaultData(),
+        _listeners: [],
+        _remoteListeners: [],
+
+        onChange(fn) { this._listeners.push(fn); },
+        onRemoteData(fn) { this._remoteListeners.push(fn); },
+        _notify(statusText) { this._listeners.forEach((fn) => fn(this, statusText)); },
+        _notifyRemoteData() { this._remoteListeners.forEach((fn) => fn(this)); },
+
+        getUbUsername() {
+          if (!this.ubUser) return null;
+          const dn = this.ubUser.profile && this.ubUser.profile.displayName;
+          return dn || this.ubUser.username || null;
+        },
+
+        loadLocalData() {
+          try {
+            const raw = localStorage.getItem(LOCAL_DATA_KEY);
+            if (raw) return ensureShape(JSON.parse(raw));
+          } catch (_) {}
+          return defaultData();
+        },
+
+        saveLocalData() {
+          try {
+            localStorage.setItem(LOCAL_DATA_KEY, JSON.stringify(this.data));
+          } catch (_) {}
+        },
+
+        getLastUserMode() {
+          try {
+            const mode = localStorage.getItem(LAST_USER_MODE_KEY);
+            return VALID_MODES.includes(mode) ? mode : null;
+          } catch (_) {
+            return null;
+          }
+        },
+
+        saveLastUserMode(mode) {
+          if (!VALID_MODES.includes(mode)) return;
+          try {
+            localStorage.setItem(LAST_USER_MODE_KEY, mode);
+          } catch (_) {}
+        },
+
+        clearLastUserMode() {
+          try {
+            localStorage.removeItem(LAST_USER_MODE_KEY);
+          } catch (_) {}
+        },
+
+        async findBackendBase() {
+          for (const base of getApiBases()) {
+            try {
+              const res = await fetchWithTimeout(`${base}/api/ping`, { method: "GET" }, 900);
+              if (res.ok) {
+                const j = await res.json();
+                if (j && j.ok) return base;
+              }
+            } catch (_) {}
+          }
+          return null;
+        },
+
+        async _loadOrCreateBackendUser() {
+          const savedId = localStorage.getItem(BACKEND_UID_KEY);
+          if (savedId && USER_ID_RE.test(savedId)) {
+            try {
+              const r = await fetchWithTimeout(`${this.apiBase}/api/user/${encodeURIComponent(savedId)}`, {}, 2000);
+              if (r.ok) {
+                const j = await r.json();
+                this.userId = j.id;
+                this.data = ensureShape(j.data);
+                this._notify("Đã đồng bộ Backend");
+                return;
+              }
+            } catch (_) {}
+          }
+          await this.createNewBackendUser(this.loadLocalData());
+        },
+
+        async _tryInitBackend() {
+          const base = await this.findBackendBase();
+          if (!base) return false;
+          try {
+            this.apiBase = base;
+            this.mode = "backend";
+            await this._loadOrCreateBackendUser();
+            return true;
+          } catch (_) {
+            this.apiBase = null;
+            this.userId = null;
+            return false;
+          }
+        },
+
+        async _tryInitUserbase() {
+          try {
+            const session = await this.ensureUserbaseInit();
+            if (session && session.user) {
+              this.ubUser = session.user;
+              this.mode = "userbase";
+              await this.openUserbaseDb(this.loadLocalData());
+              this._notify("Đã đồng bộ Userbase");
+              return true;
+            }
+          } catch (_) {}
+          this.ubUser = null;
+          this._ubDbOpen = false;
+          this._ubDbReady = false;
+          this._ubItems.clear();
+          return false;
+        },
+
+        _initLocal() {
+          this.apiBase = null;
+          this.userId = null;
+          this.mode = "local";
+          this.data = this.loadLocalData();
+          this._notify("Static Web");
+        },
+
+        async _initBackendOrLocal() {
+          const ok = await this._tryInitBackend();
+          if (ok) return;
+          this._initLocal();
+        },
+
+        async init() {
+          const lastMode = this.getLastUserMode();
+
+          if (lastMode === "userbase") {
+            this.mode = "userbase";
+            this._notify("Đang kết nối Userbase...");
+            const ok = await this._tryInitUserbase();
+            if (ok) return;
+            await this._initBackendOrLocal();
+            return;
+          }
+
+          if (lastMode === "backend") {
+            const ok = await this._tryInitBackend();
+            if (ok) return;
+            this._initLocal();
+            return;
+          }
+
+          if (lastMode === "local") {
+            this._initLocal();
+            return;
+          }
+
+          await this._initBackendOrLocal();
+          this.saveLastUserMode(this.mode);
+        },
+
+        async flushPendingSave() {
+          if (!this._saveTimer) return;
+          clearTimeout(this._saveTimer);
+          this._saveTimer = null;
+          const m = this._pendingMode || this.mode;
+          this._pendingMode = null;
+          if (m === "backend" && this.apiBase && this.userId) await this._pushToBackend();
+          else if (m === "userbase" && this.ubUser && this._ubDbOpen) await this._pushToUserbase();
+        },
+
+        async setMode(targetMode) {
+          if (!VALID_MODES.includes(targetMode)) return;
+          await this.flushPendingSave();
+
+          if (targetMode === "local") {
+            this.mode = "local";
+            this.data = this.loadLocalData();
+            this.saveLastUserMode("local");
+            this._notify("LocalStorage");
+            return;
+          }
+
+          if (targetMode === "backend") {
+            this.mode = "backend";
+            this._notify("Đang kết nối...");
+            const base = await this.findBackendBase();
+            if (base) {
+              try {
+                this.apiBase = base;
+                await this._loadOrCreateBackendUser();
+                this.saveLastUserMode("backend");
+              } catch (_) {
+                this.apiBase = null;
+                this.userId = null;
+                this.data = this.loadLocalData();
+                this._notify("Lỗi kết nối Backend");
+              }
+            } else {
+              this.apiBase = null;
+              this.userId = null;
+              this.data = this.loadLocalData();
+              this._notify("Chưa bật Backend");
+            }
+            return;
+          }
+
+          this.mode = "userbase";
+          this._notify("Đang kiểm tra...");
+          try {
+            const session = await this.ensureUserbaseInit();
+            if (session && session.user) {
+              this.ubUser = session.user;
+              await this.openUserbaseDb(this.loadLocalData());
+              this.saveLastUserMode("userbase");
+              this._notify("Đã đồng bộ Userbase");
+            } else {
+              this.ubUser = null;
+              this._ubDbOpen = false;
+              this._ubDbReady = false;
+              this._ubItems.clear();
+              this.data = this.loadLocalData();
+              this._notify("Chưa đăng nhập");
+            }
+          } catch (e) {
+            this.ubUser = null;
+            this._ubDbOpen = false;
+            this._ubDbReady = false;
+            this._notify(e.message || "Lỗi Userbase");
+          }
+        },
+
+        async ensureUserbaseInit() {
+          if (!window.userbase) throw new Error("Không tải được Userbase SDK.");
+          if (!window.crypto || !window.crypto.subtle) {
+            throw new Error("Cần HTTPS hoặc localhost để dùng Userbase.");
+          }
+          return window.userbase.init({
+            appId: USERBASE_APP_ID,
+            updateUserHandler: (payload) => {
+              if (payload && payload.user) {
+                this.ubUser = payload.user;
+                if (this.mode === "userbase") this._notify("Đã cập nhật User");
+              }
+            },
+          });
+        },
+
+        _assembleFromUbItems(map) {
+          const meta = map.get("meta");
+          if (!meta || !Number.isInteger(meta.totalChunks) || meta.totalChunks <= 0) return null;
+          const parts = [];
+          for (let i = 0; i < meta.totalChunks; i++) {
+            const chunk = map.get(`chunk_${i}`);
+            if (!chunk || chunk.rev !== meta.rev || typeof chunk.d !== "string") return null;
+            parts.push(chunk.d);
+          }
+          try {
+            return ensureShape(JSON.parse(parts.join("")));
+          } catch (_) {
+            return null;
+          }
+        },
+
+        async openUserbaseDb(seedData) {
+          this._ubDbOpen = false;
+          this._ubDbReady = false;
+          this._ubItems = new Map();
+
+          await window.userbase.openDatabase({
+            databaseName: USERBASE_DB_NAME,
+            changeHandler: (items) => {
+              const nextMap = new Map();
+              for (const entry of items || []) nextMap.set(entry.itemId, entry.item);
+              this._ubItems = nextMap;
+              if (this._ubDbReady && this.mode === "userbase") {
+                const meta = nextMap.get("meta");
+                if (meta && meta.rev === this._lastSavedUbRev) return;
+                const assembled = this._assembleFromUbItems(nextMap);
+                if (assembled) {
+                  this.data = assembled;
+                  this._notify("Đồng bộ Userbase");
+                  this._notifyRemoteData();
+                }
+              }
+            },
+          });
+
+          this._ubDbOpen = true;
+          this._ubDbReady = true;
+          const existing = this._assembleFromUbItems(this._ubItems);
+          if (existing) {
+            this.data = existing;
+          } else if (this._ubItems.size === 0) {
+            this.data = ensureShape(seedData || defaultData());
+            await this._pushToUserbase();
+          }
+        },
+
+        async _pushToUserbase() {
+          const payloadData = clone(this.data);
+          this._ubWriteQueue = this._ubWriteQueue
+            .catch(() => {})
+            .then(async () => {
+              if (!this.ubUser || !this._ubDbOpen) return;
+              const rev = `${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+              this._lastSavedUbRev = rev;
+
+              const jsonStr = JSON.stringify(payloadData);
+              const chunks = buildUbChunks(jsonStr, rev);
+              const existingKeys = new Set(this._ubItems.keys());
+              const ops = [];
+
+              for (let i = 0; i < chunks.length; i++) {
+                const itemId = `chunk_${i}`;
+                ops.push({ command: existingKeys.has(itemId) ? "Update" : "Insert", itemId, item: chunks[i] });
+              }
+              for (const key of existingKeys) {
+                if (key.startsWith("chunk_")) {
+                  const idx = Number(key.slice(6));
+                  if (Number.isInteger(idx) && idx >= chunks.length) {
+                    ops.push({ command: "Delete", itemId: key });
+                  }
+                }
+              }
+              ops.push({
+                command: existingKeys.has("meta") ? "Update" : "Insert",
+                itemId: "meta",
+                item: { v: 1, rev, totalChunks: chunks.length, updatedAt: new Date().toISOString() },
+              });
+
+              for (let i = 0; i < ops.length; i += UB_MAX_TX_OPS) {
+                const batch = ops.slice(i, i + UB_MAX_TX_OPS);
+                await window.userbase.putTransaction({ databaseName: USERBASE_DB_NAME, operations: batch });
+                for (const op of batch) {
+                  if (op.command === "Delete") this._ubItems.delete(op.itemId);
+                  else this._ubItems.set(op.itemId, op.item);
+                }
+              }
+            });
+          return this._ubWriteQueue;
+        },
+
+        async registerUserbase({ username, email, password, confirmPassword }) {
+          const cleanUser = ensureTdlPrefix(username);
+          const cleanEmail = String(email || "").trim();
+          const pw = String(password || "");
+          const confirmPw = String(confirmPassword || "");
+
+          if (!USER_ID_RE.test(cleanUser)) {
+            throw new Error("Username sau khi gắn TDL_ phải dài 6-16 ký tự (a-z, A-Z, 0-9, -, _).");
+          }
+          if (!EMAIL_RE.test(cleanEmail)) throw new Error("Email không hợp lệ.");
+          if (!isValidPassword(pw)) throw new Error("Mật khẩu tối thiểu 6 ký tự, có chữ hoa, thường và số.");
+          if (pw !== confirmPw) throw new Error("Mật khẩu xác nhận không khớp.");
+
+          await this.ensureUserbaseInit();
+          if (this.ubUser) {
+            try { await window.userbase.signOut(); } catch (_) {}
+          }
+          try {
+            const user = await window.userbase.signUp({
+              username: cleanUser,
+              password: pw,
+              email: cleanEmail,
+              profile: { displayName: cleanUser },
+              rememberMe: "local",
+            });
+            this.ubUser = user;
+            this.mode = "userbase";
+            await this.openUserbaseDb(this.data);
+            this.saveLastUserMode("userbase");
+            this._notify("Đã đăng ký Userbase");
+            return user;
+          } catch (err) {
+            throw new Error(formatUbError(err, cleanUser));
+          }
+        },
+
+        async loginUserbase({ username, password, autoPrefix }) {
+          const cleanUser = autoPrefix ? ensureTdlPrefix(username) : String(username || "").trim();
+          const pw = String(password || "");
+          if (!USER_ID_RE.test(cleanUser)) {
+            throw new Error("Username phải dài 6-16 ký tự (a-z, A-Z, 0-9, -, _).");
+          }
+          if (!pw) throw new Error("Vui lòng nhập mật khẩu.");
+
+          await this.ensureUserbaseInit();
+          if (this.ubUser) {
+            try { await window.userbase.signOut(); } catch (_) {}
+          }
+          try {
+            const user = await window.userbase.signIn({
+              username: cleanUser,
+              password: pw,
+              rememberMe: "local",
+            });
+            this.ubUser = user;
+            this.mode = "userbase";
+            await this.openUserbaseDb(this.loadLocalData());
+            this.saveLastUserMode("userbase");
+            this._notify("Đã đăng nhập Userbase");
+            return user;
+          } catch (err) {
+            throw new Error(formatUbError(err, cleanUser));
+          }
+        },
+
+        async renameUserbaseUser(newUsername) {
+          const clean = ensureTdlPrefix(newUsername);
+          if (!USER_ID_RE.test(clean)) {
+            throw new Error("Tên sau khi gắn TDL_ phải dài 6-16 ký tự (a-z, A-Z, 0-9, -, _).");
+          }
+          if (!this.ubUser) throw new Error("Bạn chưa đăng nhập Userbase.");
+          const nextProfile = Object.assign({}, this.ubUser.profile || {}, { displayName: clean });
+          const sameLower = clean.toLowerCase() === String(this.ubUser.username || "").toLowerCase();
+          try {
+            if (sameLower) await window.userbase.updateUser({ profile: nextProfile });
+            else await window.userbase.updateUser({ username: clean, profile: nextProfile });
+            this.ubUser = Object.assign({}, this.ubUser, { username: clean.toLowerCase(), profile: nextProfile });
+            this._notify("Đã đổi tên User");
+            return clean;
+          } catch (err) {
+            throw new Error(formatUbError(err, clean));
+          }
+        },
+
+        async logoutUserbase() {
+          await this.flushPendingSave();
+          try {
+            await window.userbase.signOut();
+          } catch (e) {
+            if (!e || e.name !== "UserNotSignedIn") throw new Error(formatUbError(e));
+          }
+          this.ubUser = null;
+          this._ubDbOpen = false;
+          this._ubDbReady = false;
+          this._ubItems = new Map();
+          this._lastSavedUbRev = null;
+          this.data = this.loadLocalData();
+          this.clearLastUserMode();
+          this._notify("Đã đăng xuất");
+        },
+
+        async createNewBackendUser(seedData) {
+          const r = await fetchWithTimeout(
+            `${this.apiBase}/api/user/create`,
+            {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ prefix: "TDL_", data: ensureShape(seedData || defaultData()) }),
+            },
+            2500
+          );
+          const j = await r.json();
+          if (!r.ok || !j.ok) throw new Error(j.error || "Không tạo được userdata mới.");
+
+          let finalId = j.id;
+          // Client fallback if an older server.py instance without prefix support is running
+          if (!String(finalId).startsWith("TDL_")) {
+            const candidate = ensureTdlPrefix(String(finalId).slice(0, 12));
+            const rr = await fetchWithTimeout(
+              `${this.apiBase}/api/user/${encodeURIComponent(finalId)}/rename`,
+              {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ newId: candidate }),
+              },
+              2500
+            );
+            const rj = await rr.json();
+            if (rr.ok && rj.ok) finalId = rj.id;
+          }
+
+          this.userId = finalId;
+          this.data = ensureShape(j.data);
+          localStorage.setItem(BACKEND_UID_KEY, this.userId);
+          this._notify("Đã tạo User TDL_");
+          return this.userId;
+        },
+
+        async switchBackendUser(targetId) {
+          const raw = String(targetId || "").trim();
+          const prefixed = ensureTdlPrefix(raw);
+          const candidates = [];
+          if (USER_ID_RE.test(prefixed)) candidates.push(prefixed);
+          if (USER_ID_RE.test(raw) && raw !== prefixed) candidates.push(raw);
+          if (candidates.length === 0) {
+            throw new Error("Mã phải dài 6-16 ký tự (a-z, A-Z, 0-9, -, _).");
+          }
+          if (!this.apiBase) throw new Error("Chưa kết nối tới Python backend.");
+
+          let lastErr = "Không tìm thấy userdata này.";
+          for (const cid of candidates) {
+            const r = await fetchWithTimeout(`${this.apiBase}/api/user/${encodeURIComponent(cid)}`, {}, 2500);
+            const j = await r.json();
+            if (r.ok && j.ok) {
+              this.userId = j.id;
+              this.data = ensureShape(j.data);
+              localStorage.setItem(BACKEND_UID_KEY, this.userId);
+              this._notify("Đã đổi User");
+              return this.userId;
+            }
+            if (j && j.error) lastErr = j.error;
+          }
+          throw new Error(lastErr);
+        },
+
+        async renameBackendUser(newId) {
+          const clean = ensureTdlPrefix(newId);
+          if (!USER_ID_RE.test(clean)) {
+            throw new Error("Tên sau khi gắn TDL_ phải dài 6-16 ký tự (a-z, A-Z, 0-9, -, _).");
+          }
+          if (!this.apiBase || !this.userId) throw new Error("Chưa kết nối tới Python backend.");
+          const r = await fetchWithTimeout(
+            `${this.apiBase}/api/user/${encodeURIComponent(this.userId)}/rename`,
+            {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ newId: clean }),
+            },
+            2500
+          );
+          const j = await r.json();
+          if (!r.ok || !j.ok) throw new Error(j.error || "Không thể đổi tên userdata.");
+          this.userId = j.id;
+          localStorage.setItem(BACKEND_UID_KEY, this.userId);
+          this._notify("Đã đổi tên User");
+          return this.userId;
+        },
+
+        async _pushToBackend() {
+          if (!this.apiBase || !this.userId) return;
+          try {
+            const r = await fetchWithTimeout(
+              `${this.apiBase}/api/user/${encodeURIComponent(this.userId)}`,
+              {
+                method: "PUT",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ data: this.data }),
+              },
+              3000
+            );
+            this._notify(r.ok ? "Đã lưu JSON" : "Lỗi lưu Backend");
+          } catch (_) {
+            this._notify("Mất kết nối Backend");
+          }
+        },
+
+        save() {
+          if (this.mode === "local") {
+            this.saveLocalData();
+            this._notify("Đã lưu Local");
+            return;
+          }
+          if (this.mode === "backend") {
+            this.saveLocalData();
+            if (!this.apiBase || !this.userId) {
+              this._notify("Chưa kết nối Backend");
+              return;
+            }
+            this._notify("Đang lưu...");
+            this._pendingMode = "backend";
+            clearTimeout(this._saveTimer);
+            this._saveTimer = setTimeout(async () => {
+              this._saveTimer = null;
+              this._pendingMode = null;
+              await this._pushToBackend();
+            }, 300);
+            return;
+          }
+          if (this.mode === "userbase") {
+            if (!this.ubUser || !this._ubDbOpen) {
+              this._notify("Chưa đăng nhập");
+              return;
+            }
+            this._notify("Đang lưu...");
+            this._pendingMode = "userbase";
+            clearTimeout(this._saveTimer);
+            this._saveTimer = setTimeout(async () => {
+              this._saveTimer = null;
+              this._pendingMode = null;
+              try {
+                await this._pushToUserbase();
+                if (this.mode === "userbase" && this.ubUser) this._notify("Đã lưu Userbase");
+              } catch (_) {
+                if (this.mode === "userbase") this._notify("Lỗi lưu Userbase");
+              }
+            }, 400);
+          }
+        },
+
+        exportJson() {
+          return JSON.stringify(this.data, null, 2);
+        },
+
+        importJson(rawText) {
+          if (typeof rawText !== "string" || !rawText.trim()) throw new Error("Vui lòng nhập chuỗi JSON.");
+          const parsed = JSON.parse(rawText);
+          if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+            throw new Error("Dữ liệu phải là một JSON Object ({ ... }).");
+          }
+          const payload =
+            parsed.data && typeof parsed.data === "object" && !Array.isArray(parsed.data) && !parsed.tdlRoot
+              ? parsed.data
+              : parsed;
+          this.data = ensureShape(payload);
+          this.save();
+        },
+
+        LAST_USER_MODE_KEY,
+      };
+
+      /* ================= APP CONTROLLER ================= */
+      const App = {
+        pane2FolderId: null,
+        pane3FolderId: null,
+        mobilePane: 1,
+        _historyDepth: 0,
+        _suppressNextPop: false,
+        _wasMobilePortrait: null,
+        _lastStorageStatus: "",
+        _imexCopyTimer: null,
+        ubAuthTab: "login",
+        importTargetFolderId: "root",
+        nodeFormState: null,
+        editingNodeId: null,
+        _inlineEditDraft: null,
+        _inlineOutsidePointerDown: false,
+        dragState: null,
+
+        isMobilePortrait() {
+          return window.innerHeight > window.innerWidth * 1.2;
+        },
+
+        applyTheme(theme) {
+          const next = theme === "light" ? "light" : "dark";
+          document.documentElement.setAttribute("data-theme", next);
+          try { localStorage.setItem(THEME_CACHE_KEY, next); } catch (_) {}
+          const icon = document.getElementById("theme-toggle-icon");
+          if (icon) {
+            icon.className = next === "light" ? "fas fa-moon" : "fas fa-sun";
+          }
+        },
+
+        toggleTheme() {
+          const cur = Store.data.tdlTheme === "light" ? "light" : "dark";
+          const next = cur === "light" ? "dark" : "light";
+          Store.data.tdlTheme = next;
+          this.applyTheme(next);
+          Store.save();
+        },
+
+        pushMobileHistory(tag) {
+          if (!this.isMobilePortrait()) return;
+          try {
+            window.history.pushState({ tdlMobile: tag }, "");
+            this._historyDepth += 1;
+          } catch (_) {}
+        },
+
+        popMobileHistorySilently() {
+          if (this._historyDepth <= 0) return;
+          this._suppressNextPop = true;
+          this._historyDepth -= 1;
+          try {
+            window.history.back();
+          } catch (_) {
+            this._suppressNextPop = false;
+          }
+        },
+
+        setMobilePane(paneNum) {
+          this.mobilePane = paneNum === 3 ? 3 : paneNum === 2 ? 2 : 1;
+          const ws = document.getElementById("tdl-workspace");
+          if (ws) ws.setAttribute("data-mobile-pane", String(this.mobilePane));
+        },
+
+        updateViewportMode() {
+          const isMob = this.isMobilePortrait();
+          document.body.classList.toggle("mobile-portrait", isMob);
+          if (this._wasMobilePortrait === isMob) return;
+          this._wasMobilePortrait = isMob;
+          this.hideChkTooltip();
+          if (isMob) {
+            if (this.pane3FolderId) this.setMobilePane(3);
+            else if (this.pane2FolderId) this.setMobilePane(2);
+            else this.setMobilePane(1);
+          }
+          this.renderAll();
+        },
+
+        stepBackFromPane2(opts) {
+          const root = Store.data.tdlRoot;
+          if (!this.pane2FolderId) {
+            this.setMobilePane(1);
+            return;
+          }
+          const path = findNodePath(this.pane2FolderId, root);
+          const parent = path && path.length >= 2 ? path[path.length - 2] : root;
+          if (parent && parent.id !== "root") {
+            this.pane2FolderId = parent.id;
+            this.pane3FolderId = null;
+            this.setMobilePane(2);
+          } else {
+            this.pane2FolderId = null;
+            this.pane3FolderId = null;
+            this.setMobilePane(1);
+          }
+          if (!(opts && opts.fromPopState) && this.isMobilePortrait()) {
+            this.popMobileHistorySilently();
+          }
+          this.renderAll();
+        },
+
+        stepBackFromPane3(opts) {
+          this.pane3FolderId = null;
+          this.setMobilePane(2);
+          if (!(opts && opts.fromPopState) && this.isMobilePortrait()) {
+            this.popMobileHistorySilently();
+          }
+          this.renderAll();
+        },
+
+        validateSelectionIntegrity() {
+          const root = Store.data.tdlRoot;
+          if (this.pane2FolderId && !findFolderById(this.pane2FolderId, root)) {
+            this.pane2FolderId = null;
+            this.pane3FolderId = null;
+          }
+          if (this.pane3FolderId) {
+            const p3 = findFolderById(this.pane3FolderId, root);
+            if (!p3) {
+              this.pane3FolderId = null;
+            } else if (hasSubfolders(p3)) {
+              // If a subfolder was added/dropped into the right-pane leaf folder, promote it to middle pane
+              this.pane2FolderId = p3.id;
+              this.pane3FolderId = null;
+              if (this.isMobilePortrait() && this.mobilePane === 3) {
+                this.setMobilePane(2);
+              }
+            }
+          }
+          if (this.isMobilePortrait()) {
+            if (this.mobilePane === 3 && !this.pane3FolderId) {
+              this.setMobilePane(this.pane2FolderId ? 2 : 1);
+            } else if (this.mobilePane === 2 && !this.pane2FolderId) {
+              this.setMobilePane(1);
+            }
+          }
+        },
+
+        openFolderFromPane1(folderId) {
+          const f = findFolderById(folderId, Store.data.tdlRoot);
+          if (!f) return;
+          this.pane2FolderId = f.id;
+          this.pane3FolderId = null;
+          if (this.isMobilePortrait()) {
+            const prev = this.mobilePane;
+            this.setMobilePane(2);
+            if (prev === 1) this.pushMobileHistory("pane2");
+          }
+          this.renderAll();
+        },
+
+        openFolderFromPane2(folderId) {
+          const f = findFolderById(folderId, Store.data.tdlRoot);
+          if (!f) return;
+          if (hasSubfolders(f)) {
+            const changed = this.pane2FolderId !== f.id;
+            this.pane2FolderId = f.id;
+            this.pane3FolderId = null;
+            if (this.isMobilePortrait()) {
+              this.setMobilePane(2);
+              if (changed) this.pushMobileHistory("pane2-sub");
+            }
+          } else {
+            this.pane3FolderId = f.id;
+            if (this.isMobilePortrait()) {
+              const prev = this.mobilePane;
+              this.setMobilePane(3);
+              if (prev !== 3) this.pushMobileHistory("pane3");
+            }
+          }
+          this.renderAll();
+        },
+
+        /* ================= TOOLTIP (PC CHECKBOX HOVER) ================= */
+        showChkTooltip(targetEl, label) {
+          if (this.isMobilePortrait()) return;
+          const tip = document.getElementById("tdl-chk-tooltip");
+          if (!tip) return;
+          tip.textContent = label || "";
+          tip.style.display = "block";
+          const rect = targetEl.getBoundingClientRect();
+          const tipRect = tip.getBoundingClientRect();
+          let left = rect.left + rect.width / 2 - tipRect.width / 2;
+          left = Math.max(6, Math.min(window.innerWidth - tipRect.width - 6, left));
+          let top = rect.top - tipRect.height - 6;
+          if (top < 6) top = rect.bottom + 6;
+          tip.style.left = `${Math.round(left)}px`;
+          tip.style.top = `${Math.round(top)}px`;
+        },
+
+        hideChkTooltip() {
+          const tip = document.getElementById("tdl-chk-tooltip");
+          if (tip) tip.style.display = "none";
+        },
+
+        /* ================= RENDERING ================= */
+        renderAll() {
+          this.validateSelectionIntegrity();
+          this.applyTheme(Store.data.tdlTheme);
+          this.renderPane1();
+          this.renderPane2();
+          this.renderPane3();
+          const imexModal = document.getElementById("modal-imex");
+          if (imexModal && imexModal.style.display === "flex") {
+            document.getElementById("imex-json-code").textContent = Store.exportJson();
+            document.getElementById("imex-source-label").textContent = this.getImexSourceLabel(Store);
+          }
+        },
+
+        renderPane1() {
+          const listEl = document.getElementById("pane1-list");
+          this.renderFolderList(listEl, Store.data.tdlRoot, 1, this.pane2FolderId);
+        },
+
+        renderPane2() {
+          const listEl = document.getElementById("pane2-list");
+          const titleEl = document.getElementById("pane2-title");
+          const actionsEl = document.getElementById("pane2-actions");
+          const upBtn = document.getElementById("btn-pane2-up");
+          const backLabel = document.getElementById("mobile-back-label-2");
+
+          const folder = this.pane2FolderId ? findFolderById(this.pane2FolderId, Store.data.tdlRoot) : null;
+          if (!folder) {
+            titleEl.textContent = "Thư mục con";
+            actionsEl.style.display = "none";
+            upBtn.style.display = "none";
+            listEl.innerHTML = `<div class="tdl-empty"><i class="far fa-folder-open"></i><span>Chọn một thư mục ở ngăn trái</span></div>`;
+            return;
+          }
+
+          const path = findNodePath(folder.id, Store.data.tdlRoot) || [];
+          const parent = path.length >= 2 ? path[path.length - 2] : Store.data.tdlRoot;
+          const isDeep = parent && parent.id !== "root";
+
+          titleEl.textContent = path.slice(1).map((n) => n.name).join(" / ");
+          actionsEl.style.display = "inline-flex";
+          upBtn.style.display = isDeep ? "inline-flex" : "none";
+          if (backLabel) {
+            backLabel.textContent = `Quay lại ${parent ? parent.name : "Root"}`;
+          }
+
+          this.renderFolderList(listEl, folder, 2, this.pane3FolderId);
+        },
+
+        renderPane3() {
+          const listEl = document.getElementById("pane3-list");
+          const titleEl = document.getElementById("pane3-title");
+          const actionsEl = document.getElementById("pane3-actions");
+          const backLabel = document.getElementById("mobile-back-label-3");
+
+          const folder = this.pane3FolderId ? findFolderById(this.pane3FolderId, Store.data.tdlRoot) : null;
+          if (!folder) {
+            titleEl.textContent = "Danh sách mục";
+            actionsEl.style.display = "none";
+            listEl.innerHTML = `<div class="tdl-empty"><i class="far fa-list-alt"></i><span>Chọn thư mục tận cùng ở ngăn giữa</span></div>`;
+            return;
+          }
+
+          const p2Folder = this.pane2FolderId ? findFolderById(this.pane2FolderId, Store.data.tdlRoot) : null;
+          titleEl.textContent = folder.name;
+          actionsEl.style.display = "inline-flex";
+          if (backLabel) {
+            backLabel.textContent = `Quay lại ${p2Folder ? p2Folder.name : "ngăn giữa"}`;
+          }
+
+          this.renderFolderList(listEl, folder, 3, null);
+        },
+
+        renderFolderList(listEl, parentFolder, paneIndex, activeChildId) {
+          listEl.innerHTML = "";
+          const ordered = getOrderedChildrenForRender(parentFolder, Store.data.tdlCheckboxes);
+          const dimIds = new Set((Store.data.tdlCheckboxes || []).filter((c) => c.dimOnCheck).map((c) => c.id));
+
+          if (ordered.length === 0) {
+            listEl.innerHTML = `<div class="tdl-empty"><i class="far fa-sticky-note"></i><span>Thư mục trống</span></div>`;
+            return;
+          }
+
+          for (const node of ordered) {
+            const isEditing = this.editingNodeId === node.id;
+            const barColor =
+              paneIndex === 2 || paneIndex === 3
+                ? getLastCheckedColor(node, Store.data.tdlCheckboxes)
+                : null;
+            const stripeHtml = barColor
+              ? `<span class="tdl-color-stripe" style="background:${escHtml(barColor)}"></span>`
+              : "";
+
+            if (node.type === "folder") {
+              const row = document.createElement("div");
+              const isActive = activeChildId === node.id;
+              row.className =
+                "tdl-row tdl-folder-row" +
+                (isActive ? " active" : "") +
+                (isEditing ? " is-editing" : "");
+              row.dataset.nodeId = node.id;
+              row.dataset.nodeType = "folder";
+              row.dataset.parentId = parentFolder.id;
+              row.dataset.pane = String(paneIndex);
+
+              const folderNormUrl = normalizeUrl(node.link);
+              const folderLinkHtml = node.link
+                ? (folderNormUrl
+                    ? `<a class="tdl-item-link tdl-folder-link" href="${escHtml(folderNormUrl)}" target="_blank" rel="noopener noreferrer"><i class="fas fa-link"></i>${escHtml(node.link)}</a>`
+                    : `<div class="tdl-item-link"><i class="fas fa-link"></i>${escHtml(node.link)}</div>`)
+                : "";
+
+              const folderNameHtml = isEditing
+                ? `<div class="tdl-inline-edit-wrap">
+                     <input type="text" class="tdl-inline-input tdl-inline-name" value="${escHtml(node.name)}" placeholder="Tên thư mục..." />
+                     <input type="text" class="tdl-inline-input tdl-inline-link" value="${escHtml(node.link || "")}" placeholder="Link thư mục (URL)..." />
+                   </div>`
+                : `<div class="tdl-folder-text">
+                     <div class="tdl-folder-name">${escHtml(node.name)}</div>
+                     ${folderLinkHtml}
+                   </div>`;
+
+              row.innerHTML = `
+                ${stripeHtml}
+                <div class="tdl-folder-main">
+                  <i class="fas ${isActive ? "fa-folder-open" : "fa-folder"} tdl-folder-ico"></i>
+                  ${folderNameHtml}
+                  <span class="tdl-count-pill">${node.children.length}</span>
+                </div>
+                <div class="tdl-right-actions">
+                  <button type="button" class="tdl-icon-btn tdl-import-btn" data-action="import" title="Import vào thư mục này"><i class="fas fa-file-import"></i></button>
+                  <button type="button" class="tdl-icon-btn tdl-row-edit-btn" data-action="edit" title="${isEditing ? "Lưu thư mục" : "Sửa thư mục"}"><i class="fas ${isEditing ? "fa-check" : "fa-pen"}"></i></button>
+                  <button type="button" class="tdl-icon-btn tdl-trash-btn" data-action="delete" title="Xóa thư mục"><i class="far fa-trash-alt"></i></button>
+                </div>
+              `;
+
+              const fLinkEl = row.querySelector(".tdl-folder-link");
+              if (fLinkEl) {
+                fLinkEl.addEventListener("click", (e) => e.stopPropagation());
+                fLinkEl.addEventListener("pointerdown", (e) => e.stopPropagation());
+              }
+
+              row.querySelector('[data-action="import"]').addEventListener("click", (e) => {
+                e.stopPropagation();
+                this.openImportModal(node.id);
+              });
+              row.querySelector('[data-action="edit"]').addEventListener("click", (e) => {
+                e.stopPropagation();
+                if (this.editingNodeId === node.id) {
+                  this.commitInlineEdit();
+                } else {
+                  this.startInlineEdit(node.id);
+                }
+              });
+              row.querySelector('[data-action="delete"]').addEventListener("click", (e) => {
+                e.stopPropagation();
+                this.deleteNode(parentFolder.id, node.id);
+              });
+
+              if (isEditing) {
+                this.bindInlineEditControls(row, node);
+              }
+
+              row.addEventListener("click", (e) => {
+                if (this.editingNodeId === node.id) return;
+                if (e.target.closest("button, input, a, .tdl-inline-edit-wrap")) return;
+                if (paneIndex === 1) this.openFolderFromPane1(node.id);
+                else if (paneIndex === 2) this.openFolderFromPane2(node.id);
+              });
+
+              row.addEventListener("dblclick", (e) => {
+                if (this.editingNodeId === node.id) return;
+                if (e.target.closest("button, input, a, .tdl-inline-edit-wrap")) return;
+                const url = normalizeUrl(node.link);
+                if (url) window.open(url, "_blank", "noopener,noreferrer");
+              });
+
+              this.attachDragSource(row, node, parentFolder.id, paneIndex);
+              listEl.appendChild(row);
+            } else {
+              const row = document.createElement("div");
+              const dimmed = isItemDimmed(node, dimIds);
+              row.className =
+                "tdl-row tdl-item-row" +
+                (dimmed ? " is-dimmed" : "") +
+                (isEditing ? " is-editing" : "");
+              row.dataset.nodeId = node.id;
+              row.dataset.nodeType = "item";
+              row.dataset.parentId = parentFolder.id;
+              row.dataset.pane = String(paneIndex);
+
+              const checksHtml = (Store.data.tdlCheckboxes || []).map((chk) => {
+                const checked = Boolean(node.checks && node.checks[chk.id]);
+                return `
+                  <div class="tdl-chk-item ${checked ? "checked" : ""}" data-chk-id="${escHtml(chk.id)}" style="--chk-color:${escHtml(chk.color)}">
+                    <span class="tdl-chk-box">${checked ? '<i class="fas fa-check"></i>' : ""}</span>
+                    <span class="tdl-chk-lbl">${escHtml(chk.name)}</span>
+                  </div>
+                `;
+              }).join("");
+
+              const linkHtml = node.link
+                ? `<div class="tdl-item-link"><i class="fas fa-link"></i>${escHtml(node.link)}</div>`
+                : "";
+
+              const itemMainHtml = isEditing
+                ? `<div class="tdl-inline-edit-wrap">
+                     <input type="text" class="tdl-inline-input tdl-inline-name" value="${escHtml(node.name)}" placeholder="Tên mục..." />
+                     <input type="text" class="tdl-inline-input tdl-inline-link" value="${escHtml(node.link)}" placeholder="Link (YouTube hoặc URL)..." />
+                   </div>`
+                : `<div class="tdl-item-title">${escHtml(node.name)}</div>${linkHtml}`;
+
+              row.innerHTML = `
+                ${stripeHtml}
+                <div class="tdl-item-main">
+                  ${itemMainHtml}
+                </div>
+                <div class="tdl-chk-group">${checksHtml}</div>
+                <div class="tdl-right-actions">
+                  <button type="button" class="tdl-icon-btn tdl-row-edit-btn" data-action="edit" title="${isEditing ? "Lưu thay đổi" : "Sửa mục"}"><i class="fas ${isEditing ? "fa-check" : "fa-pen"}"></i></button>
+                  <button type="button" class="tdl-icon-btn tdl-trash-btn" data-action="delete" title="Xóa mục"><i class="far fa-trash-alt"></i></button>
+                </div>
+              `;
+
+              row.querySelector('[data-action="edit"]').addEventListener("click", (e) => {
+                e.stopPropagation();
+                if (this.editingNodeId === node.id) {
+                  this.commitInlineEdit();
+                } else {
+                  this.startInlineEdit(node.id);
+                }
+              });
+              row.querySelector('[data-action="delete"]').addEventListener("click", (e) => {
+                e.stopPropagation();
+                this.deleteNode(parentFolder.id, node.id);
+              });
+
+              if (isEditing) {
+                this.bindInlineEditControls(row, node);
+              }
+
+              row.querySelectorAll(".tdl-chk-item").forEach((chkEl) => {
+                const chkId = chkEl.dataset.chkId;
+                const chkDef = (Store.data.tdlCheckboxes || []).find((c) => c.id === chkId);
+                chkEl.addEventListener("click", (e) => {
+                  e.stopPropagation();
+                  this.hideChkTooltip();
+                  this.toggleItemCheckbox(node.id, chkId);
+                });
+                chkEl.addEventListener("mouseenter", () => {
+                  if (chkDef) this.showChkTooltip(chkEl, chkDef.name, chkDef.color);
+                });
+                chkEl.addEventListener("mouseleave", () => this.hideChkTooltip());
+              });
+
+              row.addEventListener("dblclick", (e) => {
+                if (this.editingNodeId === node.id) return;
+                if (e.target.closest("button, .tdl-chk-group, input, .tdl-inline-edit-wrap")) return;
+                const url = normalizeUrl(node.link);
+                if (url) window.open(url, "_blank", "noopener,noreferrer");
+              });
+
+              this.attachDragSource(row, node, parentFolder.id, paneIndex);
+              listEl.appendChild(row);
+            }
+          }
+        },
+
+        startInlineEdit(nodeId) {
+          if (this.editingNodeId && this.editingNodeId !== nodeId) {
+            this.commitInlineEdit({ skipRender: true });
+          }
+          const path = findNodePath(nodeId, Store.data.tdlRoot);
+          if (!path) return;
+          const node = path[path.length - 1];
+          this.editingNodeId = node.id;
+          this._inlineEditDraft = {
+            nodeId: node.id,
+            type: node.type,
+            name: node.name || "",
+            link: node.link || "",
+          };
+          this.renderAll();
+          const input = document.querySelector(`.tdl-row[data-node-id="${node.id}"] .tdl-inline-name`);
+          if (input) {
+            input.focus();
+            try { input.setSelectionRange(input.value.length, input.value.length); } catch (_) {}
+          }
+        },
+
+        bindInlineEditControls(row, node) {
+          const wrap = row.querySelector(".tdl-inline-edit-wrap");
+          const nameInp = row.querySelector(".tdl-inline-name");
+          const linkInp = row.querySelector(".tdl-inline-link");
+          if (!wrap || !nameInp) return;
+
+          const syncDraft = () => {
+            if (!this._inlineEditDraft || this._inlineEditDraft.nodeId !== node.id) {
+              this._inlineEditDraft = { nodeId: node.id, type: node.type, name: node.name || "", link: node.link || "" };
+            }
+            this._inlineEditDraft.name = nameInp.value;
+            if (linkInp) this._inlineEditDraft.link = linkInp.value;
+          };
+
+          const handleKey = (e) => {
+            if (e.key === "Enter") {
+              e.preventDefault();
+              e.stopPropagation();
+              syncDraft();
+              this.commitInlineEdit();
+            } else if (e.key === "Escape") {
+              e.preventDefault();
+              e.stopPropagation();
+              this.cancelInlineEdit();
+            }
+          };
+
+          nameInp.addEventListener("input", syncDraft);
+          nameInp.addEventListener("keydown", handleKey);
+          nameInp.addEventListener("click", (e) => e.stopPropagation());
+
+          if (linkInp) {
+            linkInp.addEventListener("input", syncDraft);
+            linkInp.addEventListener("keydown", handleKey);
+            linkInp.addEventListener("click", (e) => e.stopPropagation());
+          }
+
+          wrap.addEventListener("focusout", () => {
+            if (this._inlineOutsidePointerDown) return;
+            setTimeout(() => {
+              if (this.editingNodeId !== node.id) return;
+              if (this._inlineOutsidePointerDown) return;
+              if (!wrap.contains(document.activeElement)) {
+                syncDraft();
+                this.commitInlineEdit();
+              }
+            }, 0);
+          });
+        },
+
+        commitInlineEdit(opts) {
+          if (!this.editingNodeId) return;
+          const nodeId = this.editingNodeId;
+          const draft = this._inlineEditDraft && this._inlineEditDraft.nodeId === nodeId ? this._inlineEditDraft : null;
+          const path = findNodePath(nodeId, Store.data.tdlRoot);
+          let changed = false;
+
+          if (path && draft) {
+            const node = path[path.length - 1];
+            const nextName = String(draft.name || "").trim();
+            if (nextName && nextName !== node.name) {
+              node.name = nextName;
+              changed = true;
+            }
+            const nextLink = String(draft.link || "").trim();
+            if (nextLink !== (node.link || "")) {
+              node.link = nextLink;
+              changed = true;
+            }
+          }
+
+          this.editingNodeId = null;
+          this._inlineEditDraft = null;
+          if (changed) Store.save();
+          if (!(opts && opts.skipRender)) {
+            this.renderAll();
+          }
+        },
+
+        cancelInlineEdit() {
+          if (!this.editingNodeId) return;
+          this.editingNodeId = null;
+          this._inlineEditDraft = null;
+          this.renderAll();
+        },
+
+        toggleItemCheckbox(itemId, chkId) {
+          const path = findNodePath(itemId, Store.data.tdlRoot);
+          if (!path) return;
+          const item = path[path.length - 1];
+          if (item.type !== "item") return;
+          if (!item.checks || typeof item.checks !== "object") item.checks = {};
+          item.checks[chkId] = !item.checks[chkId];
+          Store.save();
+          this.renderAll();
+        },
+
+        deleteNode(parentId, nodeId) {
+          const parent = findFolderById(parentId, Store.data.tdlRoot);
+          if (!parent) return;
+          const target = parent.children.find((c) => c.id === nodeId);
+          if (!target) return;
+          if (target.type === "folder" && target.children.length > 0) {
+            if (!confirm(`Xóa thư mục "${target.name}" và toàn bộ ${target.children.length} mục bên trong?`)) {
+              return;
+            }
+          }
+          parent.children = parent.children.filter((c) => c.id !== nodeId);
+          Store.save();
+          this.renderAll();
+        },
+
+        /* ================= PRESS-AND-HOLD DRAG & DROP ================= */
+        getPaneFolderId(paneIndex) {
+          if (paneIndex === 1) return "root";
+          if (paneIndex === 2) return this.pane2FolderId;
+          if (paneIndex === 3) return this.pane3FolderId;
+          return null;
+        },
+
+        clearDropIndicators() {
+          document.querySelectorAll(".drop-before, .drop-after, .drop-into").forEach((el) => {
+            el.classList.remove("drop-before", "drop-after", "drop-into");
+          });
+          document.querySelectorAll(".drop-pane-active").forEach((el) => {
+            el.classList.remove("drop-pane-active");
+          });
+          document.querySelectorAll(".drop-target-hover").forEach((el) => {
+            el.classList.remove("drop-target-hover");
+          });
+        },
+
+        attachDragSource(rowEl, node, parentId, paneIndex) {
+          rowEl.addEventListener("pointerdown", (ev) => {
+            if (ev.pointerType === "mouse" && ev.button !== 0) return;
+            if (this.editingNodeId === node.id || rowEl.classList.contains("is-editing")) return;
+            if (ev.target.closest("button, .tdl-chk-group, input, .tdl-inline-edit-wrap")) return;
+
+            const startX = ev.clientX;
+            const startY = ev.clientY;
+            const holdDelay = ev.pointerType === "mouse" ? 150 : 280;
+            let active = false;
+            let timer = null;
+            let scrollRaf = null;
+            let lastClientX = startX;
+            let lastClientY = startY;
+            let dropPlan = null;
+
+            const ghost = document.getElementById("tdl-drag-ghost");
+
+            const startDrag = () => {
+              if (active) return;
+              active = true;
+              this.hideChkTooltip();
+              document.body.classList.add("is-dragging-node");
+              rowEl.classList.add("is-drag-source");
+              if (ghost) {
+                const ico = node.type === "folder" ? "fa-folder" : "fa-sticky-note";
+                ghost.innerHTML = `<i class="fas ${ico}"></i> <span>${escHtml(node.name)}</span>`;
+                ghost.style.display = "inline-flex";
+                ghost.style.left = `${lastClientX + 12}px`;
+                ghost.style.top = `${lastClientY + 12}px`;
+              }
+            };
+
+            const computeDropPlan = (cx, cy) => {
+              const el = document.elementFromPoint(cx, cy);
+              if (!el) return null;
+
+              // Mobile back bar drop -> move up to parent folder
+              const backBar = el.closest(".mobile-pane-back-bar");
+              if (backBar && this.isMobilePortrait()) {
+                const root = Store.data.tdlRoot;
+                let upFolderId = null;
+                if (backBar.id === "mobile-back-bar-3") upFolderId = this.pane2FolderId;
+                else if (backBar.id === "mobile-back-bar-2" && this.pane2FolderId) {
+                  const p = findNodePath(this.pane2FolderId, root);
+                  upFolderId = p && p.length >= 2 ? p[p.length - 2].id : "root";
+                }
+                if (upFolderId && (node.type !== "folder" || !isDescendantOrSelf(upFolderId, node.id, root))) {
+                  backBar.classList.add("drop-target-hover");
+                  return { targetFolderId: upFolderId, mode: "append", anchorNodeId: null };
+                }
+              }
+
+              const hitRow = el.closest(".tdl-row");
+              if (hitRow && hitRow.dataset.nodeId !== node.id) {
+                const hitId = hitRow.dataset.nodeId;
+                const hitType = hitRow.dataset.nodeType;
+                const hitParentId = hitRow.dataset.parentId;
+                const rect = hitRow.getBoundingClientRect();
+                const ratio = (cy - rect.top) / Math.max(1, rect.height);
+
+                if (hitType === "folder") {
+                  if (node.type === "folder" && isDescendantOrSelf(hitId, node.id, Store.data.tdlRoot)) {
+                    return null;
+                  }
+                  if (ratio < 0.25) {
+                    if (node.type === "folder" && isDescendantOrSelf(hitParentId, node.id, Store.data.tdlRoot)) return null;
+                    hitRow.classList.add("drop-before");
+                    return { targetFolderId: hitParentId, mode: "before", anchorNodeId: hitId };
+                  }
+                  if (ratio > 0.75) {
+                    if (node.type === "folder" && isDescendantOrSelf(hitParentId, node.id, Store.data.tdlRoot)) return null;
+                    hitRow.classList.add("drop-after");
+                    return { targetFolderId: hitParentId, mode: "after", anchorNodeId: hitId };
+                  }
+                  hitRow.classList.add("drop-into");
+                  return { targetFolderId: hitId, mode: "into", anchorNodeId: null };
+                } else {
+                  if (node.type === "folder" && isDescendantOrSelf(hitParentId, node.id, Store.data.tdlRoot)) return null;
+                  if (ratio < 0.5) {
+                    hitRow.classList.add("drop-before");
+                    return { targetFolderId: hitParentId, mode: "before", anchorNodeId: hitId };
+                  }
+                  hitRow.classList.add("drop-after");
+                  return { targetFolderId: hitParentId, mode: "after", anchorNodeId: hitId };
+                }
+              }
+
+              const hitPane = el.closest(".tdl-pane");
+              if (hitPane) {
+                const pIdx = Number(hitPane.dataset.pane);
+                const targetFId = this.getPaneFolderId(pIdx);
+                if (targetFId) {
+                  if (node.type === "folder" && isDescendantOrSelf(targetFId, node.id, Store.data.tdlRoot)) {
+                    return null;
+                  }
+                  hitPane.classList.add("drop-pane-active");
+                  return { targetFolderId: targetFId, mode: "append", anchorNodeId: null };
+                }
+              }
+              return null;
+            };
+
+            const autoScrollTick = () => {
+              if (!active) return;
+              const el = document.elementFromPoint(lastClientX, lastClientY);
+              const list = el && el.closest(".tdl-list");
+              if (list) {
+                const r = list.getBoundingClientRect();
+                if (lastClientY < r.top + 36) list.scrollTop -= 6;
+                else if (lastClientY > r.bottom - 36) list.scrollTop += 6;
+              }
+              scrollRaf = requestAnimationFrame(autoScrollTick);
+            };
+
+            const onMove = (moveEv) => {
+              lastClientX = moveEv.clientX;
+              lastClientY = moveEv.clientY;
+              const dist = Math.hypot(lastClientX - startX, lastClientY - startY);
+
+              if (!active) {
+                if (moveEv.pointerType !== "mouse" && dist > 10) {
+                  cleanup();
+                  return;
+                }
+                if (moveEv.pointerType === "mouse" && dist > 6) {
+                  clearTimeout(timer);
+                  startDrag();
+                  scrollRaf = requestAnimationFrame(autoScrollTick);
+                }
+                return;
+              }
+
+              if (ghost) {
+                ghost.style.left = `${lastClientX + 12}px`;
+                ghost.style.top = `${lastClientY + 12}px`;
+              }
+              this.clearDropIndicators();
+              dropPlan = computeDropPlan(lastClientX, lastClientY);
+            };
+
+            const cleanup = () => {
+              clearTimeout(timer);
+              if (scrollRaf) cancelAnimationFrame(scrollRaf);
+              window.removeEventListener("pointermove", onMove);
+              window.removeEventListener("pointerup", onUp);
+              window.removeEventListener("pointercancel", onCancel);
+              rowEl.classList.remove("is-drag-source");
+              document.body.classList.remove("is-dragging-node");
+              if (ghost) ghost.style.display = "none";
+              this.clearDropIndicators();
+            };
+
+            const onUp = () => {
+              const wasActive = active;
+              const finalPlan = dropPlan;
+              cleanup();
+              if (wasActive && finalPlan) {
+                this.executeMove(node.id, parentId, finalPlan);
+              }
+            };
+
+            const onCancel = () => cleanup();
+
+            timer = setTimeout(() => {
+              startDrag();
+              scrollRaf = requestAnimationFrame(autoScrollTick);
+            }, holdDelay);
+
+            window.addEventListener("pointermove", onMove);
+            window.addEventListener("pointerup", onUp);
+            window.addEventListener("pointercancel", onCancel);
+          });
+        },
+
+        executeMove(nodeId, sourceParentId, plan) {
+          const root = Store.data.tdlRoot;
+          const srcParent = findFolderById(sourceParentId, root);
+          const dstParent = findFolderById(plan.targetFolderId, root);
+          if (!srcParent || !dstParent) return;
+
+          const srcIdx = srcParent.children.findIndex((c) => c.id === nodeId);
+          if (srcIdx === -1) return;
+          const moving = srcParent.children[srcIdx];
+          if (moving.type === "folder" && isDescendantOrSelf(dstParent.id, moving.id, root)) return;
+
+          srcParent.children.splice(srcIdx, 1);
+
+          if (plan.mode === "into" || plan.mode === "append" || !plan.anchorNodeId) {
+            dstParent.children.push(moving);
+          } else {
+            const anchorIdx = dstParent.children.findIndex((c) => c.id === plan.anchorNodeId);
+            if (anchorIdx === -1) dstParent.children.push(moving);
+            else dstParent.children.splice(plan.mode === "before" ? anchorIdx : anchorIdx + 1, 0, moving);
+          }
+
+          Store.save();
+          this.renderAll();
+        },
+
+        /* ================= SPLIT RESIZERS ================= */
+        initSplitResizers() {
+          const wrap = document.getElementById("tdl-workspace");
+          const p1 = document.getElementById("tdl-pane-1");
+          const p2 = document.getElementById("tdl-pane-2");
+          const p3 = document.getElementById("tdl-pane-3");
+          const r1 = document.getElementById("tdl-resizer-1");
+          const r2 = document.getElementById("tdl-resizer-2");
+          if (!wrap || !p1 || !p2 || !p3 || !r1 || !r2) return;
+
+          const applyWidths = (w1, w2, w3) => {
+            const sum = w1 + w2 + w3;
+            if (sum <= 0) return;
+            p1.style.flex = `0 0 calc(${((w1 / sum) * 100).toFixed(2)}% - 7px)`;
+            p2.style.flex = `0 0 calc(${((w2 / sum) * 100).toFixed(2)}% - 7px)`;
+            p3.style.flex = `0 0 calc(${((w3 / sum) * 100).toFixed(2)}% - 7px)`;
+          };
+
+          try {
+            const saved = JSON.parse(localStorage.getItem(SPLIT_STORAGE_KEY) || "null");
+            if (Array.isArray(saved) && saved.length === 3 && saved.every((n) => typeof n === "number" && n >= 12)) {
+              applyWidths(saved[0], saved[1], saved[2]);
+            }
+          } catch (_) {}
+
+          const setupHandle = (handle, leftPane, rightPane) => {
+            handle.addEventListener("pointerdown", (ev) => {
+              if (this.isMobilePortrait()) return;
+              ev.preventDefault();
+              handle.classList.add("dragging");
+              document.body.classList.add("is-resizing");
+
+              const startX = ev.clientX;
+              const wLeft0 = leftPane.getBoundingClientRect().width;
+              const wRight0 = rightPane.getBoundingClientRect().width;
+              const otherPane = leftPane === p1 ? p3 : p1;
+              const wOther = otherPane.getBoundingClientRect().width;
+              const minW = 160;
+
+              const onMove = (moveEv) => {
+                const dx = moveEv.clientX - startX;
+                const pairTotal = wLeft0 + wRight0;
+                const nextLeft = Math.max(minW, Math.min(pairTotal - minW, wLeft0 + dx));
+                const nextRight = pairTotal - nextLeft;
+                if (leftPane === p1) applyWidths(nextLeft, nextRight, wOther);
+                else applyWidths(wOther, nextLeft, nextRight);
+              };
+
+              const onUp = () => {
+                window.removeEventListener("pointermove", onMove);
+                window.removeEventListener("pointerup", onUp);
+                handle.classList.remove("dragging");
+                document.body.classList.remove("is-resizing");
+                try {
+                  const cur = [
+                    p1.getBoundingClientRect().width,
+                    p2.getBoundingClientRect().width,
+                    p3.getBoundingClientRect().width,
+                  ];
+                  const s = cur[0] + cur[1] + cur[2];
+                  if (s > 0) {
+                    localStorage.setItem(SPLIT_STORAGE_KEY, JSON.stringify(cur.map((v) => Math.round((v / s) * 1000) / 10)));
+                  }
+                } catch (_) {}
+              };
+
+              window.addEventListener("pointermove", onMove);
+              window.addEventListener("pointerup", onUp);
+            });
+          };
+
+          setupHandle(r1, p1, p2);
+          setupHandle(r2, p2, p3);
+        },
+
+        /* ================= MODALS: IMPORT, NODE FORM, CHECKBOXES ================= */
+        openModal(id) {
+          const m = document.getElementById(id);
+          if (m) m.style.display = "flex";
+        },
+
+        closeModal(id) {
+          const m = document.getElementById(id);
+          if (m) m.style.display = "none";
+        },
+
+        closeTopmostModal() {
+          const open = Array.from(document.querySelectorAll(".modal-backdrop")).filter(
+            (el) => el.style.display === "flex" || window.getComputedStyle(el).display !== "none"
+          );
+          if (open.length === 0) return false;
+          open[open.length - 1].style.display = "none";
+          return true;
+        },
+
+        openImportModal(folderId) {
+          const target = findFolderById(folderId, Store.data.tdlRoot);
+          if (!target) return;
+          this.importTargetFolderId = target.id;
+          document.getElementById("import-target-name").textContent = target.name;
+          const ta = document.getElementById("import-items-textarea");
+          ta.value = "";
+          const ytInp = document.getElementById("import-yt-url");
+          const ytStatus = document.getElementById("import-yt-status");
+          if (ytInp) ytInp.value = "";
+          if (ytStatus) {
+            ytStatus.textContent = "";
+            ytStatus.style.color = "";
+          }
+          this.updateImportPreview();
+          this.openModal("modal-import-items");
+          setTimeout(() => ta.focus(), 30);
+        },
+
+        async crawlYoutubePlaylistIntoImport() {
+          const urlInp = document.getElementById("import-yt-url");
+          const btn = document.getElementById("btn-crawl-yt");
+          const statusEl = document.getElementById("import-yt-status");
+          const ta = document.getElementById("import-items-textarea");
+          const rawUrl = String(urlInp.value || "").trim();
+
+          statusEl.style.color = "var(--red)";
+          statusEl.textContent = "";
+
+          if (!rawUrl) {
+            statusEl.textContent = "Vui lòng dán link YouTube Playlist.";
+            return;
+          }
+
+          const plMatch = rawUrl.match(/[?&]list=([a-zA-Z0-9_-]+)/);
+          const vidMatch = rawUrl.match(/(?:v=|youtu\.be\/|shorts\/)([a-zA-Z0-9_-]{11})/);
+          if (!plMatch && !vidMatch) {
+            statusEl.textContent = "Link YouTube Playlist không hợp lệ (cần có tham số list=...).";
+            return;
+          }
+
+          btn.disabled = true;
+          urlInp.disabled = true;
+          const origBtnHtml = btn.innerHTML;
+          btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> <span>Đang crawl...</span>';
+
+          try {
+            let crawledText = "";
+            let crawledCount = 0;
+
+            if (plMatch) {
+              const playlistId = plMatch[1];
+              const playlistUrl = `https://www.youtube.com/playlist?list=${playlistId}`;
+
+              // 1. Playlist metadata (title)
+              const plRes = await fetch(
+                `https://www.googleapis.com/youtube/v3/playlists?part=snippet&id=${encodeURIComponent(playlistId)}&key=${YOUTUBE_API_KEY}`
+              );
+              const plData = await plRes.json();
+              if (!plRes.ok || plData.error) {
+                throw new Error(plData.error?.message || "Không lấy được thông tin Playlist.");
+              }
+              const playlistTitle =
+                (plData.items && plData.items[0] && plData.items[0].snippet && plData.items[0].snippet.title) ||
+                `Playlist ${playlistId}`;
+
+              // 2. All playlist video IDs (with pagination)
+              const videoIds = [];
+              let pageToken = "";
+              do {
+                const tokenParam = pageToken ? `&pageToken=${encodeURIComponent(pageToken)}` : "";
+                const itemsRes = await fetch(
+                  `https://www.googleapis.com/youtube/v3/playlistItems?part=contentDetails&playlistId=${encodeURIComponent(playlistId)}&maxResults=50${tokenParam}&key=${YOUTUBE_API_KEY}`
+                );
+                const itemsData = await itemsRes.json();
+                if (!itemsRes.ok || itemsData.error) {
+                  throw new Error(itemsData.error?.message || "Không lấy được danh sách video trong Playlist.");
+                }
+                for (const entry of itemsData.items || []) {
+                  const vid = entry.contentDetails && entry.contentDetails.videoId;
+                  if (vid) videoIds.push(vid);
+                }
+                pageToken = itemsData.nextPageToken || "";
+              } while (pageToken);
+
+              if (videoIds.length === 0) {
+                throw new Error("Playlist không có video nào hoặc đang ở chế độ riêng tư.");
+              }
+
+              // 3. Video titles & durations in batches of 50
+              const videoMap = new Map();
+              for (let i = 0; i < videoIds.length; i += 50) {
+                const batch = videoIds.slice(i, i + 50);
+                const vidRes = await fetch(
+                  `https://www.googleapis.com/youtube/v3/videos?part=snippet,contentDetails&id=${encodeURIComponent(batch.join(","))}&key=${YOUTUBE_API_KEY}`
+                );
+                const vidData = await vidRes.json();
+                if (!vidRes.ok || vidData.error) {
+                  throw new Error(vidData.error?.message || "Không lấy được chi tiết video.");
+                }
+                for (const v of vidData.items || []) {
+                  videoMap.set(v.id, {
+                    id: v.id,
+                    title: (v.snippet && v.snippet.title) || v.id,
+                    duration: convertISO8601ToTime(v.contentDetails && v.contentDetails.duration),
+                    url: `https://www.youtube.com/watch?v=${v.id}`,
+                  });
+                }
+              }
+
+              const orderedVideos = videoIds.map((id) => videoMap.get(id)).filter(Boolean);
+              if (orderedVideos.length === 0) {
+                throw new Error("Không tìm thấy video công khai nào trong Playlist.");
+              }
+              crawledCount = orderedVideos.length;
+              crawledText = formatCrawledPlaylistText(playlistTitle, playlistUrl, orderedVideos);
+            } else {
+              // Bonus: single video link support
+              const videoId = vidMatch[1];
+              const vidRes = await fetch(
+                `https://www.googleapis.com/youtube/v3/videos?part=snippet,contentDetails&id=${encodeURIComponent(videoId)}&key=${YOUTUBE_API_KEY}`
+              );
+              const vidData = await vidRes.json();
+              if (!vidRes.ok || vidData.error) {
+                throw new Error(vidData.error?.message || "Không lấy được thông tin video.");
+              }
+              const v = vidData.items && vidData.items[0];
+              if (!v) throw new Error("Không tìm thấy video này.");
+              const title = cleanInlineTitle(v.snippet && v.snippet.title) || videoId;
+              const dur = convertISO8601ToTime(v.contentDetails && v.contentDetails.duration);
+              crawledCount = 1;
+              crawledText = `${title}${dur ? ` [${dur}]` : ""}\thttps://www.youtube.com/watch?v=${videoId}`;
+            }
+
+            const existing = ta.value.trimEnd();
+            ta.value = existing ? `${existing}\n${crawledText}` : crawledText;
+            urlInp.value = "";
+            this.updateImportPreview();
+            statusEl.style.color = "var(--green)";
+            statusEl.textContent = `Đã crawl ${crawledCount} video. Kiểm tra danh sách bên dưới rồi bấm Import.`;
+          } catch (err) {
+            statusEl.style.color = "var(--red)";
+            statusEl.textContent = err.message || "Lỗi khi crawl YouTube.";
+          } finally {
+            btn.disabled = false;
+            urlInp.disabled = false;
+            btn.innerHTML = origBtnHtml;
+          }
+        },
+
+        updateImportPreview() {
+          const ta = document.getElementById("import-items-textarea");
+          const parsed = parseImportText(ta.value);
+          let folderCount = 0;
+          let itemCount = 0;
+          const rowsHtml = [];
+          const walk = (nodes, depth) => {
+            for (const n of nodes) {
+              if (n.type === "folder") folderCount += 1;
+              else itemCount += 1;
+              const ico =
+                n.type === "folder"
+                  ? '<i class="fas fa-folder" style="color:var(--amber);margin-right:5px;"></i>'
+                  : '<i class="far fa-sticky-note" style="color:var(--text-muted);margin-right:5px;"></i>';
+              rowsHtml.push(`
+                <div class="import-preview-row">
+                  <span class="import-preview-name" style="margin-left:${depth * 14}px;">${ico}${escHtml(n.name)}</span>
+                  <span class="import-preview-link">${escHtml(n.link || "")}</span>
+                </div>
+              `);
+              if (n.type === "folder" && n.children && n.children.length) {
+                walk(n.children, depth + 1);
+              }
+            }
+          };
+          walk(parsed, 0);
+
+          const summaryParts = [];
+          if (folderCount > 0) summaryParts.push(`${folderCount} thư mục`);
+          if (itemCount > 0) summaryParts.push(`${itemCount} mục`);
+          document.getElementById("import-preview-count").textContent =
+            summaryParts.length > 0 ? summaryParts.join(", ") : "0 mục hợp lệ";
+
+          const box = document.getElementById("import-preview-box");
+          if (rowsHtml.length === 0) {
+            box.style.display = "none";
+            box.innerHTML = "";
+            return;
+          }
+          box.style.display = "block";
+          box.innerHTML = rowsHtml.join("");
+        },
+
+        openNodeForm(opts) {
+          this.nodeFormState = opts;
+          const titleEl = document.getElementById("node-form-title");
+          const nameInp = document.getElementById("node-form-name");
+          const linkWrap = document.getElementById("node-form-link-wrap");
+          const linkInp = document.getElementById("node-form-link");
+          document.getElementById("node-form-error").textContent = "";
+
+          if (opts.mode === "add-folder") {
+            titleEl.innerHTML = '<i class="fas fa-folder-plus"></i> Tạo thư mục mới';
+            nameInp.value = "";
+            linkInp.value = "";
+            linkWrap.style.display = "flex";
+          } else if (opts.mode === "add-item") {
+            titleEl.innerHTML = '<i class="fas fa-plus"></i> Tạo mục mới';
+            nameInp.value = "";
+            linkInp.value = "";
+            linkWrap.style.display = "flex";
+          } else if (opts.mode === "edit-folder") {
+            const path = findNodePath(opts.nodeId, Store.data.tdlRoot);
+            const node = path ? path[path.length - 1] : null;
+            titleEl.innerHTML = '<i class="fas fa-pen"></i> Sửa thư mục';
+            nameInp.value = node ? node.name : "";
+            linkInp.value = node ? (node.link || "") : "";
+            linkWrap.style.display = "flex";
+          } else if (opts.mode === "edit-item") {
+            const path = findNodePath(opts.nodeId, Store.data.tdlRoot);
+            const node = path ? path[path.length - 1] : null;
+            titleEl.innerHTML = '<i class="fas fa-pen"></i> Sửa mục';
+            nameInp.value = node ? node.name : "";
+            linkInp.value = node ? (node.link || "") : "";
+            linkWrap.style.display = "flex";
+          }
+
+          this.openModal("modal-node-form");
+          setTimeout(() => nameInp.focus(), 30);
+        },
+
+        renderCheckboxManager() {
+          const tbody = document.getElementById("chk-manager-tbody");
+          const list = Store.data.tdlCheckboxes || [];
+          if (list.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:var(--text-muted);">Chưa có checkbox nào. Bấm Thêm Checkbox bên dưới.</td></tr>`;
+            return;
+          }
+          tbody.innerHTML = "";
+          list.forEach((chk, idx) => {
+            const tr = document.createElement("tr");
+            tr.innerHTML = `
+              <td><code>${escHtml(chk.id)}</code></td>
+              <td><input type="color" class="chk-color-inp" value="${escHtml(chk.color)}" /></td>
+              <td><input type="text" class="tdl-input" value="${escHtml(chk.name)}" style="width:100%;" /></td>
+              <td style="text-align:center;"><input type="checkbox" class="chk-dim-toggle" ${chk.dimOnCheck ? "checked" : ""} title="Ẩn (làm mờ &amp; xuống cuối) khi ấn" /></td>
+              <td><button type="button" class="tdl-icon-btn tdl-trash-btn" title="Xóa checkbox"><i class="far fa-trash-alt"></i></button></td>
+            `;
+            tr.querySelector(".chk-color-inp").addEventListener("input", (e) => {
+              chk.color = e.target.value;
+              Store.save();
+              this.renderAll();
+            });
+            tr.querySelector('input[type="text"]').addEventListener("input", (e) => {
+              chk.name = e.target.value;
+              Store.save();
+              this.renderAll();
+            });
+            tr.querySelector(".chk-dim-toggle").addEventListener("change", (e) => {
+              chk.dimOnCheck = e.target.checked;
+              Store.save();
+              this.renderAll();
+            });
+            tr.querySelector(".tdl-trash-btn").addEventListener("click", () => {
+              Store.data.tdlCheckboxes.splice(idx, 1);
+              Store.save();
+              this.renderCheckboxManager();
+              this.renderAll();
+            });
+            tbody.appendChild(tr);
+          });
+        },
+
+        /* ================= STORAGE WIDGET & AUTH UI ================= */
+        closeModeDotPopup() {
+          const wrap = document.getElementById("mode-dot-wrap");
+          const btn = document.getElementById("mode-dot-btn");
+          if (wrap) wrap.classList.remove("is-open");
+          if (btn) btn.setAttribute("aria-expanded", "false");
+        },
+
+        getDefaultStorageStatus(store) {
+          if (store.mode === "userbase") return store.getUbUsername() ? "Đã đồng bộ Userbase" : "Chưa đăng nhập";
+          if (store.mode === "backend") return store.apiBase && store.userId ? "Đã kết nối Backend" : "Chưa kết nối Backend";
+          return "Static Web (LocalStorage)";
+        },
+
+        getImexSourceLabel(store) {
+          if (store.mode === "userbase") {
+            const u = store.getUbUsername();
+            return u ? `Nơi lưu: Userbase (${u})` : "Nơi lưu: Userbase (Chưa đăng nhập)";
+          }
+          if (store.mode === "backend") {
+            return store.apiBase && store.userId ? `Nơi lưu: Backend JSON (${store.userId})` : "Nơi lưu: Backend JSON (Offline)";
+          }
+          return "Nơi lưu: Static Web (LocalStorage)";
+        },
+
+        renderStorageWidget(store, statusText) {
+          const modeSelect = document.getElementById("storage-mode-select");
+          const modeDot = document.getElementById("mode-dot");
+          const saveInd = document.getElementById("save-indicator");
+          const backendBox = document.getElementById("backend-user-controls");
+          const backendConn = document.getElementById("backend-connected-box");
+          const backendOff = document.getElementById("backend-offline-box");
+          const localBox = document.getElementById("local-user-controls");
+          const ubBox = document.getElementById("userbase-user-controls");
+          const ubGuest = document.getElementById("ub-guest-box");
+          const ubLogged = document.getElementById("ub-logged-box");
+
+          if (modeSelect && modeSelect.value !== store.mode) modeSelect.value = store.mode;
+
+          if (store.mode === "backend") {
+            backendBox.style.display = "inline-flex";
+            localBox.style.display = "none";
+            ubBox.style.display = "none";
+            const ok = Boolean(store.apiBase && store.userId);
+            backendConn.style.display = ok ? "inline-flex" : "none";
+            backendOff.style.display = ok ? "none" : "inline-flex";
+            modeDot.className = `fas fa-circle fa-mode-dot ${ok ? "on" : "off"}`;
+            document.getElementById("current-user-id").textContent = store.userId || "TDL_----";
+          } else if (store.mode === "userbase") {
+            backendBox.style.display = "none";
+            localBox.style.display = "none";
+            ubBox.style.display = "inline-flex";
+            const ubName = store.getUbUsername();
+            const ok = Boolean(ubName);
+            ubGuest.style.display = ok ? "none" : "inline-flex";
+            ubLogged.style.display = ok ? "inline-flex" : "none";
+            modeDot.className = `fas fa-circle fa-mode-dot ${ok ? "on" : "off"}`;
+            document.getElementById("ub-current-user").textContent = ubName || "TDL_----";
+          } else {
+            modeDot.className = "fas fa-circle fa-mode-dot off";
+            backendBox.style.display = "none";
+            localBox.style.display = "inline-flex";
+            ubBox.style.display = "none";
+          }
+
+          if (statusText) this._lastStorageStatus = statusText;
+          saveInd.textContent = statusText || this._lastStorageStatus || this.getDefaultStorageStatus(store);
+        },
+
+        setUserbaseAuthTab(tabName) {
+          this.ubAuthTab = tabName === "register" ? "register" : "login";
+          const isReg = this.ubAuthTab === "register";
+          document.querySelectorAll("[data-ub-tab]").forEach((btn) => {
+            const active = btn.dataset.ubTab === this.ubAuthTab;
+            btn.classList.toggle("active", active);
+            btn.setAttribute("aria-selected", active ? "true" : "false");
+          });
+          document.getElementById("ub-field-email").style.display = isReg ? "flex" : "none";
+          document.getElementById("ub-field-confirm").style.display = isReg ? "flex" : "none";
+          document.getElementById("ub-register-rules").style.display = isReg ? "block" : "none";
+          document.getElementById("ub-login-prefix-row").style.display = isReg ? "none" : "inline-flex";
+          document.getElementById("ub-auth-password").setAttribute("autocomplete", isReg ? "new-password" : "current-password");
+          document.getElementById("btn-ub-submit").textContent = isReg ? "Register" : "Login";
+          document.getElementById("ub-auth-error").textContent = "";
+          this.updateUbUsernamePreview();
+        },
+
+        updateUbUsernamePreview() {
+          const val = document.getElementById("ub-auth-username").value;
+          const isReg = this.ubAuthTab === "register";
+          const autoPrefix = isReg || document.getElementById("ub-login-auto-prefix").checked;
+          const preview = autoPrefix ? (ensureTdlPrefix(val) || "TDL_") : (val.trim() || "(trống)");
+          document.getElementById("ub-username-preview").textContent = preview;
+        },
+
+        openRenameModal() {
+          const isUb = Store.mode === "userbase";
+          const titleEl = document.getElementById("rename-modal-title");
+          const inp = document.getElementById("rename-user-input");
+          titleEl.innerHTML = isUb ? '<i class="fas fa-pen"></i> Đổi Tên Userbase' : '<i class="fas fa-pen"></i> Đổi Tên Userdata';
+          inp.value = (isUb ? Store.getUbUsername() : Store.userId) || "";
+          document.getElementById("rename-preview-id").textContent = ensureTdlPrefix(inp.value) || "TDL_";
+          document.getElementById("rename-user-error").textContent = "";
+          this.openModal("modal-rename-user");
+          setTimeout(() => inp.focus(), 30);
+        },
+
+        openImexModal() {
+          this.closeModeDotPopup();
+          document.getElementById("imex-source-label").textContent = this.getImexSourceLabel(Store);
+          document.getElementById("imex-json-code").textContent = Store.exportJson();
+          document.getElementById("imex-import-input").value = "";
+          document.getElementById("imex-import-msg").textContent = "";
+          clearTimeout(this._imexCopyTimer);
+          document.getElementById("btn-imex-copy").innerHTML = '<i class="far fa-copy"></i> Copy';
+          this.openModal("modal-imex");
+        },
+
+        async copyTextToClipboard(text) {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            try { await navigator.clipboard.writeText(text); return true; } catch (_) {}
+          }
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.top = "-9999px";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          let ok = false;
+          try { ok = document.execCommand("copy"); } catch (_) {}
+          document.body.removeChild(ta);
+          return ok;
+        },
+
+        /* ================= EVENT BINDINGS ================= */
+        bindEvents() {
+          // Theme toggle
+          document.getElementById("btn-toggle-theme").addEventListener("click", () => this.toggleTheme());
+
+          // Checkbox manager
+          document.getElementById("btn-open-checkboxes").addEventListener("click", () => {
+            this.renderCheckboxManager();
+            this.openModal("modal-checkboxes");
+          });
+          document.getElementById("btn-add-checkbox").addEventListener("click", () => {
+            if (!Array.isArray(Store.data.tdlCheckboxes)) Store.data.tdlCheckboxes = [];
+            Store.data.tdlCheckboxes.push({
+              id: genId("chk"),
+              name: "Mới",
+              color: "#4493f8",
+              dimOnCheck: false,
+            });
+            Store.save();
+            this.renderCheckboxManager();
+            this.renderAll();
+          });
+
+          // Pane header actions
+          document.getElementById("btn-pane1-import").addEventListener("click", () => this.openImportModal("root"));
+          document.getElementById("btn-pane1-add-folder").addEventListener("click", () => this.openNodeForm({ mode: "add-folder", parentId: "root" }));
+          document.getElementById("btn-pane1-add-item").addEventListener("click", () => this.openNodeForm({ mode: "add-item", parentId: "root" }));
+
+          document.getElementById("btn-pane2-up").addEventListener("click", () => this.stepBackFromPane2());
+          document.getElementById("btn-pane2-import").addEventListener("click", () => this.pane2FolderId && this.openImportModal(this.pane2FolderId));
+          document.getElementById("btn-pane2-add-folder").addEventListener("click", () => this.pane2FolderId && this.openNodeForm({ mode: "add-folder", parentId: this.pane2FolderId }));
+          document.getElementById("btn-pane2-add-item").addEventListener("click", () => this.pane2FolderId && this.openNodeForm({ mode: "add-item", parentId: this.pane2FolderId }));
+
+          document.getElementById("btn-pane3-import").addEventListener("click", () => this.pane3FolderId && this.openImportModal(this.pane3FolderId));
+          document.getElementById("btn-pane3-add-folder").addEventListener("click", () => this.pane3FolderId && this.openNodeForm({ mode: "add-folder", parentId: this.pane3FolderId }));
+          document.getElementById("btn-pane3-add-item").addEventListener("click", () => this.pane3FolderId && this.openNodeForm({ mode: "add-item", parentId: this.pane3FolderId }));
+
+          // Mobile back buttons & popstate
+          document.getElementById("btn-mobile-back-2").addEventListener("click", () => this.stepBackFromPane2());
+          document.getElementById("btn-mobile-back-3").addEventListener("click", () => this.stepBackFromPane3());
+          window.addEventListener("popstate", () => {
+            if (this._suppressNextPop) {
+              this._suppressNextPop = false;
+              return;
+            }
+            this._historyDepth = Math.max(0, this._historyDepth - 1);
+            if (!this.isMobilePortrait()) return;
+            if (this.mobilePane === 3) this.stepBackFromPane3({ fromPopState: true });
+            else if (this.mobilePane === 2) this.stepBackFromPane2({ fromPopState: true });
+          });
+
+          window.addEventListener("resize", () => this.updateViewportMode());
+          window.addEventListener("orientationchange", () => this.updateViewportMode());
+          window.addEventListener("scroll", () => this.hideChkTooltip(), true);
+
+          // Import Items modal (including Tab key insertion)
+          const importTa = document.getElementById("import-items-textarea");
+          importTa.addEventListener("keydown", (e) => {
+            if (e.key === "Tab" && !e.shiftKey) {
+              e.preventDefault();
+              const start = importTa.selectionStart;
+              const end = importTa.selectionEnd;
+              importTa.value = importTa.value.slice(0, start) + "\t" + importTa.value.slice(end);
+              importTa.setSelectionRange(start + 1, start + 1);
+              this.updateImportPreview();
+            }
+          });
+          importTa.addEventListener("input", () => this.updateImportPreview());
+          document.getElementById("btn-crawl-yt").addEventListener("click", () => this.crawlYoutubePlaylistIntoImport());
+          document.getElementById("import-yt-url").addEventListener("keydown", (e) => {
+            if (e.key === "Enter") {
+              e.preventDefault();
+              this.crawlYoutubePlaylistIntoImport();
+            }
+          });
+          document.getElementById("btn-do-import-items").addEventListener("click", () => {
+            const folder = findFolderById(this.importTargetFolderId, Store.data.tdlRoot);
+            if (!folder) return;
+            const parsed = parseImportText(importTa.value);
+            if (parsed.length === 0) return;
+            const created = materializeImportNodes(parsed);
+            for (const node of created) {
+              folder.children.push(node);
+            }
+            Store.save();
+            this.closeModal("modal-import-items");
+            this.renderAll();
+          });
+
+          // Node create/edit form
+          document.getElementById("node-form").addEventListener("submit", (e) => {
+            e.preventDefault();
+            const st = this.nodeFormState;
+            if (!st) return;
+            const nameVal = document.getElementById("node-form-name").value.trim();
+            const linkVal = document.getElementById("node-form-link").value.trim();
+            const errEl = document.getElementById("node-form-error");
+            if (!nameVal) {
+              errEl.textContent = "Vui lòng nhập tên.";
+              return;
+            }
+            const parent = findFolderById(st.parentId, Store.data.tdlRoot);
+            if (!parent) return;
+
+            if (st.mode === "add-folder") {
+              parent.children.push({ id: genId("fld"), type: "folder", name: nameVal, link: linkVal, children: [] });
+            } else if (st.mode === "add-item") {
+              parent.children.push({ id: genId("itm"), type: "item", name: nameVal, link: linkVal, checks: {} });
+            } else if (st.mode === "edit-folder") {
+              const target = parent.children.find((c) => c.id === st.nodeId);
+              if (target) {
+                target.name = nameVal;
+                target.link = linkVal;
+              }
+            } else if (st.mode === "edit-item") {
+              const target = parent.children.find((c) => c.id === st.nodeId);
+              if (target) {
+                target.name = nameVal;
+                target.link = linkVal;
+              }
+            }
+            Store.save();
+            this.closeModal("modal-node-form");
+            this.renderAll();
+          });
+
+          // Generic modal close
+          document.querySelectorAll("[data-close]").forEach((btn) => {
+            btn.addEventListener("click", () => this.closeModal(btn.dataset.close));
+          });
+          document.querySelectorAll(".modal-backdrop").forEach((bd) => {
+            bd.addEventListener("click", (e) => {
+              if (e.target === bd) bd.style.display = "none";
+            });
+          });
+          window.addEventListener("keydown", (e) => {
+            if (e.key === "Escape") {
+              if (this.editingNodeId) {
+                e.preventDefault();
+                this.cancelInlineEdit();
+              } else if (this.closeTopmostModal()) {
+                e.preventDefault();
+              } else {
+                this.closeModeDotPopup();
+              }
+            }
+          });
+
+          // Click outside inline editor -> auto-save without breaking the clicked button/row
+          document.addEventListener("pointerdown", (ev) => {
+            if (!this.editingNodeId) return;
+            const target = ev.target;
+            if (target && target.closest(".tdl-inline-edit-wrap")) return;
+            const editBtn = target && target.closest('[data-action="edit"]');
+            const editRow = editBtn && editBtn.closest(".tdl-row");
+            if (editRow && editRow.dataset.nodeId === this.editingNodeId) return;
+
+            this._inlineOutsidePointerDown = true;
+            this.commitInlineEdit({ skipRender: true });
+            const finishOutside = () => {
+              this._inlineOutsidePointerDown = false;
+              setTimeout(() => {
+                if (!this.editingNodeId) this.renderAll();
+              }, 0);
+            };
+            window.addEventListener("pointerup", finishOutside, { once: true });
+            window.addEventListener("pointercancel", finishOutside, { once: true });
+          }, true);
+
+          // Storage widget bindings
+          const modeSelect = document.getElementById("storage-mode-select");
+          modeSelect.addEventListener("change", async (e) => {
+            this._lastStorageStatus = "";
+            this.closeModeDotPopup();
+            modeSelect.disabled = true;
+            try {
+              await Store.setMode(e.target.value);
+              this.renderAll();
+            } finally {
+              modeSelect.disabled = false;
+            }
+          });
+
+          const dotWrap = document.getElementById("mode-dot-wrap");
+          const dotBtn = document.getElementById("mode-dot-btn");
+          dotBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            const next = !dotWrap.classList.contains("is-open");
+            dotWrap.classList.toggle("is-open", next);
+            dotBtn.setAttribute("aria-expanded", next ? "true" : "false");
+          });
+          document.addEventListener("click", () => this.closeModeDotPopup());
+
+          const retryBackend = async () => {
+            modeSelect.disabled = true;
+            try {
+              await Store.setMode("backend");
+              this.renderAll();
+            } finally {
+              modeSelect.disabled = false;
+            }
+          };
+          document.getElementById("btn-retry-backend").addEventListener("click", retryBackend);
+          document.getElementById("btn-ping-backend").addEventListener("click", retryBackend);
+
+          // Local file export/import
+          document.getElementById("btn-export-local").addEventListener("click", () => {
+            const blob = new Blob([Store.exportJson()], { type: "application/json;charset=utf-8" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = `todolist_userdata_${new Date().toISOString().slice(0, 10)}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+          });
+          document.getElementById("btn-import-local").addEventListener("click", () => {
+            document.getElementById("import-local-file").click();
+          });
+          document.getElementById("import-local-file").addEventListener("change", (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+              try {
+                Store.importJson(String(reader.result || ""));
+                this.renderAll();
+              } catch (err) {
+                alert("File JSON không hợp lệ: " + err.message);
+              }
+            };
+            reader.readAsText(file);
+            e.target.value = "";
+          });
+
+          // Switch / Create Backend User
+          document.getElementById("btn-switch-user").addEventListener("click", () => {
+            document.getElementById("switch-user-input").value = "";
+            document.getElementById("switch-user-error").textContent = "";
+            this.openModal("modal-switch-user");
+            setTimeout(() => document.getElementById("switch-user-input").focus(), 30);
+          });
+          const doSwitchUser = async () => {
+            const err = document.getElementById("switch-user-error");
+            err.textContent = "";
+            try {
+              await Store.switchBackendUser(document.getElementById("switch-user-input").value);
+              this.closeModal("modal-switch-user");
+              this.renderAll();
+            } catch (e) {
+              err.textContent = e.message;
+            }
+          };
+          document.getElementById("btn-do-switch-user").addEventListener("click", doSwitchUser);
+          document.getElementById("switch-user-input").addEventListener("keydown", (e) => {
+            if (e.key === "Enter") { e.preventDefault(); doSwitchUser(); }
+          });
+          document.getElementById("btn-create-new-user").addEventListener("click", async () => {
+            const err = document.getElementById("switch-user-error");
+            err.textContent = "";
+            try {
+              await Store.createNewBackendUser();
+              this.closeModal("modal-switch-user");
+              this.renderAll();
+            } catch (e) {
+              err.textContent = e.message;
+            }
+          });
+
+          // Rename User (Backend & Userbase)
+          document.getElementById("btn-rename-user").addEventListener("click", () => this.openRenameModal());
+          document.getElementById("btn-ub-rename").addEventListener("click", () => this.openRenameModal());
+          document.getElementById("rename-user-input").addEventListener("input", (e) => {
+            const clean = ensureTdlPrefix(e.target.value);
+            document.getElementById("rename-preview-id").textContent = clean || "TDL_";
+            const err = document.getElementById("rename-user-error");
+            if (e.target.value.trim() && !USER_ID_RE.test(clean)) {
+              err.textContent = "Tên sau khi gắn TDL_ phải dài 6-16 ký tự (a-z, A-Z, 0-9, -, _).";
+            } else {
+              err.textContent = "";
+            }
+          });
+          const doRenameUser = async () => {
+            const btn = document.getElementById("btn-do-rename-user");
+            const err = document.getElementById("rename-user-error");
+            err.textContent = "";
+            btn.disabled = true;
+            try {
+              const val = document.getElementById("rename-user-input").value;
+              if (Store.mode === "userbase") await Store.renameUserbaseUser(val);
+              else await Store.renameBackendUser(val);
+              this.closeModal("modal-rename-user");
+            } catch (e) {
+              err.textContent = e.message;
+            } finally {
+              btn.disabled = false;
+            }
+          };
+          document.getElementById("btn-do-rename-user").addEventListener("click", doRenameUser);
+          document.getElementById("rename-user-input").addEventListener("keydown", (e) => {
+            if (e.key === "Enter") { e.preventDefault(); doRenameUser(); }
+          });
+
+          // Userbase Auth Modal
+          document.getElementById("btn-ub-open-auth").addEventListener("click", () => {
+            this.setUserbaseAuthTab("login");
+            document.getElementById("ub-auth-username").value = "";
+            document.getElementById("ub-auth-email").value = "";
+            document.getElementById("ub-auth-password").value = "";
+            document.getElementById("ub-auth-confirm").value = "";
+            document.getElementById("ub-auth-error").textContent = "";
+            this.updateUbUsernamePreview();
+            this.openModal("modal-userbase-auth");
+            setTimeout(() => document.getElementById("ub-auth-username").focus(), 30);
+          });
+          document.querySelectorAll("[data-ub-tab]").forEach((t) => {
+            t.addEventListener("click", () => this.setUserbaseAuthTab(t.dataset.ubTab));
+          });
+          document.getElementById("ub-auth-username").addEventListener("input", () => {
+            this.updateUbUsernamePreview();
+            document.getElementById("ub-auth-error").textContent = "";
+          });
+          document.getElementById("ub-login-auto-prefix").addEventListener("change", () => this.updateUbUsernamePreview());
+          ["ub-auth-email", "ub-auth-password", "ub-auth-confirm"].forEach((id) => {
+            document.getElementById(id).addEventListener("input", () => {
+              document.getElementById("ub-auth-error").textContent = "";
+            });
+          });
+          document.getElementById("ub-auth-form").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const errEl = document.getElementById("ub-auth-error");
+            const btn = document.getElementById("btn-ub-submit");
+            errEl.textContent = "";
+            btn.disabled = true;
+            btn.textContent = "Đang xử lý...";
+            try {
+              const username = document.getElementById("ub-auth-username").value;
+              const email = document.getElementById("ub-auth-email").value;
+              const password = document.getElementById("ub-auth-password").value;
+              const confirmPassword = document.getElementById("ub-auth-confirm").value;
+              if (this.ubAuthTab === "register") {
+                await Store.registerUserbase({ username, email, password, confirmPassword });
+              } else {
+                const autoPrefix = document.getElementById("ub-login-auto-prefix").checked;
+                await Store.loginUserbase({ username, password, autoPrefix });
+              }
+              this.closeModal("modal-userbase-auth");
+              this.renderAll();
+            } catch (err) {
+              errEl.textContent = err.message;
+            } finally {
+              btn.disabled = false;
+              btn.textContent = this.ubAuthTab === "register" ? "Register" : "Login";
+            }
+          });
+          document.getElementById("btn-ub-logout").addEventListener("click", async () => {
+            const btn = document.getElementById("btn-ub-logout");
+            btn.disabled = true;
+            try {
+              await Store.logoutUserbase();
+              this.renderAll();
+            } catch (e) {
+              alert(e.message || "Không thể đăng xuất.");
+            } finally {
+              btn.disabled = false;
+            }
+          });
+
+          // Imex Modal
+          document.getElementById("btn-open-imex").addEventListener("click", () => this.openImexModal());
+          document.getElementById("btn-imex-copy").addEventListener("click", async () => {
+            const btn = document.getElementById("btn-imex-copy");
+            const ok = await this.copyTextToClipboard(Store.exportJson());
+            clearTimeout(this._imexCopyTimer);
+            btn.innerHTML = ok ? '<i class="fas fa-check"></i> Đã copy' : '<i class="fas fa-times"></i> Lỗi';
+            this._imexCopyTimer = setTimeout(() => {
+              btn.innerHTML = '<i class="far fa-copy"></i> Copy';
+            }, 1500);
+          });
+          const imexInput = document.getElementById("imex-import-input");
+          const imexMsg = document.getElementById("imex-import-msg");
+          const doImexImport = () => {
+            const raw = imexInput.value.trim();
+            imexMsg.style.color = "var(--red)";
+            if (!raw) {
+              imexMsg.textContent = "Vui lòng dán chuỗi JSON.";
+              return;
+            }
+            if (Store.mode === "userbase" && (!Store.ubUser || !Store._ubDbOpen)) {
+              imexMsg.textContent = "Vui lòng đăng nhập Userbase trước khi Import.";
+              return;
+            }
+            if (Store.mode === "backend" && (!Store.apiBase || !Store.userId)) {
+              imexMsg.textContent = "Chưa kết nối Backend JSON.";
+              return;
+            }
+            try {
+              Store.importJson(raw);
+              document.getElementById("imex-json-code").textContent = Store.exportJson();
+              imexInput.value = "";
+              this.renderAll();
+              imexMsg.style.color = "var(--green)";
+              imexMsg.textContent = "Đã ghi đè dữ liệu thành công!";
+            } catch (err) {
+              imexMsg.style.color = "var(--red)";
+              imexMsg.textContent = err instanceof SyntaxError ? "JSON không hợp lệ." : (err.message || "Lỗi import JSON.");
+            }
+          };
+          imexInput.addEventListener("paste", (e) => {
+            const clip = e.clipboardData && e.clipboardData.getData("text");
+            if (clip && /[\r\n]/.test(clip)) {
+              e.preventDefault();
+              const flat = clip.replace(/[\r\n]+/g, " ").trim();
+              const s = typeof imexInput.selectionStart === "number" ? imexInput.selectionStart : imexInput.value.length;
+              const en = typeof imexInput.selectionEnd === "number" ? imexInput.selectionEnd : imexInput.value.length;
+              imexInput.value = imexInput.value.slice(0, s) + flat + imexInput.value.slice(en);
+              imexInput.setSelectionRange(s + flat.length, s + flat.length);
+              imexMsg.textContent = "";
+            }
+          });
+          imexInput.addEventListener("input", () => { imexMsg.textContent = ""; });
+          imexInput.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); doImexImport(); } });
+          document.getElementById("btn-imex-import").addEventListener("click", doImexImport);
+        },
+
+        async init() {
+          this.updateViewportMode();
+          this.initSplitResizers();
+          this.bindEvents();
+
+          Store.onChange((store, statusText) => this.renderStorageWidget(store, statusText));
+          Store.onRemoteData(() => this.renderAll());
+
+          await Store.init();
+          this.renderStorageWidget(Store, this.getDefaultStorageStatus(Store));
+          this.renderAll();
+        },
+      };
+
+      /* Expose pure helpers on window.__TDL_TEST__ for verification */
+      window.__TDL_TEST__ = {
+        ensureTdlPrefix,
+        parseImportText,
+        materializeImportNodes,
+        convertISO8601ToTime,
+        formatCrawledPlaylistText,
+        ensureShape,
+        hasSubfolders,
+        findNodePath,
+        findFolderById,
+        isDescendantOrSelf,
+        getOrderedChildrenForRender,
+        getLastCheckedColor,
+        normalizeUrl,
+        Store,
+        App,
+      };
+
+      document.addEventListener("DOMContentLoaded", () => App.init());
+    })();
+  </script>
+</body>
+</html>

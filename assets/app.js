@@ -213,7 +213,7 @@
 
       window.YOYGCalo.render();
       window.YOYGCalendar.render();
-      this.renderStorageWidget(Store, Store.mode === "backend" ? "Đã kết nối" : "Static Web");
+      this.renderStorageWidget(Store, this.getDefaultStorageStatus(Store));
     },
 
     refreshAllViews() {

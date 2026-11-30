@@ -1,6 +1,8 @@
 (function () {
   const LOCAL_DATA_KEY = "yoyg_local_data_v1";
   const BACKEND_UID_KEY = "yoyg_backend_user_id";
+  const LAST_USER_MODE_KEY = "yoyg_last_user_mode";
+  const VALID_MODES = ["local", "backend", "userbase"];
   const USERBASE_APP_ID = "3524161b-599a-4758-a7a5-b39b763cbb91";
   const USERBASE_DB_NAME = "yoyg_userdata_v1";
   const USER_ID_RE = /^[a-zA-Z0-9_-]{6,16}$/;
@@ -261,6 +263,28 @@
       } catch (e) {}
     },
 
+    getLastUserMode() {
+      try {
+        const mode = localStorage.getItem(LAST_USER_MODE_KEY);
+        return VALID_MODES.includes(mode) ? mode : null;
+      } catch (e) {
+        return null;
+      }
+    },
+
+    saveLastUserMode(mode) {
+      if (!VALID_MODES.includes(mode)) return;
+      try {
+        localStorage.setItem(LAST_USER_MODE_KEY, mode);
+      } catch (e) {}
+    },
+
+    clearLastUserMode() {
+      try {
+        localStorage.removeItem(LAST_USER_MODE_KEY);
+      } catch (e) {}
+    },
+
     async findBackendBase() {
       for (const base of getApiBases()) {
         try {
@@ -303,19 +327,79 @@
       await this.createNewBackendUser(this.loadLocalData());
     },
 
-    async init() {
+    async _tryInitBackend() {
       const base = await this.findBackendBase();
-      if (base) {
+      if (!base) return false;
+      try {
         this.apiBase = base;
         this.mode = "backend";
         await this._loadOrCreateBackendUser();
-      } else {
+        return true;
+      } catch (e) {
         this.apiBase = null;
-        this.mode = "local";
         this.userId = null;
-        this.data = this.loadLocalData();
-        this._notify("Static Web");
+        return false;
       }
+    },
+
+    async _tryInitUserbase() {
+      try {
+        const session = await this.ensureUserbaseInit();
+        if (session && session.user) {
+          this.ubUser = session.user;
+          this.mode = "userbase";
+          await this.openUserbaseDb(this.loadLocalData());
+          this._notify("Đã đồng bộ Userbase");
+          return true;
+        }
+      } catch (e) {}
+      this.ubUser = null;
+      this._ubDbOpen = false;
+      this._ubDbReady = false;
+      this._ubItems.clear();
+      return false;
+    },
+
+    _initLocal() {
+      this.apiBase = null;
+      this.userId = null;
+      this.mode = "local";
+      this.data = this.loadLocalData();
+      this._notify("Static Web");
+    },
+
+    async _initBackendOrLocal() {
+      const ok = await this._tryInitBackend();
+      if (ok) return;
+      this._initLocal();
+    },
+
+    async init() {
+      const lastMode = this.getLastUserMode();
+
+      if (lastMode === "userbase") {
+        this.mode = "userbase";
+        this._notify("Đang kết nối Userbase...");
+        const ok = await this._tryInitUserbase();
+        if (ok) return;
+        await this._initBackendOrLocal();
+        return;
+      }
+
+      if (lastMode === "backend") {
+        const ok = await this._tryInitBackend();
+        if (ok) return;
+        this._initLocal();
+        return;
+      }
+
+      if (lastMode === "local") {
+        this._initLocal();
+        return;
+      }
+
+      await this._initBackendOrLocal();
+      this.saveLastUserMode(this.mode);
     },
 
     async flushPendingSave() {
@@ -332,12 +416,13 @@
     },
 
     async setMode(targetMode) {
-      if (!["local", "backend", "userbase"].includes(targetMode)) return;
+      if (!VALID_MODES.includes(targetMode)) return;
       await this.flushPendingSave();
 
       if (targetMode === "local") {
         this.mode = "local";
         this.data = this.loadLocalData();
+        this.saveLastUserMode("local");
         this._notify("LocalStorage");
         return;
       }
@@ -347,8 +432,16 @@
         this._notify("Đang kết nối...");
         const base = await this.findBackendBase();
         if (base) {
-          this.apiBase = base;
-          await this._loadOrCreateBackendUser();
+          try {
+            this.apiBase = base;
+            await this._loadOrCreateBackendUser();
+            this.saveLastUserMode("backend");
+          } catch (e) {
+            this.apiBase = null;
+            this.userId = null;
+            this.data = this.loadLocalData();
+            this._notify("Lỗi kết nối Backend");
+          }
         } else {
           this.apiBase = null;
           this.userId = null;
@@ -366,6 +459,7 @@
         if (session && session.user) {
           this.ubUser = session.user;
           await this.openUserbaseDb(this.loadLocalData());
+          this.saveLastUserMode("userbase");
           this._notify("Đã đồng bộ Userbase");
         } else {
           this.ubUser = null;
@@ -564,6 +658,7 @@
         this.ubUser = user;
         this.mode = "userbase";
         await this.openUserbaseDb(this.data);
+        this.saveLastUserMode("userbase");
         this._notify("Đã đăng ký Userbase");
         return user;
       } catch (err) {
@@ -598,6 +693,7 @@
         this.ubUser = user;
         this.mode = "userbase";
         await this.openUserbaseDb(this.loadLocalData());
+        this.saveLastUserMode("userbase");
         this._notify("Đã đăng nhập Userbase");
         return user;
       } catch (err) {
@@ -647,6 +743,7 @@
       this._ubItems = new Map();
       this._lastSavedUbRev = null;
       this.data = this.loadLocalData();
+      this.clearLastUserMode();
       this._notify("Đã đăng xuất");
     },
 
@@ -824,6 +921,7 @@
     EMAIL_RE,
     isValidPassword,
     USERBASE_APP_ID,
+    LAST_USER_MODE_KEY,
     clone,
   };
 
