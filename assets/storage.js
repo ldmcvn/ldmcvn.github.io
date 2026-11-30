@@ -2,6 +2,7 @@
   const LOCAL_DATA_KEY = "yoyg_local_data_v1";
   const BACKEND_UID_KEY = "yoyg_backend_user_id";
   const LAST_USER_MODE_KEY = "yoyg_last_user_mode";
+  const UB_STORAGE_PREFIX = "yoyg_";
   const VALID_MODES = ["local", "backend", "userbase"];
   const USERBASE_APP_ID = "3524161b-599a-4758-a7a5-b39b763cbb91";
   const USERBASE_DB_NAME = "yoyg_userdata_v1";
@@ -9,6 +10,34 @@
   const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   const UB_MAX_ITEM_BYTES = 8000;
   const UB_MAX_TX_OPS = 10;
+
+  // Isolate Userbase SDK session & seed keys per app so fitness_tracker and todolist can use different usernames on the same origin
+  function installUserbaseStorageNamespace(prefix) {
+    if (!prefix || typeof Storage === "undefined" || !Storage.prototype) return;
+    if (Storage.prototype.__ubNamespacedPrefix === prefix) return;
+    const origGet = Storage.prototype.getItem;
+    const origSet = Storage.prototype.setItem;
+    const origRemove = Storage.prototype.removeItem;
+
+    function mapUbKey(key) {
+      if (key === "userbaseCurrentSession") return prefix + key;
+      if (typeof key === "string" && key.startsWith("userbaseSeed.")) return prefix + key;
+      return key;
+    }
+
+    Storage.prototype.getItem = function (key) {
+      return origGet.call(this, mapUbKey(key));
+    };
+    Storage.prototype.setItem = function (key, value) {
+      return origSet.call(this, mapUbKey(key), value);
+    };
+    Storage.prototype.removeItem = function (key) {
+      return origRemove.call(this, mapUbKey(key));
+    };
+    Storage.prototype.__ubNamespacedPrefix = prefix;
+  }
+
+  installUserbaseStorageNamespace(UB_STORAGE_PREFIX);
 
   function isValidPassword(pw) {
     return (
