@@ -189,6 +189,23 @@
       background: var(--accent-soft);
       color: var(--accent);
     }
+    .tdl-switch-btn:hover {
+      background: rgba(210, 153, 34, 0.16);
+      color: var(--amber);
+    }
+    .tdl-switch-btn.is-switch-blocked {
+      opacity: 0.36;
+      cursor: default;
+    }
+    .tdl-switch-btn.is-switch-blocked:hover {
+      background: transparent;
+      color: var(--text-muted);
+    }
+    .tdl-chk-locked {
+      opacity: 0.38;
+      cursor: not-allowed;
+      pointer-events: none;
+    }
 
     .tdl-input,
     .tdl-select,
@@ -439,6 +456,26 @@
       flex-shrink: 0;
     }
 
+    /* PC MODE: HIDE ROW ACTIONS BY DEFAULT, REVEAL ON HOVER OR INLINE EDIT */
+    body:not(.tdl-swipe-actions) .tdl-row-content {
+      display: contents;
+    }
+    body:not(.tdl-swipe-actions) .tdl-folder-main,
+    body:not(.tdl-swipe-actions) .tdl-item-main {
+      order: 1;
+    }
+    body:not(.tdl-swipe-actions) .tdl-right-actions {
+      order: 2;
+      display: none;
+    }
+    body:not(.tdl-swipe-actions) .tdl-chk-group {
+      order: 3;
+    }
+    body:not(.tdl-swipe-actions) .tdl-row:hover .tdl-right-actions,
+    body:not(.tdl-swipe-actions) .tdl-row.is-editing .tdl-right-actions {
+      display: inline-flex;
+    }
+
     .tdl-color-stripe {
       position: absolute;
       left: 0;
@@ -495,6 +532,9 @@
       align-items: center;
       gap: 6px;
       flex-shrink: 0;
+    }
+    .tdl-chk-group:empty {
+      display: none;
     }
     .tdl-chk-item {
       display: inline-flex;
@@ -898,14 +938,134 @@
     body.mobile-portrait .tdl-chk-group {
       align-items: flex-start;
     }
-    body.mobile-portrait .tdl-row {
+
+    /* MOBILE / TOUCH SWIPE-TO-REVEAL ACTIONS (IPHONE STYLE) */
+    body.tdl-swipe-actions .tdl-row {
+      display: block;
+      padding: 0;
+      overflow: hidden;
+      background: var(--surface);
+    }
+    body.tdl-swipe-actions .tdl-row:hover {
+      background: var(--surface);
+    }
+    body.tdl-swipe-actions .tdl-row-content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 8px;
       padding: 8px 8px;
+      width: 100%;
+      background: var(--surface);
+      touch-action: pan-y;
+      transform: translateX(0);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+    body.tdl-swipe-actions .tdl-row.active .tdl-row-content {
+      background: linear-gradient(var(--surface-active), var(--surface-active)), var(--surface);
+    }
+    body.tdl-swipe-actions .tdl-folder-row.drop-into {
+      background: var(--surface);
+      box-shadow: none;
+    }
+    body.tdl-swipe-actions .tdl-folder-row.drop-into .tdl-row-content {
+      background: linear-gradient(var(--accent-soft), var(--accent-soft)), var(--surface);
+      box-shadow: inset 0 0 0 2px var(--accent);
+    }
+    body.tdl-swipe-actions .tdl-row.is-swiping .tdl-row-content {
+      transition: none;
+    }
+    body.tdl-swipe-actions .tdl-right-actions {
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 1;
+      display: inline-flex;
+      align-items: stretch;
+      gap: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    body.tdl-swipe-actions .tdl-row.is-swiping .tdl-right-actions,
+    body.tdl-swipe-actions .tdl-row.is-swiped .tdl-right-actions {
+      visibility: visible;
+      pointer-events: auto;
+    }
+    body.tdl-swipe-actions .tdl-right-actions .tdl-icon-btn {
+      width: 42px;
+      height: 100%;
+      border-radius: 0;
+      padding: 0;
+      font-size: 13.5px;
+      color: #ffffff;
+      opacity: 1;
+    }
+    body.tdl-swipe-actions .tdl-right-actions .tdl-import-btn {
+      background: #1f6feb;
+    }
+    body.tdl-swipe-actions .tdl-right-actions .tdl-switch-btn {
+      background: #9e6a03;
+    }
+    body.tdl-swipe-actions .tdl-right-actions .tdl-switch-btn.is-switch-blocked {
+      opacity: 0.45;
+      color: #ffffff;
+      background: #9e6a03;
+    }
+    body.tdl-swipe-actions .tdl-right-actions .tdl-row-edit-btn {
+      background: #484f58;
+    }
+    html[data-theme="light"] body.tdl-swipe-actions .tdl-right-actions .tdl-row-edit-btn {
+      background: #6e7781;
+    }
+    body.tdl-swipe-actions .tdl-right-actions .tdl-trash-btn {
+      background: var(--red);
+    }
+    body.tdl-swipe-actions .tdl-row.is-editing {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 8px;
+      overflow: visible;
+      background: var(--surface-hover);
+    }
+    body.tdl-swipe-actions .tdl-row.is-editing .tdl-row-content {
+      flex: 1;
+      min-width: 0;
+      padding: 0;
+      background: transparent;
+      transform: none !important;
+      transition: none;
+    }
+    body.tdl-swipe-actions .tdl-row.is-editing .tdl-right-actions {
+      position: static;
+      visibility: visible;
+      pointer-events: auto;
+      align-items: center;
+      gap: 2px;
+    }
+    body.tdl-swipe-actions .tdl-row.is-editing .tdl-right-actions .tdl-icon-btn:not(.tdl-row-edit-btn) {
+      display: none;
+    }
+    body.tdl-swipe-actions .tdl-row.is-editing .tdl-right-actions .tdl-row-edit-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 5px;
+      background: var(--accent-soft);
+      color: var(--accent);
     }
   </style>
 </head>
 <body>
   <script>
-    if (window.innerHeight > window.innerWidth * 1.2) document.body.classList.add("mobile-portrait");
+    (function () {
+      const isMob = window.innerHeight > window.innerWidth * 1.2;
+      const isCoarseNoHover = typeof window.matchMedia === "function" && window.matchMedia("(hover: none) and (pointer: coarse)").matches;
+      if (isMob) document.body.classList.add("mobile-portrait");
+      if (isMob || isCoarseNoHover) document.body.classList.add("tdl-swipe-actions");
+    })();
     try {
       const cachedTheme = localStorage.getItem("tdl_theme_cache");
       if (cachedTheme === "light" || cachedTheme === "dark") {
@@ -1444,6 +1604,20 @@
         return roots.map(finalize);
       }
 
+      const FOLDER_DONE_ID = "folder_done";
+
+      function defaultFolderDoneCheckbox() {
+        return { id: FOLDER_DONE_ID, name: "Folder Done", color: "#3fb950", dimOnCheck: true };
+      }
+
+      function getFolderCheckbox(checkboxes) {
+        return (checkboxes || []).find((c) => c.id === FOLDER_DONE_ID) || defaultFolderDoneCheckbox();
+      }
+
+      function getItemCheckboxes(checkboxes) {
+        return (checkboxes || []).filter((c) => c.id !== FOLDER_DONE_ID);
+      }
+
       function materializeImportNodes(parsedNodes) {
         return (parsedNodes || []).map((n) => {
           if (n.type === "folder") {
@@ -1452,6 +1626,7 @@
               type: "folder",
               name: n.name,
               link: n.link || "",
+              checks: {},
               children: materializeImportNodes(n.children),
             };
           }
@@ -1470,6 +1645,7 @@
           tdlTheme: "dark",
           tdlCheckboxes: [
             { id: "chk_done", name: "Done", color: "#3fb950", dimOnCheck: true },
+            defaultFolderDoneCheckbox(),
           ],
           tdlRoot: {
             id: "root",
@@ -1487,11 +1663,24 @@
           const children = Array.isArray(obj.children)
             ? obj.children.map((ch) => sanitizeNode(ch, false))
             : [];
+          if (isRoot) {
+            return {
+              id: "root",
+              type: "folder",
+              name: "Root",
+              link: "",
+              children,
+            };
+          }
+          const checks = obj.checks && typeof obj.checks === "object" && !Array.isArray(obj.checks)
+            ? Object.assign({}, obj.checks)
+            : {};
           return {
-            id: isRoot ? "root" : (typeof obj.id === "string" && obj.id ? obj.id : genId("fld")),
+            id: typeof obj.id === "string" && obj.id ? obj.id : genId("fld"),
             type: "folder",
-            name: isRoot ? "Root" : String(obj.name || "Untitled Folder"),
-            link: isRoot ? "" : String(obj.link || ""),
+            name: String(obj.name || "Untitled Folder"),
+            link: String(obj.link || ""),
+            checks,
             children,
           };
         }
@@ -1514,12 +1703,24 @@
         if (!Array.isArray(out.tdlCheckboxes)) {
           out.tdlCheckboxes = defaultData().tdlCheckboxes;
         } else {
-          out.tdlCheckboxes = out.tdlCheckboxes.map((c) => ({
-            id: typeof c?.id === "string" && c.id ? c.id : genId("chk"),
-            name: String(c?.name ?? "Checkbox"),
-            color: /^#[0-9a-fA-F]{6}$/.test(String(c?.color || "")) ? c.color : "#4493f8",
-            dimOnCheck: Boolean(c?.dimOnCheck),
-          }));
+          const seenFolderDone = { value: false };
+          out.tdlCheckboxes = [];
+          for (const c of src.tdlCheckboxes) {
+            const id = typeof c?.id === "string" && c.id ? c.id : genId("chk");
+            if (id === FOLDER_DONE_ID) {
+              if (seenFolderDone.value) continue;
+              seenFolderDone.value = true;
+            }
+            out.tdlCheckboxes.push({
+              id,
+              name: String(c?.name ?? (id === FOLDER_DONE_ID ? "Folder Done" : "Checkbox")),
+              color: /^#[0-9a-fA-F]{6}$/.test(String(c?.color || "")) ? c.color : (id === FOLDER_DONE_ID ? "#3fb950" : "#4493f8"),
+              dimOnCheck: c && Object.prototype.hasOwnProperty.call(c, "dimOnCheck") ? Boolean(c.dimOnCheck) : (id === FOLDER_DONE_ID),
+            });
+          }
+          if (!seenFolderDone.value) {
+            out.tdlCheckboxes.push(defaultFolderDoneCheckbox());
+          }
         }
         out.tdlRoot = sanitizeNode(out.tdlRoot || defaultData().tdlRoot, true);
         return out;
@@ -1556,12 +1757,40 @@
         return path.some((n) => n.id === ancestorFolderId);
       }
 
-      function isItemDimmed(node, dimIds) {
-        if (!node || node.type !== "item" || !node.checks) return false;
-        for (const id of dimIds) {
-          if (node.checks[id]) return true;
+      function switchNodeTypeInTree(nodeId, root) {
+        const path = findNodePath(nodeId, root);
+        if (!path) return false;
+        const node = path[path.length - 1];
+        if (!node || node.id === "root") return false;
+        if (node.type === "folder") {
+          if (Array.isArray(node.children) && node.children.length > 0) return false;
+          node.type = "item";
+          delete node.children;
+          node.checks = {};
+          return true;
+        }
+        node.type = "folder";
+        node.children = [];
+        node.checks = {};
+        return true;
+      }
+
+      function isNodeDimmed(node, dimIds) {
+        if (!node || !node.checks || !dimIds || dimIds.size === 0) return false;
+        if (node.type === "folder") {
+          return dimIds.has(FOLDER_DONE_ID) && Boolean(node.checks[FOLDER_DONE_ID]);
+        }
+        if (node.type === "item") {
+          for (const id of dimIds) {
+            if (id === FOLDER_DONE_ID) continue;
+            if (node.checks[id]) return true;
+          }
         }
         return false;
+      }
+
+      function isItemDimmed(node, dimIds) {
+        return isNodeDimmed(node, dimIds);
       }
 
       function getOrderedChildrenForRender(folder, checkboxes) {
@@ -1571,7 +1800,7 @@
         const normal = [];
         const dimmed = [];
         for (const node of list) {
-          if (isItemDimmed(node, dimIds)) dimmed.push(node);
+          if (isNodeDimmed(node, dimIds)) dimmed.push(node);
           else normal.push(node);
         }
         return normal.concat(dimmed);
@@ -1580,33 +1809,38 @@
       function getLastCheckedColor(node, checkboxes) {
         const list = Array.isArray(checkboxes) ? checkboxes : [];
         if (!node || list.length === 0) return null;
+        const itemList = getItemCheckboxes(list);
         if (node.type === "item") {
-          if (!node.checks) return null;
-          for (let i = list.length - 1; i >= 0; i--) {
-            if (node.checks[list[i].id]) return list[i].color;
+          if (!node.checks || itemList.length === 0) return null;
+          for (let i = itemList.length - 1; i >= 0; i--) {
+            if (node.checks[itemList[i].id]) return itemList[i].color;
           }
           return null;
         }
         if (node.type === "folder") {
+          if (node.checks && node.checks[FOLDER_DONE_ID]) {
+            return getFolderCheckbox(list).color;
+          }
+          if (itemList.length === 0) return null;
           let maxIdx = -1;
           const scan = (n) => {
             if (!n) return;
             if (n.type === "item" && n.checks) {
-              for (let i = list.length - 1; i > maxIdx; i--) {
-                if (n.checks[list[i].id]) {
+              for (let i = itemList.length - 1; i > maxIdx; i--) {
+                if (n.checks[itemList[i].id]) {
                   maxIdx = i;
                   break;
                 }
               }
             } else if (n.type === "folder" && Array.isArray(n.children)) {
               for (const ch of n.children) {
-                if (maxIdx === list.length - 1) return;
+                if (maxIdx === itemList.length - 1) return;
                 scan(ch);
               }
             }
           };
           scan(node);
-          return maxIdx >= 0 ? list[maxIdx].color : null;
+          return maxIdx >= 0 ? itemList[maxIdx].color : null;
         }
         return null;
       }
@@ -2310,18 +2544,25 @@
         _historyDepth: 0,
         _suppressNextPop: false,
         _wasMobilePortrait: null,
+        _wasSwipeMode: null,
         _lastStorageStatus: "",
         _imexCopyTimer: null,
         ubAuthTab: "login",
         importTargetFolderId: "root",
         nodeFormState: null,
         editingNodeId: null,
+        swipedNodeId: null,
         _inlineEditDraft: null,
         _inlineOutsidePointerDown: false,
         dragState: null,
 
         isMobilePortrait() {
           return window.innerHeight > window.innerWidth * 1.2;
+        },
+
+        isSwipeActionsMode() {
+          if (this.isMobilePortrait()) return true;
+          return typeof window.matchMedia === "function" && window.matchMedia("(hover: none) and (pointer: coarse)").matches;
         },
 
         applyTheme(theme) {
@@ -2369,10 +2610,14 @@
 
         updateViewportMode() {
           const isMob = this.isMobilePortrait();
+          const isSwipe = this.isSwipeActionsMode();
           document.body.classList.toggle("mobile-portrait", isMob);
-          if (this._wasMobilePortrait === isMob) return;
+          document.body.classList.toggle("tdl-swipe-actions", isSwipe);
+          if (this._wasMobilePortrait === isMob && this._wasSwipeMode === isSwipe) return;
           this._wasMobilePortrait = isMob;
+          this._wasSwipeMode = isSwipe;
           this.hideChkTooltip();
+          this.closeAllSwipedRows();
           if (isMob) {
             if (this.pane3FolderId) this.setMobilePane(3);
             else if (this.pane2FolderId) this.setMobilePane(2);
@@ -2500,6 +2745,7 @@
 
         /* ================= RENDERING ================= */
         renderAll() {
+          this.swipedNodeId = null;
           this.validateSelectionIntegrity();
           this.applyTheme(Store.data.tdlTheme);
           this.renderPane1();
@@ -2575,6 +2821,8 @@
           listEl.innerHTML = "";
           const ordered = getOrderedChildrenForRender(parentFolder, Store.data.tdlCheckboxes);
           const dimIds = new Set((Store.data.tdlCheckboxes || []).filter((c) => c.dimOnCheck).map((c) => c.id));
+          const folderChk = getFolderCheckbox(Store.data.tdlCheckboxes);
+          const itemCheckboxes = getItemCheckboxes(Store.data.tdlCheckboxes);
 
           if (ordered.length === 0) {
             listEl.innerHTML = `<div class="tdl-empty"><i class="far fa-sticky-note"></i><span>Thư mục trống</span></div>`;
@@ -2594,9 +2842,12 @@
             if (node.type === "folder") {
               const row = document.createElement("div");
               const isActive = activeChildId === node.id;
+              const dimmed = isNodeDimmed(node, dimIds);
+              const hasChildren = Array.isArray(node.children) && node.children.length > 0;
               row.className =
                 "tdl-row tdl-folder-row" +
                 (isActive ? " active" : "") +
+                (dimmed ? " is-dimmed" : "") +
                 (isEditing ? " is-editing" : "");
               row.dataset.nodeId = node.id;
               row.dataset.nodeType = "folder";
@@ -2620,15 +2871,27 @@
                      ${folderLinkHtml}
                    </div>`;
 
+              const folderChecked = Boolean(node.checks && node.checks[FOLDER_DONE_ID]);
+              const folderCheckHtml = `
+                <div class="tdl-chk-item ${folderChecked ? "checked" : ""}" data-chk-id="${escHtml(folderChk.id)}" style="--chk-color:${escHtml(folderChk.color)}">
+                  <span class="tdl-chk-box">${folderChecked ? '<i class="fas fa-check"></i>' : ""}</span>
+                  <span class="tdl-chk-lbl">${escHtml(folderChk.name)}</span>
+                </div>
+              `;
+
               row.innerHTML = `
-                ${stripeHtml}
-                <div class="tdl-folder-main">
-                  <i class="fas ${isActive ? "fa-folder-open" : "fa-folder"} tdl-folder-ico"></i>
-                  ${folderNameHtml}
-                  <span class="tdl-count-pill">${node.children.length}</span>
+                <div class="tdl-row-content">
+                  ${stripeHtml}
+                  <div class="tdl-folder-main">
+                    <i class="fas ${isActive ? "fa-folder-open" : "fa-folder"} tdl-folder-ico"></i>
+                    ${folderNameHtml}
+                    <span class="tdl-count-pill">${node.children.length}</span>
+                  </div>
+                  <div class="tdl-chk-group">${folderCheckHtml}</div>
                 </div>
                 <div class="tdl-right-actions">
                   <button type="button" class="tdl-icon-btn tdl-import-btn" data-action="import" title="Import vào thư mục này"><i class="fas fa-file-import"></i></button>
+                  <button type="button" class="tdl-icon-btn tdl-switch-btn${hasChildren ? " is-switch-blocked" : ""}" data-action="switch" title="Chuyển thành mục (Item)"><i class="fas fa-exchange-alt"></i></button>
                   <button type="button" class="tdl-icon-btn tdl-row-edit-btn" data-action="edit" title="${isEditing ? "Lưu thư mục" : "Sửa thư mục"}"><i class="fas ${isEditing ? "fa-check" : "fa-pen"}"></i></button>
                   <button type="button" class="tdl-icon-btn tdl-trash-btn" data-action="delete" title="Xóa thư mục"><i class="far fa-trash-alt"></i></button>
                 </div>
@@ -2642,10 +2905,16 @@
 
               row.querySelector('[data-action="import"]').addEventListener("click", (e) => {
                 e.stopPropagation();
+                this.closeAllSwipedRows();
                 this.openImportModal(node.id);
+              });
+              row.querySelector('[data-action="switch"]').addEventListener("click", (e) => {
+                e.stopPropagation();
+                this.switchNodeType(node.id);
               });
               row.querySelector('[data-action="edit"]').addEventListener("click", (e) => {
                 e.stopPropagation();
+                this.closeAllSwipedRows();
                 if (this.editingNodeId === node.id) {
                   this.commitInlineEdit();
                 } else {
@@ -2654,8 +2923,22 @@
               });
               row.querySelector('[data-action="delete"]').addEventListener("click", (e) => {
                 e.stopPropagation();
+                this.closeAllSwipedRows();
                 this.deleteNode(parentFolder.id, node.id);
               });
+
+              const folderChkEl = row.querySelector(".tdl-chk-item");
+              if (folderChkEl) {
+                folderChkEl.addEventListener("click", (e) => {
+                  e.stopPropagation();
+                  this.hideChkTooltip();
+                  this.toggleNodeCheckbox(node.id, folderChk.id);
+                });
+                folderChkEl.addEventListener("mouseenter", () => {
+                  this.showChkTooltip(folderChkEl, folderChk.name, folderChk.color);
+                });
+                folderChkEl.addEventListener("mouseleave", () => this.hideChkTooltip());
+              }
 
               if (isEditing) {
                 this.bindInlineEditControls(row, node);
@@ -2663,23 +2946,26 @@
 
               row.addEventListener("click", (e) => {
                 if (this.editingNodeId === node.id) return;
-                if (e.target.closest("button, input, a, .tdl-inline-edit-wrap")) return;
+                if (row.dataset.justSwiped && Date.now() - Number(row.dataset.justSwiped) < 350) return;
+                if (e.target.closest("button, input, a, .tdl-chk-group, .tdl-right-actions, .tdl-inline-edit-wrap")) return;
                 if (paneIndex === 1) this.openFolderFromPane1(node.id);
                 else if (paneIndex === 2) this.openFolderFromPane2(node.id);
               });
 
               row.addEventListener("dblclick", (e) => {
                 if (this.editingNodeId === node.id) return;
-                if (e.target.closest("button, input, a, .tdl-inline-edit-wrap")) return;
+                if (row.dataset.justSwiped && Date.now() - Number(row.dataset.justSwiped) < 350) return;
+                if (e.target.closest("button, input, a, .tdl-chk-group, .tdl-right-actions, .tdl-inline-edit-wrap")) return;
                 const url = normalizeUrl(node.link);
                 if (url) window.open(url, "_blank", "noopener,noreferrer");
               });
 
+              this.attachRowSwipe(row, node);
               this.attachDragSource(row, node, parentFolder.id, paneIndex);
               listEl.appendChild(row);
             } else {
               const row = document.createElement("div");
-              const dimmed = isItemDimmed(node, dimIds);
+              const dimmed = isNodeDimmed(node, dimIds);
               row.className =
                 "tdl-row tdl-item-row" +
                 (dimmed ? " is-dimmed" : "") +
@@ -2689,7 +2975,7 @@
               row.dataset.parentId = parentFolder.id;
               row.dataset.pane = String(paneIndex);
 
-              const checksHtml = (Store.data.tdlCheckboxes || []).map((chk) => {
+              const checksHtml = itemCheckboxes.map((chk) => {
                 const checked = Boolean(node.checks && node.checks[chk.id]);
                 return `
                   <div class="tdl-chk-item ${checked ? "checked" : ""}" data-chk-id="${escHtml(chk.id)}" style="--chk-color:${escHtml(chk.color)}">
@@ -2711,19 +2997,27 @@
                 : `<div class="tdl-item-title">${escHtml(node.name)}</div>${linkHtml}`;
 
               row.innerHTML = `
-                ${stripeHtml}
-                <div class="tdl-item-main">
-                  ${itemMainHtml}
+                <div class="tdl-row-content">
+                  ${stripeHtml}
+                  <div class="tdl-item-main">
+                    ${itemMainHtml}
+                  </div>
+                  <div class="tdl-chk-group">${checksHtml}</div>
                 </div>
-                <div class="tdl-chk-group">${checksHtml}</div>
                 <div class="tdl-right-actions">
+                  <button type="button" class="tdl-icon-btn tdl-switch-btn" data-action="switch" title="Chuyển thành thư mục (Folder)"><i class="fas fa-exchange-alt"></i></button>
                   <button type="button" class="tdl-icon-btn tdl-row-edit-btn" data-action="edit" title="${isEditing ? "Lưu thay đổi" : "Sửa mục"}"><i class="fas ${isEditing ? "fa-check" : "fa-pen"}"></i></button>
                   <button type="button" class="tdl-icon-btn tdl-trash-btn" data-action="delete" title="Xóa mục"><i class="far fa-trash-alt"></i></button>
                 </div>
               `;
 
+              row.querySelector('[data-action="switch"]').addEventListener("click", (e) => {
+                e.stopPropagation();
+                this.switchNodeType(node.id);
+              });
               row.querySelector('[data-action="edit"]').addEventListener("click", (e) => {
                 e.stopPropagation();
+                this.closeAllSwipedRows();
                 if (this.editingNodeId === node.id) {
                   this.commitInlineEdit();
                 } else {
@@ -2732,6 +3026,7 @@
               });
               row.querySelector('[data-action="delete"]').addEventListener("click", (e) => {
                 e.stopPropagation();
+                this.closeAllSwipedRows();
                 this.deleteNode(parentFolder.id, node.id);
               });
 
@@ -2741,11 +3036,11 @@
 
               row.querySelectorAll(".tdl-chk-item").forEach((chkEl) => {
                 const chkId = chkEl.dataset.chkId;
-                const chkDef = (Store.data.tdlCheckboxes || []).find((c) => c.id === chkId);
+                const chkDef = itemCheckboxes.find((c) => c.id === chkId);
                 chkEl.addEventListener("click", (e) => {
                   e.stopPropagation();
                   this.hideChkTooltip();
-                  this.toggleItemCheckbox(node.id, chkId);
+                  this.toggleNodeCheckbox(node.id, chkId);
                 });
                 chkEl.addEventListener("mouseenter", () => {
                   if (chkDef) this.showChkTooltip(chkEl, chkDef.name, chkDef.color);
@@ -2755,11 +3050,13 @@
 
               row.addEventListener("dblclick", (e) => {
                 if (this.editingNodeId === node.id) return;
-                if (e.target.closest("button, .tdl-chk-group, input, .tdl-inline-edit-wrap")) return;
+                if (row.dataset.justSwiped && Date.now() - Number(row.dataset.justSwiped) < 350) return;
+                if (e.target.closest("button, .tdl-chk-group, .tdl-right-actions, input, .tdl-inline-edit-wrap")) return;
                 const url = normalizeUrl(node.link);
                 if (url) window.open(url, "_blank", "noopener,noreferrer");
               });
 
+              this.attachRowSwipe(row, node);
               this.attachDragSource(row, node, parentFolder.id, paneIndex);
               listEl.appendChild(row);
             }
@@ -2874,13 +3171,37 @@
           this.renderAll();
         },
 
-        toggleItemCheckbox(itemId, chkId) {
-          const path = findNodePath(itemId, Store.data.tdlRoot);
+        toggleNodeCheckbox(nodeId, chkId) {
+          const path = findNodePath(nodeId, Store.data.tdlRoot);
           if (!path) return;
-          const item = path[path.length - 1];
-          if (item.type !== "item") return;
-          if (!item.checks || typeof item.checks !== "object") item.checks = {};
-          item.checks[chkId] = !item.checks[chkId];
+          const node = path[path.length - 1];
+          if (!node || node.id === "root") return;
+          if (node.type === "folder" && chkId !== FOLDER_DONE_ID) return;
+          if (node.type === "item" && chkId === FOLDER_DONE_ID) return;
+          if (!node.checks || typeof node.checks !== "object") node.checks = {};
+          node.checks[chkId] = !node.checks[chkId];
+          this.swipedNodeId = null;
+          Store.save();
+          this.renderAll();
+        },
+
+        toggleItemCheckbox(itemId, chkId) {
+          this.toggleNodeCheckbox(itemId, chkId);
+        },
+
+        switchNodeType(nodeId) {
+          const path = findNodePath(nodeId, Store.data.tdlRoot);
+          if (!path) return;
+          const node = path[path.length - 1];
+          if (!node || node.id === "root") return;
+          if (node.type === "folder" && Array.isArray(node.children) && node.children.length > 0) {
+            return;
+          }
+          if (this.editingNodeId === nodeId) {
+            this.commitInlineEdit({ skipRender: true });
+          }
+          if (!switchNodeTypeInTree(nodeId, Store.data.tdlRoot)) return;
+          this.swipedNodeId = null;
           Store.save();
           this.renderAll();
         },
@@ -2896,8 +3217,160 @@
             }
           }
           parent.children = parent.children.filter((c) => c.id !== nodeId);
+          this.swipedNodeId = null;
           Store.save();
           this.renderAll();
+        },
+
+        /* ================= MOBILE SWIPE-TO-REVEAL ACTIONS ================= */
+        openSwipeRow(rowEl, nodeId, actionsWidth) {
+          if (!rowEl) return;
+          const contentEl = rowEl.querySelector(".tdl-row-content");
+          if (!contentEl) return;
+          const actionsEl = rowEl.querySelector(".tdl-right-actions");
+          const w = actionsWidth || (actionsEl ? actionsEl.offsetWidth : 0) || (rowEl.dataset.nodeType === "folder" ? 168 : 126);
+          if (this.swipedNodeId && this.swipedNodeId !== nodeId) {
+            this.closeAllSwipedRows();
+          }
+          this.swipedNodeId = nodeId;
+          rowEl.classList.remove("is-swiping");
+          rowEl.classList.add("is-swiped");
+          contentEl.style.transform = `translateX(${-w}px)`;
+        },
+
+        closeSwipeRow(rowEl) {
+          if (!rowEl) return;
+          const contentEl = rowEl.querySelector(".tdl-row-content");
+          rowEl.classList.remove("is-swiping", "is-swiped");
+          if (contentEl) contentEl.style.transform = "";
+          if (this.swipedNodeId === rowEl.dataset.nodeId) {
+            this.swipedNodeId = null;
+          }
+        },
+
+        closeAllSwipedRows() {
+          document.querySelectorAll(".tdl-row.is-swiped, .tdl-row.is-swiping").forEach((el) => {
+            el.classList.remove("is-swiped", "is-swiping");
+            const c = el.querySelector(".tdl-row-content");
+            if (c) c.style.transform = "";
+          });
+          this.swipedNodeId = null;
+        },
+
+        attachRowSwipe(rowEl, node) {
+          rowEl.addEventListener("pointerdown", (ev) => {
+            if (!this.isSwipeActionsMode()) return;
+            if (ev.pointerType === "mouse" && ev.button !== 0) return;
+            if (this.editingNodeId === node.id || rowEl.classList.contains("is-editing")) return;
+            if (ev.target.closest(".tdl-right-actions, button, .tdl-chk-group, input, a, .tdl-inline-edit-wrap")) return;
+
+            if (this.swipedNodeId && this.swipedNodeId !== node.id) {
+              this.closeAllSwipedRows();
+            }
+
+            const contentEl = rowEl.querySelector(".tdl-row-content");
+            const actionsEl = rowEl.querySelector(".tdl-right-actions");
+            if (!contentEl || !actionsEl) return;
+
+            const actionsWidth = Math.max(42, actionsEl.offsetWidth || (node.type === "folder" ? 168 : 126));
+            const wasOpen = this.swipedNodeId === node.id && rowEl.classList.contains("is-swiped");
+            const baseOffset = wasOpen ? -actionsWidth : 0;
+            const startX = ev.clientX;
+            const startY = ev.clientY;
+            const startTime = Date.now();
+            let prevX = startX;
+            let prevTime = startTime;
+            let vx = 0;
+            let swiping = false;
+            let lockedVertical = false;
+            let currentOffset = baseOffset;
+
+            const cleanup = () => {
+              window.removeEventListener("pointermove", onMove);
+              window.removeEventListener("pointerup", onUp);
+              window.removeEventListener("pointercancel", onCancel);
+              rowEl.classList.remove("is-swiping");
+            };
+
+            const onMove = (moveEv) => {
+              if (document.body.classList.contains("is-dragging-node")) {
+                cleanup();
+                if (wasOpen) this.closeSwipeRow(rowEl);
+                return;
+              }
+              if (lockedVertical) return;
+
+              const dx = moveEv.clientX - startX;
+              const dy = moveEv.clientY - startY;
+
+              if (!swiping) {
+                if (Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)) {
+                  lockedVertical = true;
+                  cleanup();
+                  return;
+                }
+                if (Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy) * 1.1) {
+                  if (!wasOpen && dx > 0) return;
+                  swiping = true;
+                  rowEl.classList.add("is-swiping");
+                } else {
+                  return;
+                }
+              }
+
+              const now = Date.now();
+              const dt = now - prevTime;
+              if (dt > 0) {
+                vx = (moveEv.clientX - prevX) / dt;
+                prevX = moveEv.clientX;
+                prevTime = now;
+              }
+
+              currentOffset = Math.max(-actionsWidth, Math.min(0, baseOffset + dx));
+              contentEl.style.transform = `translateX(${currentOffset}px)`;
+            };
+
+            const onUp = () => {
+              const didSwipe = swiping;
+              cleanup();
+              if (didSwipe) {
+                rowEl.dataset.justSwiped = String(Date.now());
+                const totalDx = prevX - startX;
+                const avgVx = totalDx / Math.max(1, Date.now() - startTime);
+                const effVx = Math.abs(vx) > 0.15 ? vx : avgVx;
+                let shouldOpen = wasOpen;
+
+                if (effVx < -0.25 && totalDx < -14) {
+                  shouldOpen = true;
+                } else if (effVx > 0.25 && totalDx > 14) {
+                  shouldOpen = false;
+                } else if (!wasOpen) {
+                  shouldOpen = currentOffset <= -Math.min(44, actionsWidth * 0.35);
+                } else {
+                  shouldOpen = currentOffset < -actionsWidth * 0.65;
+                }
+
+                if (shouldOpen) this.openSwipeRow(rowEl, node.id, actionsWidth);
+                else this.closeSwipeRow(rowEl);
+              } else if (wasOpen) {
+                rowEl.dataset.justSwiped = String(Date.now());
+                this.closeSwipeRow(rowEl);
+              }
+            };
+
+            const onCancel = () => {
+              const didSwipe = swiping;
+              cleanup();
+              if (didSwipe) {
+                if (wasOpen) this.openSwipeRow(rowEl, node.id, actionsWidth);
+                else this.closeSwipeRow(rowEl);
+              }
+            };
+
+            window.addEventListener("pointermove", onMove);
+            window.addEventListener("pointerup", onUp);
+            window.addEventListener("pointercancel", onCancel);
+          });
         },
 
         /* ================= PRESS-AND-HOLD DRAG & DROP ================= */
@@ -2924,11 +3397,13 @@
           rowEl.addEventListener("pointerdown", (ev) => {
             if (ev.pointerType === "mouse" && ev.button !== 0) return;
             if (this.editingNodeId === node.id || rowEl.classList.contains("is-editing")) return;
-            if (ev.target.closest("button, .tdl-chk-group, input, .tdl-inline-edit-wrap")) return;
+            if (rowEl.classList.contains("is-swiped") || rowEl.classList.contains("is-swiping")) return;
+            if (ev.target.closest(".tdl-right-actions, button, .tdl-chk-group, input, .tdl-inline-edit-wrap")) return;
 
+            const swipeMode = this.isSwipeActionsMode();
             const startX = ev.clientX;
             const startY = ev.clientY;
-            const holdDelay = ev.pointerType === "mouse" ? 150 : 280;
+            const holdDelay = !swipeMode && ev.pointerType === "mouse" ? 150 : 280;
             let active = false;
             let timer = null;
             let scrollRaf = null;
@@ -2940,6 +3415,10 @@
 
             const startDrag = () => {
               if (active) return;
+              if (rowEl.classList.contains("is-swiping") || rowEl.classList.contains("is-swiped")) {
+                cleanup();
+                return;
+              }
               active = true;
               this.hideChkTooltip();
               document.body.classList.add("is-dragging-node");
@@ -3041,11 +3520,11 @@
               const dist = Math.hypot(lastClientX - startX, lastClientY - startY);
 
               if (!active) {
-                if (moveEv.pointerType !== "mouse" && dist > 10) {
+                if ((swipeMode || moveEv.pointerType !== "mouse") && dist > 10) {
                   cleanup();
                   return;
                 }
-                if (moveEv.pointerType === "mouse" && dist > 6) {
+                if (!swipeMode && moveEv.pointerType === "mouse" && dist > 6) {
                   clearTimeout(timer);
                   startDrag();
                   scrollRaf = requestAnimationFrame(autoScrollTick);
@@ -3455,13 +3934,18 @@
           }
           tbody.innerHTML = "";
           list.forEach((chk, idx) => {
+            const isSystemFolderChk = chk.id === FOLDER_DONE_ID;
             const tr = document.createElement("tr");
             tr.innerHTML = `
               <td><code>${escHtml(chk.id)}</code></td>
               <td><input type="color" class="chk-color-inp" value="${escHtml(chk.color)}" /></td>
               <td><input type="text" class="tdl-input" value="${escHtml(chk.name)}" style="width:100%;" /></td>
               <td style="text-align:center;"><input type="checkbox" class="chk-dim-toggle" ${chk.dimOnCheck ? "checked" : ""} title="Ẩn (làm mờ &amp; xuống cuối) khi ấn" /></td>
-              <td><button type="button" class="tdl-icon-btn tdl-trash-btn" title="Xóa checkbox"><i class="far fa-trash-alt"></i></button></td>
+              <td>${
+                isSystemFolderChk
+                  ? `<span class="tdl-icon-btn tdl-chk-locked" title="Checkbox hệ thống (Folder) không thể xóa"><i class="fas fa-lock"></i></span>`
+                  : `<button type="button" class="tdl-icon-btn tdl-trash-btn" title="Xóa checkbox"><i class="far fa-trash-alt"></i></button>`
+              }</td>
             `;
             tr.querySelector(".chk-color-inp").addEventListener("input", (e) => {
               chk.color = e.target.value;
@@ -3478,12 +3962,16 @@
               Store.save();
               this.renderAll();
             });
-            tr.querySelector(".tdl-trash-btn").addEventListener("click", () => {
-              Store.data.tdlCheckboxes.splice(idx, 1);
-              Store.save();
-              this.renderCheckboxManager();
-              this.renderAll();
-            });
+            const trashBtn = tr.querySelector(".tdl-trash-btn");
+            if (trashBtn) {
+              trashBtn.addEventListener("click", () => {
+                if (chk.id === FOLDER_DONE_ID) return;
+                Store.data.tdlCheckboxes.splice(idx, 1);
+                Store.save();
+                this.renderCheckboxManager();
+                this.renderAll();
+              });
+            }
             tbody.appendChild(tr);
           });
         },
@@ -3729,7 +4217,7 @@
             if (!parent) return;
 
             if (st.mode === "add-folder") {
-              parent.children.push({ id: genId("fld"), type: "folder", name: nameVal, link: linkVal, children: [] });
+              parent.children.push({ id: genId("fld"), type: "folder", name: nameVal, link: linkVal, checks: {}, children: [] });
             } else if (st.mode === "add-item") {
               parent.children.push({ id: genId("itm"), type: "item", name: nameVal, link: linkVal, checks: {} });
             } else if (st.mode === "edit-folder") {
@@ -3766,10 +4254,28 @@
                 this.cancelInlineEdit();
               } else if (this.closeTopmostModal()) {
                 e.preventDefault();
+              } else if (this.swipedNodeId) {
+                this.closeAllSwipedRows();
               } else {
                 this.closeModeDotPopup();
               }
             }
+          });
+
+          // Close any open swiped row when tapping outside of it
+          document.addEventListener("pointerdown", (ev) => {
+            if (!this.swipedNodeId) return;
+            const hitRow = ev.target && ev.target.closest(".tdl-row");
+            if (!hitRow || hitRow.dataset.nodeId !== this.swipedNodeId) {
+              this.closeAllSwipedRows();
+            }
+          }, true);
+
+          // Close any open swiped row when scrolling a list
+          document.querySelectorAll(".tdl-list").forEach((listEl) => {
+            listEl.addEventListener("scroll", () => {
+              if (this.swipedNodeId) this.closeAllSwipedRows();
+            }, { passive: true });
           });
 
           // Click outside inline editor -> auto-save without breaking the clicked button/row
@@ -4064,16 +4570,21 @@
 
       /* Expose pure helpers on window.__TDL_TEST__ for verification */
       window.__TDL_TEST__ = {
+        FOLDER_DONE_ID,
         ensureTdlPrefix,
         parseImportText,
         materializeImportNodes,
         convertISO8601ToTime,
         formatCrawledPlaylistText,
         ensureShape,
+        getFolderCheckbox,
+        getItemCheckboxes,
         hasSubfolders,
         findNodePath,
         findFolderById,
         isDescendantOrSelf,
+        switchNodeTypeInTree,
+        isNodeDimmed,
         getOrderedChildrenForRender,
         getLastCheckedColor,
         normalizeUrl,
