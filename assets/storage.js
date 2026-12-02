@@ -2,6 +2,8 @@
   const LOCAL_DATA_KEY = "yoyg_local_data_v1";
   const BACKEND_UID_KEY = "yoyg_backend_user_id";
   const LAST_USER_MODE_KEY = "yoyg_last_user_mode";
+  const UB_LAST_USER_KEY = "yoyg_ub_last_user_v1";
+  const UB_CACHE_PREFIX = "yoyg_ub_cache_v1:";
   const UB_STORAGE_PREFIX = "yoyg_";
   const VALID_MODES = ["local", "backend", "userbase"];
   const USERBASE_APP_ID = "3524161b-599a-4758-a7a5-b39b763cbb91";
@@ -247,6 +249,9 @@
     _ubInitialized: false,
     _ubDbOpen: false,
     _ubDbReady: false,
+    _ubSyncing: false,
+    _ubSyncPromise: null,
+    _dirtyWhileSyncing: false,
     _ubItems: new Map(),
     _ubWriteQueue: Promise.resolve(),
     _lastSavedUbRev: null,
@@ -314,6 +319,68 @@
       } catch (e) {}
     },
 
+    getUbCacheKey(username) {
+      const norm = String(username || "").trim().toLowerCase();
+      return norm ? `${UB_CACHE_PREFIX}${norm}` : null;
+    },
+
+    getLastUbUser() {
+      try {
+        const raw = localStorage.getItem(UB_LAST_USER_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        const norm = String((parsed && parsed.username) || "").trim().toLowerCase();
+        if (!norm) return null;
+        return {
+          username: norm,
+          displayName: String((parsed && parsed.displayName) || norm),
+        };
+      } catch (e) {
+        return null;
+      }
+    },
+
+    saveLastUbUser(user) {
+      if (!user || !user.username) return;
+      const norm = String(user.username).trim().toLowerCase();
+      const displayName = (user.profile && user.profile.displayName) || user.username;
+      try {
+        localStorage.setItem(UB_LAST_USER_KEY, JSON.stringify({ username: norm, displayName }));
+      } catch (e) {}
+    },
+
+    clearLastUbUser() {
+      try {
+        localStorage.removeItem(UB_LAST_USER_KEY);
+      } catch (e) {}
+    },
+
+    loadUbCache(username) {
+      const key = this.getUbCacheKey(username);
+      if (!key) return null;
+      try {
+        const raw = localStorage.getItem(key);
+        if (raw) return ensureShape(JSON.parse(raw));
+      } catch (e) {}
+      return null;
+    },
+
+    saveUbCache(username, dataObj) {
+      const key = this.getUbCacheKey(username);
+      if (!key) return;
+      try {
+        localStorage.setItem(key, JSON.stringify(dataObj || this.data));
+      } catch (e) {}
+    },
+
+    removeUbCache(username) {
+      const key = this.getUbCacheKey(username);
+      if (!key) return;
+      try {
+        localStorage.removeItem(key);
+      } catch (e) {}
+    },
+
     async findBackendBase() {
       for (const base of getApiBases()) {
         try {
@@ -377,6 +444,7 @@
         if (session && session.user) {
           this.ubUser = session.user;
           this.mode = "userbase";
+          this.saveLastUbUser(session.user);
           await this.openUserbaseDb(this.loadLocalData());
           this._notify("Đã đồng bộ Userbase");
           return true;
@@ -385,14 +453,67 @@
       this.ubUser = null;
       this._ubDbOpen = false;
       this._ubDbReady = false;
+      this._ubSyncing = false;
+      this._dirtyWhileSyncing = false;
       this._ubItems.clear();
       return false;
+    },
+
+    async _syncUserbaseInBackground(cachedUsernameLower) {
+      const expectedLower = String(cachedUsernameLower || "").trim().toLowerCase();
+      try {
+        const session = await this.ensureUserbaseInit();
+        if (this.mode !== "userbase") {
+          this._ubSyncing = false;
+          this._dirtyWhileSyncing = false;
+          return false;
+        }
+        if (session && session.user) {
+          const liveLower = String(session.user.username || "").trim().toLowerCase();
+          const sameUser = Boolean(expectedLower && liveLower === expectedLower);
+          const preserveLocal = Boolean(this._dirtyWhileSyncing && sameUser);
+          const beforeJson = JSON.stringify(this.data);
+
+          this.ubUser = session.user;
+          this.saveLastUbUser(session.user);
+          await this.openUserbaseDb(this.loadLocalData(), { preserveLocalData: preserveLocal });
+          if (this.mode !== "userbase") return false;
+
+          this._ubSyncing = false;
+          this._dirtyWhileSyncing = false;
+          this.saveLastUserMode("userbase");
+          this._notify("Đã đồng bộ Userbase");
+          if (!preserveLocal && JSON.stringify(this.data) !== beforeJson) {
+            this._notifyRemoteData();
+          }
+          return true;
+        }
+        // Session explicitly expired on server
+        this.clearLastUbUser();
+        this.ubUser = null;
+        this._ubDbOpen = false;
+        this._ubDbReady = false;
+        this._ubSyncing = false;
+        this._dirtyWhileSyncing = false;
+        this._ubItems.clear();
+        await this._initBackendOrLocal();
+        this._notifyRemoteData();
+        return false;
+      } catch (e) {
+        this._ubSyncing = false;
+        if (this.mode === "userbase") {
+          this._notify("Offline (dữ liệu cache)");
+        }
+        return false;
+      }
     },
 
     _initLocal() {
       this.apiBase = null;
       this.userId = null;
       this.mode = "local";
+      this._ubSyncing = false;
+      this._dirtyWhileSyncing = false;
       this.data = this.loadLocalData();
       this._notify("Static Web");
     },
@@ -407,6 +528,24 @@
       const lastMode = this.getLastUserMode();
 
       if (lastMode === "userbase") {
+        const cachedUser = this.getLastUbUser();
+        const cachedData = cachedUser ? this.loadUbCache(cachedUser.username) : null;
+        if (cachedUser && cachedData) {
+          this.mode = "userbase";
+          this.ubUser = {
+            username: cachedUser.username,
+            profile: { displayName: cachedUser.displayName || cachedUser.username },
+            _fromCache: true,
+          };
+          this.data = cachedData;
+          this._ubDbOpen = false;
+          this._ubDbReady = false;
+          this._ubSyncing = true;
+          this._dirtyWhileSyncing = false;
+          this._notify("Đang đồng bộ Userbase...");
+          this._ubSyncPromise = this._syncUserbaseInBackground(cachedUser.username);
+          return;
+        }
         this.mode = "userbase";
         this._notify("Đang kết nối Userbase...");
         const ok = await this._tryInitUserbase();
@@ -482,11 +621,30 @@
 
       // targetMode === "userbase"
       this.mode = "userbase";
+      const cachedUser = this.getLastUbUser();
+      const cachedData = cachedUser ? this.loadUbCache(cachedUser.username) : null;
+      if (cachedUser && cachedData) {
+        this.ubUser = {
+          username: cachedUser.username,
+          profile: { displayName: cachedUser.displayName || cachedUser.username },
+          _fromCache: true,
+        };
+        this.data = cachedData;
+        this._ubDbOpen = false;
+        this._ubDbReady = false;
+        this._ubSyncing = true;
+        this._dirtyWhileSyncing = false;
+        this._notify("Đang đồng bộ Userbase...");
+        this._ubSyncPromise = this._syncUserbaseInBackground(cachedUser.username);
+        return;
+      }
+
       this._notify("Đang kiểm tra...");
       try {
         const session = await this.ensureUserbaseInit();
         if (session && session.user) {
           this.ubUser = session.user;
+          this.saveLastUbUser(session.user);
           await this.openUserbaseDb(this.loadLocalData());
           this.saveLastUserMode("userbase");
           this._notify("Đã đồng bộ Userbase");
@@ -548,7 +706,7 @@
       }
     },
 
-    async openUserbaseDb(seedData) {
+    async openUserbaseDb(seedData, opts) {
       this._ubDbOpen = false;
       this._ubDbReady = false;
       this._ubItems = new Map();
@@ -568,6 +726,9 @@
             const assembled = this._assembleFromUbItems(nextMap);
             if (assembled) {
               this.data = assembled;
+              if (this.ubUser && this.ubUser.username) {
+                this.saveUbCache(this.ubUser.username, this.data);
+              }
               this._notify("Đồng bộ Userbase");
               this._notifyRemoteData();
             }
@@ -578,12 +739,27 @@
       this._ubDbOpen = true;
       this._ubDbReady = true;
 
+      if (opts && opts.preserveLocalData) {
+        this.data = ensureShape(this.data);
+        await this._pushToUserbase();
+        if (this.ubUser && this.ubUser.username) {
+          this.saveUbCache(this.ubUser.username, this.data);
+        }
+        return;
+      }
+
       const existing = this._assembleFromUbItems(this._ubItems);
       if (existing) {
         this.data = existing;
+        if (this.ubUser && this.ubUser.username) {
+          this.saveUbCache(this.ubUser.username, this.data);
+        }
       } else if (this._ubItems.size === 0) {
         this.data = ensureShape(seedData || defaultData());
         await this._pushToUserbase();
+        if (this.ubUser && this.ubUser.username) {
+          this.saveUbCache(this.ubUser.username, this.data);
+        }
       }
     },
 
@@ -686,6 +862,9 @@
         });
         this.ubUser = user;
         this.mode = "userbase";
+        this._ubSyncing = false;
+        this._dirtyWhileSyncing = false;
+        this.saveLastUbUser(user);
         await this.openUserbaseDb(this.data);
         this.saveLastUserMode("userbase");
         this._notify("Đã đăng ký Userbase");
@@ -721,6 +900,9 @@
         });
         this.ubUser = user;
         this.mode = "userbase";
+        this._ubSyncing = false;
+        this._dirtyWhileSyncing = false;
+        this.saveLastUbUser(user);
         await this.openUserbaseDb(this.loadLocalData());
         this.saveLastUserMode("userbase");
         this._notify("Đã đăng nhập Userbase");
@@ -735,11 +917,15 @@
       if (!USER_ID_RE.test(clean)) {
         throw new Error("Chỉ dùng a-z, A-Z, 0-9, -, _, không khoảng trắng, dài 6-16 ký tự.");
       }
+      if (this._ubSyncing && this._ubSyncPromise) {
+        await this._ubSyncPromise;
+      }
       if (!this.ubUser) {
         throw new Error("Bạn chưa đăng nhập Userbase.");
       }
+      const oldLower = String(this.ubUser.username || "").trim().toLowerCase();
       const nextProfile = Object.assign({}, this.ubUser.profile || {}, { displayName: clean });
-      const sameLower = clean.toLowerCase() === String(this.ubUser.username || "").toLowerCase();
+      const sameLower = clean.toLowerCase() === oldLower;
       try {
         if (sameLower) {
           await window.userbase.updateUser({ profile: nextProfile });
@@ -750,6 +936,11 @@
           username: clean.toLowerCase(),
           profile: nextProfile,
         });
+        this.saveLastUbUser(this.ubUser);
+        this.saveUbCache(this.ubUser.username, this.data);
+        if (oldLower && !sameLower) {
+          this.removeUbCache(oldLower);
+        }
         this._notify("Đã đổi tên User");
         return clean;
       } catch (err) {
@@ -758,6 +949,9 @@
     },
 
     async logoutUserbase() {
+      if (this._ubSyncing && this._ubSyncPromise) {
+        await this._ubSyncPromise;
+      }
       await this.flushPendingSave();
       try {
         await window.userbase.signOut();
@@ -769,8 +963,11 @@
       this.ubUser = null;
       this._ubDbOpen = false;
       this._ubDbReady = false;
+      this._ubSyncing = false;
+      this._dirtyWhileSyncing = false;
       this._ubItems = new Map();
       this._lastSavedUbRev = null;
+      this.clearLastUbUser();
       this.data = this.loadLocalData();
       this.clearLastUserMode();
       this._notify("Đã đăng xuất");
@@ -889,8 +1086,20 @@
       }
 
       if (this.mode === "userbase") {
-        if (!this.ubUser || !this._ubDbOpen) {
+        if (!this.ubUser) {
           this._notify("Chưa đăng nhập");
+          return;
+        }
+        if (this.ubUser.username) {
+          this.saveUbCache(this.ubUser.username, this.data);
+        }
+        if (!this._ubDbOpen) {
+          if (this._ubSyncing) {
+            this._dirtyWhileSyncing = true;
+            this._notify("Đã lưu cache (đang đồng bộ...)");
+          } else {
+            this._notify("Đã lưu cache (Offline)");
+          }
           return;
         }
         this._notify("Đang lưu...");
@@ -951,6 +1160,9 @@
     isValidPassword,
     USERBASE_APP_ID,
     LAST_USER_MODE_KEY,
+    UB_LAST_USER_KEY,
+    UB_CACHE_PREFIX,
+    LOCAL_DATA_KEY,
     clone,
   };
 

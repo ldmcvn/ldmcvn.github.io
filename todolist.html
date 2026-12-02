@@ -159,6 +159,59 @@
       color: var(--red);
     }
 
+    /* COMPACT HIDE-COMPLETED SWITCH (BORDERLESS) */
+    .tdl-switch-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 4px 2px;
+      user-select: none;
+      -webkit-user-select: none;
+      flex-shrink: 0;
+    }
+    .tdl-switch-input {
+      position: absolute;
+      opacity: 0;
+      width: 1px;
+      height: 1px;
+      margin: 0;
+      pointer-events: none;
+    }
+    .tdl-switch-track {
+      width: 34px;
+      height: 18px;
+      border-radius: 999px;
+      background: var(--surface-3);
+      position: relative;
+      display: inline-block;
+      transition: background 0.16s ease;
+    }
+    .tdl-switch-wrap:hover .tdl-switch-track {
+      filter: brightness(1.08);
+    }
+    .tdl-switch-thumb {
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--text-muted);
+      transition: transform 0.16s ease, background 0.16s ease;
+    }
+    .tdl-switch-input:checked + .tdl-switch-track {
+      background: var(--accent);
+    }
+    .tdl-switch-input:checked + .tdl-switch-track .tdl-switch-thumb {
+      transform: translateX(16px);
+      background: #ffffff;
+    }
+    .tdl-switch-input:focus-visible + .tdl-switch-track {
+      box-shadow: 0 0 0 2px var(--accent-soft);
+    }
+
     .tdl-icon-btn {
       background: transparent;
       border: none;
@@ -457,6 +510,9 @@
     }
 
     /* PC MODE: HIDE ROW ACTIONS BY DEFAULT, REVEAL ON HOVER OR INLINE EDIT */
+    body:not(.tdl-swipe-actions) .tdl-left-drag-actions {
+      display: none;
+    }
     body:not(.tdl-swipe-actions) .tdl-row-content {
       display: contents;
     }
@@ -977,6 +1033,43 @@
     body.tdl-swipe-actions .tdl-row.is-swiping .tdl-row-content {
       transition: none;
     }
+    body.tdl-swipe-actions .tdl-left-drag-actions {
+      position: absolute;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      z-index: 1;
+      display: inline-flex;
+      align-items: stretch;
+      gap: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    body.tdl-swipe-actions .tdl-row.is-swiping-right .tdl-left-drag-actions,
+    body.tdl-swipe-actions .tdl-row.is-swiped-right .tdl-left-drag-actions {
+      visibility: visible;
+      pointer-events: auto;
+    }
+    body.tdl-swipe-actions .tdl-left-drag-actions .tdl-drag-handle-btn {
+      width: 44px;
+      height: 100%;
+      border-radius: 0;
+      padding: 0;
+      font-size: 14px;
+      background: var(--surface-3);
+      color: var(--text);
+      opacity: 1;
+      touch-action: none;
+      cursor: grab;
+    }
+    body.tdl-swipe-actions .tdl-left-drag-actions .tdl-drag-handle-btn:active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      cursor: grabbing;
+    }
+    body.tdl-swipe-actions .tdl-row.is-editing .tdl-left-drag-actions {
+      display: none;
+    }
     body.tdl-swipe-actions .tdl-right-actions {
       position: absolute;
       top: 0;
@@ -989,7 +1082,7 @@
       visibility: hidden;
       pointer-events: none;
     }
-    body.tdl-swipe-actions .tdl-row.is-swiping .tdl-right-actions,
+    body.tdl-swipe-actions .tdl-row.is-swiping-left .tdl-right-actions,
     body.tdl-swipe-actions .tdl-row.is-swiped .tdl-right-actions {
       visibility: visible;
       pointer-events: auto;
@@ -1088,6 +1181,12 @@
           <i class="fas fa-tasks"></i>
           <span>Checkbox</span>
         </button>
+
+        <!-- Hide Completed / Dimmed Nodes Switch -->
+        <label class="tdl-switch-wrap" id="wrap-hide-completed" aria-label="Ẩn mục đã hoàn thành">
+          <input type="checkbox" class="tdl-switch-input" id="toggle-hide-completed" role="switch" aria-label="Ẩn mục đã hoàn thành" />
+          <span class="tdl-switch-track"><span class="tdl-switch-thumb"></span></span>
+        </label>
 
         <!-- Theme Toggle Button -->
         <button type="button" class="tdl-btn" id="btn-toggle-theme" title="Đổi theme Sáng / Tối" aria-label="Đổi theme">
@@ -1423,6 +1522,8 @@
       const LOCAL_DATA_KEY = "tdl_local_data_v1";
       const BACKEND_UID_KEY = "tdl_backend_user_id";
       const LAST_USER_MODE_KEY = "tdl_last_user_mode";
+      const UB_LAST_USER_KEY = "tdl_ub_last_user_v1";
+      const UB_CACHE_PREFIX = "tdl_ub_cache_v1:";
       const UB_STORAGE_PREFIX = "tdl_";
       const VALID_MODES = ["local", "backend", "userbase"];
       const SPLIT_STORAGE_KEY = "tdl_split_v1";
@@ -1643,6 +1744,7 @@
       function defaultData() {
         return {
           tdlTheme: "dark",
+          tdlHideDimmed: false,
           tdlCheckboxes: [
             { id: "chk_done", name: "Done", color: "#3fb950", dimOnCheck: true },
             defaultFolderDoneCheckbox(),
@@ -1700,6 +1802,7 @@
         const src = raw && typeof raw === "object" && !Array.isArray(raw) ? clone(raw) : {};
         const out = Object.assign({}, src);
         out.tdlTheme = out.tdlTheme === "light" ? "light" : "dark";
+        out.tdlHideDimmed = Boolean(out.tdlHideDimmed);
         if (!Array.isArray(out.tdlCheckboxes)) {
           out.tdlCheckboxes = defaultData().tdlCheckboxes;
         } else {
@@ -1750,6 +1853,100 @@
         return node.type === "folder" ? node : null;
       }
 
+      function toUrlSlug(text, maxLen) {
+        const limit = typeof maxLen === "number" && maxLen > 0 ? maxLen : 18;
+        let s = String(text || "")
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "")
+          .replace(/[đĐ]/g, "d")
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, "-")
+          .replace(/^-+|-+$/g, "");
+        if (s.length > limit) {
+          s = s.slice(0, limit).replace(/-+$/g, "");
+        }
+        return s;
+      }
+
+      function encodeFolderPathParam(folder) {
+        if (!folder || folder.type !== "folder" || !folder.id || folder.id === "root") return "";
+        const rawId = String(folder.id);
+        const shortId = rawId.startsWith("fld_") && rawId.length > 4 ? rawId.slice(4) : rawId;
+        const safeId = /^[a-zA-Z0-9_-]+$/.test(shortId) ? shortId : encodeURIComponent(shortId);
+        const slug = toUrlSlug(folder.name, 18);
+        return slug ? `${slug}~${safeId}` : safeId;
+      }
+
+      function parseFolderPathParam(rawParam) {
+        const raw = String(rawParam || "").trim();
+        if (!raw) return null;
+        const tildeIdx = raw.lastIndexOf("~");
+        if (tildeIdx !== -1) {
+          const slug = toUrlSlug(raw.slice(0, tildeIdx), 64);
+          let idPart = raw.slice(tildeIdx + 1).trim();
+          try { idPart = decodeURIComponent(idPart); } catch (_) {}
+          return { slug, idPart, raw };
+        }
+        let decoded = raw;
+        try { decoded = decodeURIComponent(raw); } catch (_) {}
+        return { slug: toUrlSlug(decoded, 64), idPart: decoded, raw: decoded };
+      }
+
+      function resolveFolderFromPathParam(rawParam, root) {
+        const parsed = parseFolderPathParam(rawParam);
+        if (!parsed || !root) return null;
+
+        if (parsed.idPart) {
+          const direct = findFolderById(parsed.idPart, root);
+          if (direct && direct.id !== "root") return direct;
+          if (!parsed.idPart.startsWith("fld_")) {
+            const prefixed = findFolderById("fld_" + parsed.idPart, root);
+            if (prefixed && prefixed.id !== "root") return prefixed;
+          }
+        }
+
+        if (parsed.slug) {
+          const queue = Array.isArray(root.children) ? root.children.slice() : [];
+          while (queue.length > 0) {
+            const node = queue.shift();
+            if (!node || node.type !== "folder") continue;
+            if (toUrlSlug(node.name, 18) === parsed.slug || toUrlSlug(node.name, 64) === parsed.slug) {
+              return node;
+            }
+            if (Array.isArray(node.children)) {
+              for (const ch of node.children) {
+                if (ch && ch.type === "folder") queue.push(ch);
+              }
+            }
+          }
+        }
+
+        return null;
+      }
+
+      function readPathParamFromSearch(searchStr) {
+        try {
+          const params = new URLSearchParams(searchStr || "");
+          const val = params.get("path");
+          return val ? val.trim() : "";
+        } catch (_) {
+          return "";
+        }
+      }
+
+      function buildUrlWithPathParam(href, pathParam) {
+        const url = new URL(href);
+        url.searchParams.delete("path");
+        const otherQs = url.searchParams.toString();
+        let nextSearch = "";
+        if (pathParam) {
+          nextSearch = otherQs ? `?${otherQs}&path=${pathParam}` : `?path=${pathParam}`;
+        } else if (otherQs) {
+          nextSearch = `?${otherQs}`;
+        }
+        return `${url.pathname}${nextSearch}${url.hash}`;
+      }
+
       function isDescendantOrSelf(candidateFolderId, ancestorFolderId, root) {
         if (candidateFolderId === ancestorFolderId) return true;
         const path = findNodePath(candidateFolderId, root);
@@ -1793,7 +1990,7 @@
         return isNodeDimmed(node, dimIds);
       }
 
-      function getOrderedChildrenForRender(folder, checkboxes) {
+      function getOrderedChildrenForRender(folder, checkboxes, hideDimmed) {
         const dimIds = new Set((checkboxes || []).filter((c) => c.dimOnCheck).map((c) => c.id));
         const list = Array.isArray(folder?.children) ? folder.children : [];
         if (dimIds.size === 0) return list.slice();
@@ -1803,6 +2000,7 @@
           if (isNodeDimmed(node, dimIds)) dimmed.push(node);
           else normal.push(node);
         }
+        if (hideDimmed) return normal;
         return normal.concat(dimmed);
       }
 
@@ -1923,6 +2121,9 @@
         ubUser: null,
         _ubDbOpen: false,
         _ubDbReady: false,
+        _ubSyncing: false,
+        _ubSyncPromise: null,
+        _dirtyWhileSyncing: false,
         _ubItems: new Map(),
         _ubWriteQueue: Promise.resolve(),
         _lastSavedUbRev: null,
@@ -1979,6 +2180,68 @@
           } catch (_) {}
         },
 
+        getUbCacheKey(username) {
+          const norm = String(username || "").trim().toLowerCase();
+          return norm ? `${UB_CACHE_PREFIX}${norm}` : null;
+        },
+
+        getLastUbUser() {
+          try {
+            const raw = localStorage.getItem(UB_LAST_USER_KEY);
+            if (!raw) return null;
+            const parsed = JSON.parse(raw);
+            const norm = String((parsed && parsed.username) || "").trim().toLowerCase();
+            if (!norm) return null;
+            return {
+              username: norm,
+              displayName: String((parsed && parsed.displayName) || norm),
+            };
+          } catch (_) {
+            return null;
+          }
+        },
+
+        saveLastUbUser(user) {
+          if (!user || !user.username) return;
+          const norm = String(user.username).trim().toLowerCase();
+          const displayName = (user.profile && user.profile.displayName) || user.username;
+          try {
+            localStorage.setItem(UB_LAST_USER_KEY, JSON.stringify({ username: norm, displayName }));
+          } catch (_) {}
+        },
+
+        clearLastUbUser() {
+          try {
+            localStorage.removeItem(UB_LAST_USER_KEY);
+          } catch (_) {}
+        },
+
+        loadUbCache(username) {
+          const key = this.getUbCacheKey(username);
+          if (!key) return null;
+          try {
+            const raw = localStorage.getItem(key);
+            if (raw) return ensureShape(JSON.parse(raw));
+          } catch (_) {}
+          return null;
+        },
+
+        saveUbCache(username, dataObj) {
+          const key = this.getUbCacheKey(username);
+          if (!key) return;
+          try {
+            localStorage.setItem(key, JSON.stringify(dataObj || this.data));
+          } catch (_) {}
+        },
+
+        removeUbCache(username) {
+          const key = this.getUbCacheKey(username);
+          if (!key) return;
+          try {
+            localStorage.removeItem(key);
+          } catch (_) {}
+        },
+
         async findBackendBase() {
           for (const base of getApiBases()) {
             try {
@@ -2030,6 +2293,7 @@
             if (session && session.user) {
               this.ubUser = session.user;
               this.mode = "userbase";
+              this.saveLastUbUser(session.user);
               await this.openUserbaseDb(this.loadLocalData());
               this._notify("Đã đồng bộ Userbase");
               return true;
@@ -2038,14 +2302,66 @@
           this.ubUser = null;
           this._ubDbOpen = false;
           this._ubDbReady = false;
+          this._ubSyncing = false;
+          this._dirtyWhileSyncing = false;
           this._ubItems.clear();
           return false;
+        },
+
+        async _syncUserbaseInBackground(cachedUsernameLower) {
+          const expectedLower = String(cachedUsernameLower || "").trim().toLowerCase();
+          try {
+            const session = await this.ensureUserbaseInit();
+            if (this.mode !== "userbase") {
+              this._ubSyncing = false;
+              this._dirtyWhileSyncing = false;
+              return false;
+            }
+            if (session && session.user) {
+              const liveLower = String(session.user.username || "").trim().toLowerCase();
+              const sameUser = Boolean(expectedLower && liveLower === expectedLower);
+              const preserveLocal = Boolean(this._dirtyWhileSyncing && sameUser);
+              const beforeJson = JSON.stringify(this.data);
+
+              this.ubUser = session.user;
+              this.saveLastUbUser(session.user);
+              await this.openUserbaseDb(this.loadLocalData(), { preserveLocalData: preserveLocal });
+              if (this.mode !== "userbase") return false;
+
+              this._ubSyncing = false;
+              this._dirtyWhileSyncing = false;
+              this.saveLastUserMode("userbase");
+              this._notify("Đã đồng bộ Userbase");
+              if (!preserveLocal && JSON.stringify(this.data) !== beforeJson) {
+                this._notifyRemoteData();
+              }
+              return true;
+            }
+            this.clearLastUbUser();
+            this.ubUser = null;
+            this._ubDbOpen = false;
+            this._ubDbReady = false;
+            this._ubSyncing = false;
+            this._dirtyWhileSyncing = false;
+            this._ubItems.clear();
+            await this._initBackendOrLocal();
+            this._notifyRemoteData();
+            return false;
+          } catch (_) {
+            this._ubSyncing = false;
+            if (this.mode === "userbase") {
+              this._notify("Offline (dữ liệu cache)");
+            }
+            return false;
+          }
         },
 
         _initLocal() {
           this.apiBase = null;
           this.userId = null;
           this.mode = "local";
+          this._ubSyncing = false;
+          this._dirtyWhileSyncing = false;
           this.data = this.loadLocalData();
           this._notify("Static Web");
         },
@@ -2060,6 +2376,24 @@
           const lastMode = this.getLastUserMode();
 
           if (lastMode === "userbase") {
+            const cachedUser = this.getLastUbUser();
+            const cachedData = cachedUser ? this.loadUbCache(cachedUser.username) : null;
+            if (cachedUser && cachedData) {
+              this.mode = "userbase";
+              this.ubUser = {
+                username: cachedUser.username,
+                profile: { displayName: cachedUser.displayName || cachedUser.username },
+                _fromCache: true,
+              };
+              this.data = cachedData;
+              this._ubDbOpen = false;
+              this._ubDbReady = false;
+              this._ubSyncing = true;
+              this._dirtyWhileSyncing = false;
+              this._notify("Đang đồng bộ Userbase...");
+              this._ubSyncPromise = this._syncUserbaseInBackground(cachedUser.username);
+              return;
+            }
             this.mode = "userbase";
             this._notify("Đang kết nối Userbase...");
             const ok = await this._tryInitUserbase();
@@ -2131,11 +2465,30 @@
           }
 
           this.mode = "userbase";
+          const cachedUser = this.getLastUbUser();
+          const cachedData = cachedUser ? this.loadUbCache(cachedUser.username) : null;
+          if (cachedUser && cachedData) {
+            this.ubUser = {
+              username: cachedUser.username,
+              profile: { displayName: cachedUser.displayName || cachedUser.username },
+              _fromCache: true,
+            };
+            this.data = cachedData;
+            this._ubDbOpen = false;
+            this._ubDbReady = false;
+            this._ubSyncing = true;
+            this._dirtyWhileSyncing = false;
+            this._notify("Đang đồng bộ Userbase...");
+            this._ubSyncPromise = this._syncUserbaseInBackground(cachedUser.username);
+            return;
+          }
+
           this._notify("Đang kiểm tra...");
           try {
             const session = await this.ensureUserbaseInit();
             if (session && session.user) {
               this.ubUser = session.user;
+              this.saveLastUbUser(session.user);
               await this.openUserbaseDb(this.loadLocalData());
               this.saveLastUserMode("userbase");
               this._notify("Đã đồng bộ Userbase");
@@ -2187,7 +2540,7 @@
           }
         },
 
-        async openUserbaseDb(seedData) {
+        async openUserbaseDb(seedData, opts) {
           this._ubDbOpen = false;
           this._ubDbReady = false;
           this._ubItems = new Map();
@@ -2204,6 +2557,9 @@
                 const assembled = this._assembleFromUbItems(nextMap);
                 if (assembled) {
                   this.data = assembled;
+                  if (this.ubUser && this.ubUser.username) {
+                    this.saveUbCache(this.ubUser.username, this.data);
+                  }
                   this._notify("Đồng bộ Userbase");
                   this._notifyRemoteData();
                 }
@@ -2213,12 +2569,28 @@
 
           this._ubDbOpen = true;
           this._ubDbReady = true;
+
+          if (opts && opts.preserveLocalData) {
+            this.data = ensureShape(this.data);
+            await this._pushToUserbase();
+            if (this.ubUser && this.ubUser.username) {
+              this.saveUbCache(this.ubUser.username, this.data);
+            }
+            return;
+          }
+
           const existing = this._assembleFromUbItems(this._ubItems);
           if (existing) {
             this.data = existing;
+            if (this.ubUser && this.ubUser.username) {
+              this.saveUbCache(this.ubUser.username, this.data);
+            }
           } else if (this._ubItems.size === 0) {
             this.data = ensureShape(seedData || defaultData());
             await this._pushToUserbase();
+            if (this.ubUser && this.ubUser.username) {
+              this.saveUbCache(this.ubUser.username, this.data);
+            }
           }
         },
 
@@ -2293,6 +2665,9 @@
             });
             this.ubUser = user;
             this.mode = "userbase";
+            this._ubSyncing = false;
+            this._dirtyWhileSyncing = false;
+            this.saveLastUbUser(user);
             await this.openUserbaseDb(this.data);
             this.saveLastUserMode("userbase");
             this._notify("Đã đăng ký Userbase");
@@ -2322,6 +2697,9 @@
             });
             this.ubUser = user;
             this.mode = "userbase";
+            this._ubSyncing = false;
+            this._dirtyWhileSyncing = false;
+            this.saveLastUbUser(user);
             await this.openUserbaseDb(this.loadLocalData());
             this.saveLastUserMode("userbase");
             this._notify("Đã đăng nhập Userbase");
@@ -2336,13 +2714,22 @@
           if (!USER_ID_RE.test(clean)) {
             throw new Error("Tên sau khi gắn TDL_ phải dài 6-16 ký tự (a-z, A-Z, 0-9, -, _).");
           }
+          if (this._ubSyncing && this._ubSyncPromise) {
+            await this._ubSyncPromise;
+          }
           if (!this.ubUser) throw new Error("Bạn chưa đăng nhập Userbase.");
+          const oldLower = String(this.ubUser.username || "").trim().toLowerCase();
           const nextProfile = Object.assign({}, this.ubUser.profile || {}, { displayName: clean });
-          const sameLower = clean.toLowerCase() === String(this.ubUser.username || "").toLowerCase();
+          const sameLower = clean.toLowerCase() === oldLower;
           try {
             if (sameLower) await window.userbase.updateUser({ profile: nextProfile });
             else await window.userbase.updateUser({ username: clean, profile: nextProfile });
             this.ubUser = Object.assign({}, this.ubUser, { username: clean.toLowerCase(), profile: nextProfile });
+            this.saveLastUbUser(this.ubUser);
+            this.saveUbCache(this.ubUser.username, this.data);
+            if (oldLower && !sameLower) {
+              this.removeUbCache(oldLower);
+            }
             this._notify("Đã đổi tên User");
             return clean;
           } catch (err) {
@@ -2351,6 +2738,9 @@
         },
 
         async logoutUserbase() {
+          if (this._ubSyncing && this._ubSyncPromise) {
+            await this._ubSyncPromise;
+          }
           await this.flushPendingSave();
           try {
             await window.userbase.signOut();
@@ -2360,8 +2750,11 @@
           this.ubUser = null;
           this._ubDbOpen = false;
           this._ubDbReady = false;
+          this._ubSyncing = false;
+          this._dirtyWhileSyncing = false;
           this._ubItems = new Map();
           this._lastSavedUbRev = null;
+          this.clearLastUbUser();
           this.data = this.loadLocalData();
           this.clearLastUserMode();
           this._notify("Đã đăng xuất");
@@ -2495,8 +2888,20 @@
             return;
           }
           if (this.mode === "userbase") {
-            if (!this.ubUser || !this._ubDbOpen) {
+            if (!this.ubUser) {
               this._notify("Chưa đăng nhập");
+              return;
+            }
+            if (this.ubUser.username) {
+              this.saveUbCache(this.ubUser.username, this.data);
+            }
+            if (!this._ubDbOpen) {
+              if (this._ubSyncing) {
+                this._dirtyWhileSyncing = true;
+                this._notify("Đã lưu cache (đang đồng bộ...)");
+              } else {
+                this._notify("Đã lưu cache (Offline)");
+              }
               return;
             }
             this._notify("Đang lưu...");
@@ -2534,6 +2939,9 @@
         },
 
         LAST_USER_MODE_KEY,
+        UB_LAST_USER_KEY,
+        UB_CACHE_PREFIX,
+        LOCAL_DATA_KEY,
       };
 
       /* ================= APP CONTROLLER ================= */
@@ -2543,6 +2951,7 @@
         mobilePane: 1,
         _historyDepth: 0,
         _suppressNextPop: false,
+        _urlSyncEnabled: false,
         _wasMobilePortrait: null,
         _wasSwipeMode: null,
         _lastStorageStatus: "",
@@ -2552,6 +2961,7 @@
         nodeFormState: null,
         editingNodeId: null,
         swipedNodeId: null,
+        swipedSide: null,
         _inlineEditDraft: null,
         _inlineOutsidePointerDown: false,
         dragState: null,
@@ -2583,22 +2993,85 @@
           Store.save();
         },
 
-        pushMobileHistory(tag) {
-          if (!this.isMobilePortrait()) return;
+        getActiveUrlFolderId() {
+          if (this.isMobilePortrait()) {
+            if (this.mobilePane === 3 && this.pane3FolderId) return this.pane3FolderId;
+            if (this.mobilePane === 2 && this.pane2FolderId) return this.pane2FolderId;
+            return null;
+          }
+          return this.pane2FolderId || null;
+        },
+
+        getUrlForCurrentFolder() {
+          const activeId = this.getActiveUrlFolderId();
+          const folder = activeId ? findFolderById(activeId, Store.data.tdlRoot) : null;
+          const pathParam = folder ? encodeFolderPathParam(folder) : "";
           try {
-            window.history.pushState({ tdlMobile: tag }, "");
-            this._historyDepth += 1;
+            return buildUrlWithPathParam(window.location.href, pathParam);
+          } catch (_) {
+            return null;
+          }
+        },
+
+        syncUrlWithCurrentFolder() {
+          if (!this._urlSyncEnabled) return;
+          const nextUrl = this.getUrlForCurrentFolder();
+          if (!nextUrl) return;
+          try {
+            const curUrl = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+            if (curUrl !== nextUrl) {
+              window.history.replaceState(window.history.state, "", nextUrl);
+            }
           } catch (_) {}
         },
 
+        restoreFolderFromUrlParam(rawParam) {
+          const folder = resolveFolderFromPathParam(rawParam, Store.data.tdlRoot);
+          if (!folder) return false;
+          const path = findNodePath(folder.id, Store.data.tdlRoot) || [];
+          const parent = path.length >= 2 ? path[path.length - 2] : Store.data.tdlRoot;
+          if (this.isMobilePortrait()) {
+            if (!hasSubfolders(folder) && parent && parent.id !== "root") {
+              this.pane2FolderId = parent.id;
+              this.pane3FolderId = folder.id;
+              this.setMobilePane(3);
+            } else {
+              this.pane2FolderId = folder.id;
+              this.pane3FolderId = null;
+              this.setMobilePane(2);
+            }
+          } else {
+            this.pane2FolderId = folder.id;
+            this.pane3FolderId = null;
+          }
+          return true;
+        },
+
+        pushMobileHistory(tag) {
+          if (!this.isMobilePortrait()) return;
+          const nextUrl = this._urlSyncEnabled ? this.getUrlForCurrentFolder() : null;
+          try {
+            if (nextUrl) window.history.pushState({ tdlMobile: tag }, "", nextUrl);
+            else window.history.pushState({ tdlMobile: tag }, "");
+            this._historyDepth += 1;
+          } catch (_) {
+            try {
+              window.history.pushState({ tdlMobile: tag }, "");
+              this._historyDepth += 1;
+            } catch (__) {}
+          }
+        },
+
         popMobileHistorySilently() {
-          if (this._historyDepth <= 0) return;
+          if (this._historyDepth <= 0) return false;
           this._suppressNextPop = true;
           this._historyDepth -= 1;
           try {
             window.history.back();
+            return true;
           } catch (_) {
             this._suppressNextPop = false;
+            return false;
           }
         },
 
@@ -2643,30 +3116,42 @@
             this.pane3FolderId = null;
             this.setMobilePane(1);
           }
+          let poppedHistory = false;
           if (!(opts && opts.fromPopState) && this.isMobilePortrait()) {
-            this.popMobileHistorySilently();
+            poppedHistory = this.popMobileHistorySilently();
           }
-          this.renderAll();
+          this.renderAll({ skipUrlSync: poppedHistory });
         },
 
         stepBackFromPane3(opts) {
           this.pane3FolderId = null;
           this.setMobilePane(2);
+          let poppedHistory = false;
           if (!(opts && opts.fromPopState) && this.isMobilePortrait()) {
-            this.popMobileHistorySilently();
+            poppedHistory = this.popMobileHistorySilently();
           }
-          this.renderAll();
+          this.renderAll({ skipUrlSync: poppedHistory });
         },
 
         validateSelectionIntegrity() {
           const root = Store.data.tdlRoot;
-          if (this.pane2FolderId && !findFolderById(this.pane2FolderId, root)) {
+          const hideDimmed = Boolean(Store.data.tdlHideDimmed);
+          const dimIds = hideDimmed
+            ? new Set((Store.data.tdlCheckboxes || []).filter((c) => c.dimOnCheck).map((c) => c.id))
+            : null;
+          const isFolderHidden = (folderId) => {
+            if (!hideDimmed || !dimIds || dimIds.size === 0) return false;
+            const path = findNodePath(folderId, root);
+            if (!path) return true;
+            return path.some((n) => n.id !== "root" && isNodeDimmed(n, dimIds));
+          };
+          if (this.pane2FolderId && (!findFolderById(this.pane2FolderId, root) || isFolderHidden(this.pane2FolderId))) {
             this.pane2FolderId = null;
             this.pane3FolderId = null;
           }
           if (this.pane3FolderId) {
             const p3 = findFolderById(this.pane3FolderId, root);
-            if (!p3) {
+            if (!p3 || isFolderHidden(this.pane3FolderId)) {
               this.pane3FolderId = null;
             } else if (hasSubfolders(p3)) {
               // If a subfolder was added/dropped into the right-pane leaf folder, promote it to middle pane
@@ -2722,8 +3207,8 @@
         },
 
         /* ================= TOOLTIP (PC CHECKBOX HOVER) ================= */
-        showChkTooltip(targetEl, label) {
-          if (this.isMobilePortrait()) return;
+        showChkTooltip(targetEl, label, opts) {
+          if (this.isMobilePortrait() && !(opts && opts.force)) return;
           const tip = document.getElementById("tdl-chk-tooltip");
           if (!tip) return;
           tip.textContent = label || "";
@@ -2743,14 +3228,26 @@
           if (tip) tip.style.display = "none";
         },
 
+        syncHideDimmedToggle() {
+          const input = document.getElementById("toggle-hide-completed");
+          if (input) {
+            input.checked = Boolean(Store.data.tdlHideDimmed);
+          }
+        },
+
         /* ================= RENDERING ================= */
-        renderAll() {
+        renderAll(opts) {
           this.swipedNodeId = null;
+          this.swipedSide = null;
           this.validateSelectionIntegrity();
           this.applyTheme(Store.data.tdlTheme);
+          this.syncHideDimmedToggle();
           this.renderPane1();
           this.renderPane2();
           this.renderPane3();
+          if (!(opts && opts.skipUrlSync)) {
+            this.syncUrlWithCurrentFolder();
+          }
           const imexModal = document.getElementById("modal-imex");
           if (imexModal && imexModal.style.display === "flex") {
             document.getElementById("imex-json-code").textContent = Store.exportJson();
@@ -2819,13 +3316,17 @@
 
         renderFolderList(listEl, parentFolder, paneIndex, activeChildId) {
           listEl.innerHTML = "";
-          const ordered = getOrderedChildrenForRender(parentFolder, Store.data.tdlCheckboxes);
+          const hideDimmed = Boolean(Store.data.tdlHideDimmed);
+          const ordered = getOrderedChildrenForRender(parentFolder, Store.data.tdlCheckboxes, hideDimmed);
           const dimIds = new Set((Store.data.tdlCheckboxes || []).filter((c) => c.dimOnCheck).map((c) => c.id));
           const folderChk = getFolderCheckbox(Store.data.tdlCheckboxes);
           const itemCheckboxes = getItemCheckboxes(Store.data.tdlCheckboxes);
 
           if (ordered.length === 0) {
-            listEl.innerHTML = `<div class="tdl-empty"><i class="far fa-sticky-note"></i><span>Thư mục trống</span></div>`;
+            const hasHiddenItems = hideDimmed && Array.isArray(parentFolder.children) && parentFolder.children.length > 0;
+            listEl.innerHTML = hasHiddenItems
+              ? `<div class="tdl-empty"><i class="far fa-check-circle"></i><span>Đã ẩn tất cả mục đã hoàn thành</span></div>`
+              : `<div class="tdl-empty"><i class="far fa-sticky-note"></i><span>Thư mục trống</span></div>`;
             return;
           }
 
@@ -2879,13 +3380,20 @@
                 </div>
               `;
 
+              const visibleChildCount = hideDimmed
+                ? getOrderedChildrenForRender(node, Store.data.tdlCheckboxes, true).length
+                : node.children.length;
+
               row.innerHTML = `
+                <div class="tdl-left-drag-actions">
+                  <button type="button" class="tdl-icon-btn tdl-drag-handle-btn" data-action="drag" title="Kéo thả sắp xếp"><i class="fas fa-grip-vertical"></i></button>
+                </div>
                 <div class="tdl-row-content">
                   ${stripeHtml}
                   <div class="tdl-folder-main">
                     <i class="fas ${isActive ? "fa-folder-open" : "fa-folder"} tdl-folder-ico"></i>
                     ${folderNameHtml}
-                    <span class="tdl-count-pill">${node.children.length}</span>
+                    <span class="tdl-count-pill">${visibleChildCount}</span>
                   </div>
                   <div class="tdl-chk-group">${folderCheckHtml}</div>
                 </div>
@@ -2947,7 +3455,7 @@
               row.addEventListener("click", (e) => {
                 if (this.editingNodeId === node.id) return;
                 if (row.dataset.justSwiped && Date.now() - Number(row.dataset.justSwiped) < 350) return;
-                if (e.target.closest("button, input, a, .tdl-chk-group, .tdl-right-actions, .tdl-inline-edit-wrap")) return;
+                if (e.target.closest("button, input, a, .tdl-chk-group, .tdl-right-actions, .tdl-left-drag-actions, .tdl-inline-edit-wrap")) return;
                 if (paneIndex === 1) this.openFolderFromPane1(node.id);
                 else if (paneIndex === 2) this.openFolderFromPane2(node.id);
               });
@@ -2955,12 +3463,13 @@
               row.addEventListener("dblclick", (e) => {
                 if (this.editingNodeId === node.id) return;
                 if (row.dataset.justSwiped && Date.now() - Number(row.dataset.justSwiped) < 350) return;
-                if (e.target.closest("button, input, a, .tdl-chk-group, .tdl-right-actions, .tdl-inline-edit-wrap")) return;
+                if (e.target.closest("button, input, a, .tdl-chk-group, .tdl-right-actions, .tdl-left-drag-actions, .tdl-inline-edit-wrap")) return;
                 const url = normalizeUrl(node.link);
                 if (url) window.open(url, "_blank", "noopener,noreferrer");
               });
 
               this.attachRowSwipe(row, node);
+              this.attachMobileDragHandle(row, node, parentFolder.id, paneIndex);
               this.attachDragSource(row, node, parentFolder.id, paneIndex);
               listEl.appendChild(row);
             } else {
@@ -2997,6 +3506,9 @@
                 : `<div class="tdl-item-title">${escHtml(node.name)}</div>${linkHtml}`;
 
               row.innerHTML = `
+                <div class="tdl-left-drag-actions">
+                  <button type="button" class="tdl-icon-btn tdl-drag-handle-btn" data-action="drag" title="Kéo thả sắp xếp"><i class="fas fa-grip-vertical"></i></button>
+                </div>
                 <div class="tdl-row-content">
                   ${stripeHtml}
                   <div class="tdl-item-main">
@@ -3051,12 +3563,13 @@
               row.addEventListener("dblclick", (e) => {
                 if (this.editingNodeId === node.id) return;
                 if (row.dataset.justSwiped && Date.now() - Number(row.dataset.justSwiped) < 350) return;
-                if (e.target.closest("button, .tdl-chk-group, .tdl-right-actions, input, .tdl-inline-edit-wrap")) return;
+                if (e.target.closest("button, .tdl-chk-group, .tdl-right-actions, .tdl-left-drag-actions, input, .tdl-inline-edit-wrap")) return;
                 const url = normalizeUrl(node.link);
                 if (url) window.open(url, "_blank", "noopener,noreferrer");
               });
 
               this.attachRowSwipe(row, node);
+              this.attachMobileDragHandle(row, node, parentFolder.id, paneIndex);
               this.attachDragSource(row, node, parentFolder.id, paneIndex);
               listEl.appendChild(row);
             }
@@ -3181,6 +3694,7 @@
           if (!node.checks || typeof node.checks !== "object") node.checks = {};
           node.checks[chkId] = !node.checks[chkId];
           this.swipedNodeId = null;
+          this.swipedSide = null;
           Store.save();
           this.renderAll();
         },
@@ -3202,6 +3716,7 @@
           }
           if (!switchNodeTypeInTree(nodeId, Store.data.tdlRoot)) return;
           this.swipedNodeId = null;
+          this.swipedSide = null;
           Store.save();
           this.renderAll();
         },
@@ -3218,11 +3733,12 @@
           }
           parent.children = parent.children.filter((c) => c.id !== nodeId);
           this.swipedNodeId = null;
+          this.swipedSide = null;
           Store.save();
           this.renderAll();
         },
 
-        /* ================= MOBILE SWIPE-TO-REVEAL ACTIONS ================= */
+        /* ================= MOBILE SWIPE-TO-REVEAL ACTIONS & DRAG HANDLE ================= */
         openSwipeRow(rowEl, nodeId, actionsWidth) {
           if (!rowEl) return;
           const contentEl = rowEl.querySelector(".tdl-row-content");
@@ -3233,28 +3749,47 @@
             this.closeAllSwipedRows();
           }
           this.swipedNodeId = nodeId;
-          rowEl.classList.remove("is-swiping");
+          this.swipedSide = "left";
+          rowEl.classList.remove("is-swiping", "is-swiping-left", "is-swiping-right", "is-swiped-right");
           rowEl.classList.add("is-swiped");
           contentEl.style.transform = `translateX(${-w}px)`;
+        },
+
+        openSwipeRightRow(rowEl, nodeId, dragWidth) {
+          if (!rowEl) return;
+          const contentEl = rowEl.querySelector(".tdl-row-content");
+          if (!contentEl) return;
+          const dragEl = rowEl.querySelector(".tdl-left-drag-actions");
+          const w = dragWidth || (dragEl ? dragEl.offsetWidth : 0) || 44;
+          if (this.swipedNodeId && this.swipedNodeId !== nodeId) {
+            this.closeAllSwipedRows();
+          }
+          this.swipedNodeId = nodeId;
+          this.swipedSide = "right";
+          rowEl.classList.remove("is-swiping", "is-swiping-left", "is-swiping-right", "is-swiped");
+          rowEl.classList.add("is-swiped-right");
+          contentEl.style.transform = `translateX(${w}px)`;
         },
 
         closeSwipeRow(rowEl) {
           if (!rowEl) return;
           const contentEl = rowEl.querySelector(".tdl-row-content");
-          rowEl.classList.remove("is-swiping", "is-swiped");
+          rowEl.classList.remove("is-swiping", "is-swiping-left", "is-swiping-right", "is-swiped", "is-swiped-right");
           if (contentEl) contentEl.style.transform = "";
           if (this.swipedNodeId === rowEl.dataset.nodeId) {
             this.swipedNodeId = null;
+            this.swipedSide = null;
           }
         },
 
         closeAllSwipedRows() {
-          document.querySelectorAll(".tdl-row.is-swiped, .tdl-row.is-swiping").forEach((el) => {
-            el.classList.remove("is-swiped", "is-swiping");
+          document.querySelectorAll(".tdl-row.is-swiped, .tdl-row.is-swiped-right, .tdl-row.is-swiping").forEach((el) => {
+            el.classList.remove("is-swiped", "is-swiped-right", "is-swiping", "is-swiping-left", "is-swiping-right");
             const c = el.querySelector(".tdl-row-content");
             if (c) c.style.transform = "";
           });
           this.swipedNodeId = null;
+          this.swipedSide = null;
         },
 
         attachRowSwipe(rowEl, node) {
@@ -3262,7 +3797,7 @@
             if (!this.isSwipeActionsMode()) return;
             if (ev.pointerType === "mouse" && ev.button !== 0) return;
             if (this.editingNodeId === node.id || rowEl.classList.contains("is-editing")) return;
-            if (ev.target.closest(".tdl-right-actions, button, .tdl-chk-group, input, a, .tdl-inline-edit-wrap")) return;
+            if (ev.target.closest(".tdl-right-actions, .tdl-left-drag-actions, button, .tdl-chk-group, input, a, .tdl-inline-edit-wrap")) return;
 
             if (this.swipedNodeId && this.swipedNodeId !== node.id) {
               this.closeAllSwipedRows();
@@ -3270,11 +3805,14 @@
 
             const contentEl = rowEl.querySelector(".tdl-row-content");
             const actionsEl = rowEl.querySelector(".tdl-right-actions");
+            const dragEl = rowEl.querySelector(".tdl-left-drag-actions");
             if (!contentEl || !actionsEl) return;
 
             const actionsWidth = Math.max(42, actionsEl.offsetWidth || (node.type === "folder" ? 168 : 126));
-            const wasOpen = this.swipedNodeId === node.id && rowEl.classList.contains("is-swiped");
-            const baseOffset = wasOpen ? -actionsWidth : 0;
+            const dragWidth = Math.max(44, (dragEl ? dragEl.offsetWidth : 0) || 44);
+            const wasOpenLeft = this.swipedNodeId === node.id && rowEl.classList.contains("is-swiped");
+            const wasOpenRight = this.swipedNodeId === node.id && rowEl.classList.contains("is-swiped-right");
+            const baseOffset = wasOpenLeft ? -actionsWidth : wasOpenRight ? dragWidth : 0;
             const startX = ev.clientX;
             const startY = ev.clientY;
             const startTime = Date.now();
@@ -3289,13 +3827,13 @@
               window.removeEventListener("pointermove", onMove);
               window.removeEventListener("pointerup", onUp);
               window.removeEventListener("pointercancel", onCancel);
-              rowEl.classList.remove("is-swiping");
+              rowEl.classList.remove("is-swiping", "is-swiping-left", "is-swiping-right");
             };
 
             const onMove = (moveEv) => {
               if (document.body.classList.contains("is-dragging-node")) {
                 cleanup();
-                if (wasOpen) this.closeSwipeRow(rowEl);
+                if (wasOpenLeft || wasOpenRight) this.closeSwipeRow(rowEl);
                 return;
               }
               if (lockedVertical) return;
@@ -3310,7 +3848,6 @@
                   return;
                 }
                 if (Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy) * 1.1) {
-                  if (!wasOpen && dx > 0) return;
                   swiping = true;
                   rowEl.classList.add("is-swiping");
                 } else {
@@ -3326,7 +3863,16 @@
                 prevTime = now;
               }
 
-              currentOffset = Math.max(-actionsWidth, Math.min(0, baseOffset + dx));
+              if (wasOpenLeft) {
+                currentOffset = Math.max(-actionsWidth, Math.min(0, baseOffset + dx));
+              } else if (wasOpenRight) {
+                currentOffset = Math.max(0, Math.min(dragWidth, baseOffset + dx));
+              } else {
+                currentOffset = Math.max(-actionsWidth, Math.min(dragWidth, dx));
+              }
+
+              rowEl.classList.toggle("is-swiping-left", currentOffset < 0);
+              rowEl.classList.toggle("is-swiping-right", currentOffset > 0);
               contentEl.style.transform = `translateX(${currentOffset}px)`;
             };
 
@@ -3338,21 +3884,37 @@
                 const totalDx = prevX - startX;
                 const avgVx = totalDx / Math.max(1, Date.now() - startTime);
                 const effVx = Math.abs(vx) > 0.15 ? vx : avgVx;
-                let shouldOpen = wasOpen;
 
-                if (effVx < -0.25 && totalDx < -14) {
-                  shouldOpen = true;
-                } else if (effVx > 0.25 && totalDx > 14) {
-                  shouldOpen = false;
-                } else if (!wasOpen) {
-                  shouldOpen = currentOffset <= -Math.min(44, actionsWidth * 0.35);
+                if (wasOpenLeft || currentOffset < 0) {
+                  let shouldOpenLeft = wasOpenLeft;
+                  if (effVx < -0.25 && totalDx < -14) {
+                    shouldOpenLeft = true;
+                  } else if (effVx > 0.25 && totalDx > 14) {
+                    shouldOpenLeft = false;
+                  } else if (!wasOpenLeft) {
+                    shouldOpenLeft = currentOffset <= -Math.min(44, actionsWidth * 0.35);
+                  } else {
+                    shouldOpenLeft = currentOffset < -actionsWidth * 0.65;
+                  }
+                  if (shouldOpenLeft) this.openSwipeRow(rowEl, node.id, actionsWidth);
+                  else this.closeSwipeRow(rowEl);
+                } else if (wasOpenRight || currentOffset > 0) {
+                  let shouldOpenRight = wasOpenRight;
+                  if (effVx > 0.25 && totalDx > 14) {
+                    shouldOpenRight = true;
+                  } else if (effVx < -0.25 && totalDx < -14) {
+                    shouldOpenRight = false;
+                  } else if (!wasOpenRight) {
+                    shouldOpenRight = currentOffset >= Math.min(24, dragWidth * 0.45);
+                  } else {
+                    shouldOpenRight = currentOffset > dragWidth * 0.65;
+                  }
+                  if (shouldOpenRight) this.openSwipeRightRow(rowEl, node.id, dragWidth);
+                  else this.closeSwipeRow(rowEl);
                 } else {
-                  shouldOpen = currentOffset < -actionsWidth * 0.65;
+                  this.closeSwipeRow(rowEl);
                 }
-
-                if (shouldOpen) this.openSwipeRow(rowEl, node.id, actionsWidth);
-                else this.closeSwipeRow(rowEl);
-              } else if (wasOpen) {
+              } else if (wasOpenLeft || wasOpenRight) {
                 rowEl.dataset.justSwiped = String(Date.now());
                 this.closeSwipeRow(rowEl);
               }
@@ -3362,7 +3924,8 @@
               const didSwipe = swiping;
               cleanup();
               if (didSwipe) {
-                if (wasOpen) this.openSwipeRow(rowEl, node.id, actionsWidth);
+                if (wasOpenLeft) this.openSwipeRow(rowEl, node.id, actionsWidth);
+                else if (wasOpenRight) this.openSwipeRightRow(rowEl, node.id, dragWidth);
                 else this.closeSwipeRow(rowEl);
               }
             };
@@ -3373,7 +3936,7 @@
           });
         },
 
-        /* ================= PRESS-AND-HOLD DRAG & DROP ================= */
+        /* ================= DRAG & DROP (PC PRESS-HOLD / MOBILE GRIP HANDLE) ================= */
         getPaneFolderId(paneIndex) {
           if (paneIndex === 1) return "root";
           if (paneIndex === 2) return this.pane2FolderId;
@@ -3393,184 +3956,210 @@
           });
         },
 
-        attachDragSource(rowEl, node, parentId, paneIndex) {
-          rowEl.addEventListener("pointerdown", (ev) => {
-            if (ev.pointerType === "mouse" && ev.button !== 0) return;
-            if (this.editingNodeId === node.id || rowEl.classList.contains("is-editing")) return;
-            if (rowEl.classList.contains("is-swiped") || rowEl.classList.contains("is-swiping")) return;
-            if (ev.target.closest(".tdl-right-actions, button, .tdl-chk-group, input, .tdl-inline-edit-wrap")) return;
+        startNodeDragSession({ rowEl, node, parentId, startEv, immediate }) {
+          const startX = startEv.clientX;
+          const startY = startEv.clientY;
+          const holdDelay = startEv.pointerType === "mouse" ? 150 : 280;
+          let active = false;
+          let timer = null;
+          let scrollRaf = null;
+          let lastClientX = startX;
+          let lastClientY = startY;
+          let dropPlan = null;
 
-            const swipeMode = this.isSwipeActionsMode();
-            const startX = ev.clientX;
-            const startY = ev.clientY;
-            const holdDelay = !swipeMode && ev.pointerType === "mouse" ? 150 : 280;
-            let active = false;
-            let timer = null;
-            let scrollRaf = null;
-            let lastClientX = startX;
-            let lastClientY = startY;
-            let dropPlan = null;
+          const ghost = document.getElementById("tdl-drag-ghost");
 
-            const ghost = document.getElementById("tdl-drag-ghost");
+          const startDrag = () => {
+            if (active) return;
+            if (!immediate && (rowEl.classList.contains("is-swiping") || rowEl.classList.contains("is-swiped") || rowEl.classList.contains("is-swiped-right"))) {
+              cleanup();
+              return;
+            }
+            active = true;
+            this.hideChkTooltip();
+            document.body.classList.add("is-dragging-node");
+            rowEl.classList.add("is-drag-source");
+            if (ghost) {
+              const ico = node.type === "folder" ? "fa-folder" : "fa-sticky-note";
+              ghost.innerHTML = `<i class="fas ${ico}"></i> <span>${escHtml(node.name)}</span>`;
+              ghost.style.display = "inline-flex";
+              ghost.style.left = `${lastClientX + 12}px`;
+              ghost.style.top = `${lastClientY + 12}px`;
+            }
+          };
 
-            const startDrag = () => {
-              if (active) return;
-              if (rowEl.classList.contains("is-swiping") || rowEl.classList.contains("is-swiped")) {
-                cleanup();
-                return;
+          const computeDropPlan = (cx, cy) => {
+            const el = document.elementFromPoint(cx, cy);
+            if (!el) return null;
+
+            // Mobile back bar drop -> move up to parent folder
+            const backBar = el.closest(".mobile-pane-back-bar");
+            if (backBar && this.isMobilePortrait()) {
+              const root = Store.data.tdlRoot;
+              let upFolderId = null;
+              if (backBar.id === "mobile-back-bar-3") upFolderId = this.pane2FolderId;
+              else if (backBar.id === "mobile-back-bar-2" && this.pane2FolderId) {
+                const p = findNodePath(this.pane2FolderId, root);
+                upFolderId = p && p.length >= 2 ? p[p.length - 2].id : "root";
               }
-              active = true;
-              this.hideChkTooltip();
-              document.body.classList.add("is-dragging-node");
-              rowEl.classList.add("is-drag-source");
-              if (ghost) {
-                const ico = node.type === "folder" ? "fa-folder" : "fa-sticky-note";
-                ghost.innerHTML = `<i class="fas ${ico}"></i> <span>${escHtml(node.name)}</span>`;
-                ghost.style.display = "inline-flex";
-                ghost.style.left = `${lastClientX + 12}px`;
-                ghost.style.top = `${lastClientY + 12}px`;
+              if (upFolderId && (node.type !== "folder" || !isDescendantOrSelf(upFolderId, node.id, root))) {
+                backBar.classList.add("drop-target-hover");
+                return { targetFolderId: upFolderId, mode: "append", anchorNodeId: null };
               }
-            };
+            }
 
-            const computeDropPlan = (cx, cy) => {
-              const el = document.elementFromPoint(cx, cy);
-              if (!el) return null;
+            const hitRow = el.closest(".tdl-row");
+            if (hitRow && hitRow.dataset.nodeId !== node.id) {
+              const hitId = hitRow.dataset.nodeId;
+              const hitType = hitRow.dataset.nodeType;
+              const hitParentId = hitRow.dataset.parentId;
+              const rect = hitRow.getBoundingClientRect();
+              const ratio = (cy - rect.top) / Math.max(1, rect.height);
 
-              // Mobile back bar drop -> move up to parent folder
-              const backBar = el.closest(".mobile-pane-back-bar");
-              if (backBar && this.isMobilePortrait()) {
-                const root = Store.data.tdlRoot;
-                let upFolderId = null;
-                if (backBar.id === "mobile-back-bar-3") upFolderId = this.pane2FolderId;
-                else if (backBar.id === "mobile-back-bar-2" && this.pane2FolderId) {
-                  const p = findNodePath(this.pane2FolderId, root);
-                  upFolderId = p && p.length >= 2 ? p[p.length - 2].id : "root";
+              if (hitType === "folder") {
+                if (node.type === "folder" && isDescendantOrSelf(hitId, node.id, Store.data.tdlRoot)) {
+                  return null;
                 }
-                if (upFolderId && (node.type !== "folder" || !isDescendantOrSelf(upFolderId, node.id, root))) {
-                  backBar.classList.add("drop-target-hover");
-                  return { targetFolderId: upFolderId, mode: "append", anchorNodeId: null };
-                }
-              }
-
-              const hitRow = el.closest(".tdl-row");
-              if (hitRow && hitRow.dataset.nodeId !== node.id) {
-                const hitId = hitRow.dataset.nodeId;
-                const hitType = hitRow.dataset.nodeType;
-                const hitParentId = hitRow.dataset.parentId;
-                const rect = hitRow.getBoundingClientRect();
-                const ratio = (cy - rect.top) / Math.max(1, rect.height);
-
-                if (hitType === "folder") {
-                  if (node.type === "folder" && isDescendantOrSelf(hitId, node.id, Store.data.tdlRoot)) {
-                    return null;
-                  }
-                  if (ratio < 0.25) {
-                    if (node.type === "folder" && isDescendantOrSelf(hitParentId, node.id, Store.data.tdlRoot)) return null;
-                    hitRow.classList.add("drop-before");
-                    return { targetFolderId: hitParentId, mode: "before", anchorNodeId: hitId };
-                  }
-                  if (ratio > 0.75) {
-                    if (node.type === "folder" && isDescendantOrSelf(hitParentId, node.id, Store.data.tdlRoot)) return null;
-                    hitRow.classList.add("drop-after");
-                    return { targetFolderId: hitParentId, mode: "after", anchorNodeId: hitId };
-                  }
-                  hitRow.classList.add("drop-into");
-                  return { targetFolderId: hitId, mode: "into", anchorNodeId: null };
-                } else {
+                if (ratio < 0.25) {
                   if (node.type === "folder" && isDescendantOrSelf(hitParentId, node.id, Store.data.tdlRoot)) return null;
-                  if (ratio < 0.5) {
-                    hitRow.classList.add("drop-before");
-                    return { targetFolderId: hitParentId, mode: "before", anchorNodeId: hitId };
-                  }
+                  hitRow.classList.add("drop-before");
+                  return { targetFolderId: hitParentId, mode: "before", anchorNodeId: hitId };
+                }
+                if (ratio > 0.75) {
+                  if (node.type === "folder" && isDescendantOrSelf(hitParentId, node.id, Store.data.tdlRoot)) return null;
                   hitRow.classList.add("drop-after");
                   return { targetFolderId: hitParentId, mode: "after", anchorNodeId: hitId };
                 }
-              }
-
-              const hitPane = el.closest(".tdl-pane");
-              if (hitPane) {
-                const pIdx = Number(hitPane.dataset.pane);
-                const targetFId = this.getPaneFolderId(pIdx);
-                if (targetFId) {
-                  if (node.type === "folder" && isDescendantOrSelf(targetFId, node.id, Store.data.tdlRoot)) {
-                    return null;
-                  }
-                  hitPane.classList.add("drop-pane-active");
-                  return { targetFolderId: targetFId, mode: "append", anchorNodeId: null };
+                hitRow.classList.add("drop-into");
+                return { targetFolderId: hitId, mode: "into", anchorNodeId: null };
+              } else {
+                if (node.type === "folder" && isDescendantOrSelf(hitParentId, node.id, Store.data.tdlRoot)) return null;
+                if (ratio < 0.5) {
+                  hitRow.classList.add("drop-before");
+                  return { targetFolderId: hitParentId, mode: "before", anchorNodeId: hitId };
                 }
+                hitRow.classList.add("drop-after");
+                return { targetFolderId: hitParentId, mode: "after", anchorNodeId: hitId };
               }
-              return null;
-            };
+            }
 
-            const autoScrollTick = () => {
-              if (!active) return;
-              const el = document.elementFromPoint(lastClientX, lastClientY);
-              const list = el && el.closest(".tdl-list");
-              if (list) {
-                const r = list.getBoundingClientRect();
-                if (lastClientY < r.top + 36) list.scrollTop -= 6;
-                else if (lastClientY > r.bottom - 36) list.scrollTop += 6;
+            const hitPane = el.closest(".tdl-pane");
+            if (hitPane) {
+              const pIdx = Number(hitPane.dataset.pane);
+              const targetFId = this.getPaneFolderId(pIdx);
+              if (targetFId) {
+                if (node.type === "folder" && isDescendantOrSelf(targetFId, node.id, Store.data.tdlRoot)) {
+                  return null;
+                }
+                hitPane.classList.add("drop-pane-active");
+                return { targetFolderId: targetFId, mode: "append", anchorNodeId: null };
               }
-              scrollRaf = requestAnimationFrame(autoScrollTick);
-            };
+            }
+            return null;
+          };
 
-            const onMove = (moveEv) => {
-              lastClientX = moveEv.clientX;
-              lastClientY = moveEv.clientY;
-              const dist = Math.hypot(lastClientX - startX, lastClientY - startY);
+          const autoScrollTick = () => {
+            if (!active) return;
+            const el = document.elementFromPoint(lastClientX, lastClientY);
+            const list = el && el.closest(".tdl-list");
+            if (list) {
+              const r = list.getBoundingClientRect();
+              if (lastClientY < r.top + 36) list.scrollTop -= 6;
+              else if (lastClientY > r.bottom - 36) list.scrollTop += 6;
+            }
+            scrollRaf = requestAnimationFrame(autoScrollTick);
+          };
 
-              if (!active) {
-                if ((swipeMode || moveEv.pointerType !== "mouse") && dist > 10) {
-                  cleanup();
-                  return;
-                }
-                if (!swipeMode && moveEv.pointerType === "mouse" && dist > 6) {
-                  clearTimeout(timer);
-                  startDrag();
-                  scrollRaf = requestAnimationFrame(autoScrollTick);
-                }
+          const onMove = (moveEv) => {
+            lastClientX = moveEv.clientX;
+            lastClientY = moveEv.clientY;
+            const dist = Math.hypot(lastClientX - startX, lastClientY - startY);
+
+            if (!active) {
+              if (moveEv.pointerType !== "mouse" && dist > 10) {
+                cleanup();
                 return;
               }
-
-              if (ghost) {
-                ghost.style.left = `${lastClientX + 12}px`;
-                ghost.style.top = `${lastClientY + 12}px`;
+              if (moveEv.pointerType === "mouse" && dist > 6) {
+                clearTimeout(timer);
+                startDrag();
+                scrollRaf = requestAnimationFrame(autoScrollTick);
               }
-              this.clearDropIndicators();
-              dropPlan = computeDropPlan(lastClientX, lastClientY);
-            };
+              return;
+            }
 
-            const cleanup = () => {
-              clearTimeout(timer);
-              if (scrollRaf) cancelAnimationFrame(scrollRaf);
-              window.removeEventListener("pointermove", onMove);
-              window.removeEventListener("pointerup", onUp);
-              window.removeEventListener("pointercancel", onCancel);
-              rowEl.classList.remove("is-drag-source");
-              document.body.classList.remove("is-dragging-node");
-              if (ghost) ghost.style.display = "none";
-              this.clearDropIndicators();
-            };
+            if (moveEv.cancelable) moveEv.preventDefault();
+            if (ghost) {
+              ghost.style.left = `${lastClientX + 12}px`;
+              ghost.style.top = `${lastClientY + 12}px`;
+            }
+            this.clearDropIndicators();
+            dropPlan = computeDropPlan(lastClientX, lastClientY);
+          };
 
-            const onUp = () => {
-              const wasActive = active;
-              const finalPlan = dropPlan;
-              cleanup();
-              if (wasActive && finalPlan) {
-                this.executeMove(node.id, parentId, finalPlan);
-              }
-            };
+          const cleanup = () => {
+            clearTimeout(timer);
+            if (scrollRaf) cancelAnimationFrame(scrollRaf);
+            window.removeEventListener("pointermove", onMove);
+            window.removeEventListener("pointerup", onUp);
+            window.removeEventListener("pointercancel", onCancel);
+            rowEl.classList.remove("is-drag-source");
+            document.body.classList.remove("is-dragging-node");
+            if (ghost) ghost.style.display = "none";
+            this.clearDropIndicators();
+          };
 
-            const onCancel = () => cleanup();
+          const onUp = () => {
+            const wasActive = active;
+            const finalPlan = dropPlan;
+            cleanup();
+            if (wasActive && finalPlan) {
+              this.closeAllSwipedRows();
+              this.executeMove(node.id, parentId, finalPlan);
+            }
+          };
 
+          const onCancel = () => cleanup();
+
+          if (immediate) {
+            startDrag();
+            scrollRaf = requestAnimationFrame(autoScrollTick);
+          } else {
             timer = setTimeout(() => {
               startDrag();
               scrollRaf = requestAnimationFrame(autoScrollTick);
             }, holdDelay);
+          }
 
-            window.addEventListener("pointermove", onMove);
-            window.addEventListener("pointerup", onUp);
-            window.addEventListener("pointercancel", onCancel);
+          window.addEventListener("pointermove", onMove, { passive: false });
+          window.addEventListener("pointerup", onUp);
+          window.addEventListener("pointercancel", onCancel);
+        },
+
+        attachMobileDragHandle(rowEl, node, parentId) {
+          const handleBtn = rowEl.querySelector('[data-action="drag"]');
+          if (!handleBtn) return;
+          handleBtn.addEventListener("click", (e) => e.stopPropagation());
+          handleBtn.addEventListener("pointerdown", (ev) => {
+            if (!this.isSwipeActionsMode()) return;
+            if (ev.pointerType === "mouse" && ev.button !== 0) return;
+            if (this.editingNodeId === node.id || rowEl.classList.contains("is-editing")) return;
+            ev.preventDefault();
+            ev.stopPropagation();
+            this.startNodeDragSession({ rowEl, node, parentId, startEv: ev, immediate: true });
+          });
+        },
+
+        attachDragSource(rowEl, node, parentId) {
+          rowEl.addEventListener("pointerdown", (ev) => {
+            // Mobile uses swipe-right "::" drag handle instead of press-and-hold on item
+            if (this.isSwipeActionsMode()) return;
+            if (ev.pointerType === "mouse" && ev.button !== 0) return;
+            if (this.editingNodeId === node.id || rowEl.classList.contains("is-editing")) return;
+            if (rowEl.classList.contains("is-swiped") || rowEl.classList.contains("is-swiped-right") || rowEl.classList.contains("is-swiping")) return;
+            if (ev.target.closest(".tdl-right-actions, .tdl-left-drag-actions, button, .tdl-chk-group, input, .tdl-inline-edit-wrap")) return;
+
+            this.startNodeDragSession({ rowEl, node, parentId, startEv: ev, immediate: false });
           });
         },
 
@@ -3985,7 +4574,13 @@
         },
 
         getDefaultStorageStatus(store) {
-          if (store.mode === "userbase") return store.getUbUsername() ? "Đã đồng bộ Userbase" : "Chưa đăng nhập";
+          if (store.mode === "userbase") {
+            if (store._ubSyncing) return "Đang đồng bộ Userbase...";
+            if (store.getUbUsername()) {
+              return store._ubDbOpen ? "Đã đồng bộ Userbase" : "Offline (dữ liệu cache)";
+            }
+            return "Chưa đăng nhập";
+          }
           if (store.mode === "backend") return store.apiBase && store.userId ? "Đã kết nối Backend" : "Chưa kết nối Backend";
           return "Static Web (LocalStorage)";
         },
@@ -4030,9 +4625,10 @@
             ubBox.style.display = "inline-flex";
             const ubName = store.getUbUsername();
             const ok = Boolean(ubName);
+            const isSynced = Boolean(ubName && store._ubDbOpen);
             ubGuest.style.display = ok ? "none" : "inline-flex";
             ubLogged.style.display = ok ? "inline-flex" : "none";
-            modeDot.className = `fas fa-circle fa-mode-dot ${ok ? "on" : "off"}`;
+            modeDot.className = `fas fa-circle fa-mode-dot ${isSynced ? "on" : "off"}`;
             document.getElementById("ub-current-user").textContent = ubName || "TDL_----";
           } else {
             modeDot.className = "fas fa-circle fa-mode-dot off";
@@ -4122,6 +4718,33 @@
             this.renderCheckboxManager();
             this.openModal("modal-checkboxes");
           });
+
+          // Hide completed / dimmed items switch
+          const hideWrap = document.getElementById("wrap-hide-completed");
+          const hideToggle = document.getElementById("toggle-hide-completed");
+          if (hideToggle) {
+            hideToggle.addEventListener("change", (e) => {
+              if (this.editingNodeId) {
+                this.commitInlineEdit({ skipRender: true });
+              }
+              Store.data.tdlHideDimmed = Boolean(e.target.checked);
+              Store.save();
+              this.renderAll();
+            });
+            hideToggle.addEventListener("focus", () => {
+              if (!this.isMobilePortrait() && hideWrap) {
+                this.showChkTooltip(hideWrap, "Ẩn mục đã hoàn thành");
+              }
+            });
+            hideToggle.addEventListener("blur", () => this.hideChkTooltip());
+          }
+          if (hideWrap) {
+            hideWrap.addEventListener("pointerenter", (e) => {
+              if (e.pointerType === "touch") return;
+              this.showChkTooltip(hideWrap, "Ẩn mục đã hoàn thành", { force: true });
+            });
+            hideWrap.addEventListener("pointerleave", () => this.hideChkTooltip());
+          }
           document.getElementById("btn-add-checkbox").addEventListener("click", () => {
             if (!Array.isArray(Store.data.tdlCheckboxes)) Store.data.tdlCheckboxes = [];
             Store.data.tdlCheckboxes.push({
@@ -4155,6 +4778,7 @@
           window.addEventListener("popstate", () => {
             if (this._suppressNextPop) {
               this._suppressNextPop = false;
+              this.syncUrlWithCurrentFolder();
               return;
             }
             this._historyDepth = Math.max(0, this._historyDepth - 1);
@@ -4274,7 +4898,9 @@
           // Close any open swiped row when scrolling a list
           document.querySelectorAll(".tdl-list").forEach((listEl) => {
             listEl.addEventListener("scroll", () => {
-              if (this.swipedNodeId) this.closeAllSwipedRows();
+              if (this.swipedNodeId && !document.body.classList.contains("is-dragging-node")) {
+                this.closeAllSwipedRows();
+              }
             }, { passive: true });
           });
 
@@ -4517,7 +5143,7 @@
               imexMsg.textContent = "Vui lòng dán chuỗi JSON.";
               return;
             }
-            if (Store.mode === "userbase" && (!Store.ubUser || !Store._ubDbOpen)) {
+            if (Store.mode === "userbase" && (!Store.ubUser || (!Store._ubDbOpen && !Store._ubSyncing))) {
               imexMsg.textContent = "Vui lòng đăng nhập Userbase trước khi Import.";
               return;
             }
@@ -4555,14 +5181,27 @@
         },
 
         async init() {
+          const initialUrlPath = readPathParamFromSearch(window.location.search);
+          this._pendingInitialUrlPath = initialUrlPath || "";
           this.updateViewportMode();
           this.initSplitResizers();
           this.bindEvents();
 
           Store.onChange((store, statusText) => this.renderStorageWidget(store, statusText));
-          Store.onRemoteData(() => this.renderAll());
+          Store.onRemoteData(() => {
+            if (this._pendingInitialUrlPath && !this.pane2FolderId && !this.pane3FolderId) {
+              if (this.restoreFolderFromUrlParam(this._pendingInitialUrlPath)) {
+                this._pendingInitialUrlPath = "";
+              }
+            }
+            this.renderAll();
+          });
 
           await Store.init();
+          if (initialUrlPath && this.restoreFolderFromUrlParam(initialUrlPath)) {
+            this._pendingInitialUrlPath = "";
+          }
+          this._urlSyncEnabled = true;
           this.renderStorageWidget(Store, this.getDefaultStorageStatus(Store));
           this.renderAll();
         },
@@ -4582,6 +5221,12 @@
         hasSubfolders,
         findNodePath,
         findFolderById,
+        toUrlSlug,
+        encodeFolderPathParam,
+        parseFolderPathParam,
+        resolveFolderFromPathParam,
+        readPathParamFromSearch,
+        buildUrlWithPathParam,
         isDescendantOrSelf,
         switchNodeTypeInTree,
         isNodeDimmed,

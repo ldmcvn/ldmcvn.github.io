@@ -347,7 +347,11 @@
 
     getDefaultStorageStatus(store) {
       if (store.mode === "userbase") {
-        return store.getUbUsername() ? "Đã đồng bộ Userbase" : "Chưa đăng nhập";
+        if (store._ubSyncing) return "Đang đồng bộ Userbase...";
+        if (store.getUbUsername()) {
+          return store._ubDbOpen ? "Đã đồng bộ Userbase" : "Offline (dữ liệu cache)";
+        }
+        return "Chưa đăng nhập";
       }
       if (store.mode === "backend") {
         return store.apiBase && store.userId ? "Đã kết nối Backend" : "Chưa kết nối Backend";
@@ -452,9 +456,10 @@
         ubBox.style.display = "flex";
         const ubName = store.getUbUsername();
         const isLoggedIn = Boolean(ubName);
+        const isSynced = Boolean(ubName && store._ubDbOpen);
         ubGuest.style.display = isLoggedIn ? "none" : "block";
         ubLogged.style.display = isLoggedIn ? "flex" : "none";
-        modeDot.className = `fas fa-circle fa-mode-dot ${isLoggedIn ? "on" : "off"}`;
+        modeDot.className = `fas fa-circle fa-mode-dot ${isSynced ? "on" : "off"}`;
         document.getElementById("ub-current-user").textContent = ubName || "--------";
       } else {
         modeDot.className = "fas fa-circle fa-mode-dot off";
@@ -584,7 +589,7 @@
           imexMsg.textContent = "Vui lòng dán chuỗi JSON cần import.";
           return;
         }
-        if (Store.mode === "userbase" && (!Store.ubUser || !Store._ubDbOpen)) {
+        if (Store.mode === "userbase" && (!Store.ubUser || (!Store._ubDbOpen && !Store._ubSyncing))) {
           imexMsg.textContent = "Vui lòng đăng nhập Userbase trước khi Import dữ liệu vào Userbase.";
           return;
         }
