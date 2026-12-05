@@ -4,7 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>TodoList</title>
-  <link rel="stylesheet" href="vendor/fontawesome/css/all.min.css" />
+  <link rel="icon" type="image/png" sizes="256x256" href="data/favicon.png" />
+  <link rel="icon" href="data/favicon.ico" sizes="any" />
+  <link rel="apple-touch-icon" href="data/favicon.png" />
+  <link rel="stylesheet" href="data/fontawesome/css/all.min.css" />
   <style>
     :root,
     html[data-theme="dark"] {
@@ -111,6 +114,27 @@
       padding: 0 4px;
     }
     .tdl-brand i { color: var(--accent); }
+    .tdl-points-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-left: 2px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+    .tdl-points-badge i {
+      color: var(--amber);
+      font-size: 11px;
+    }
+    .tdl-points-unit {
+      color: var(--text-muted);
+      font-weight: 500;
+    }
 
     .tdl-controls {
       display: flex;
@@ -825,6 +849,9 @@
     }
 
     /* CHECKBOX MANAGER TABLE */
+    .chk-table-wrap {
+      overflow-x: auto;
+    }
     .chk-table {
       width: 100%;
       border-collapse: collapse;
@@ -836,6 +863,23 @@
       color: var(--text-muted);
       padding: 6px 8px;
       border-bottom: 1px solid var(--divider);
+      white-space: nowrap;
+    }
+    .chk-points-th {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .chk-unit-inp {
+      width: 58px;
+      padding: 2px 5px;
+      font-size: 11.5px;
+      font-weight: 500;
+    }
+    .chk-points-inp {
+      width: 74px;
+      padding: 4px 6px;
+      text-align: right;
     }
     .chk-table td {
       padding: 6px 8px;
@@ -1173,6 +1217,11 @@
       <div class="tdl-brand">
         <i class="fas fa-stream"></i>
         <span>TodoList</span>
+        <span class="tdl-points-badge" id="tdl-points-badge" title="Tổng điểm">
+          <i class="fas fa-star"></i>
+          <span id="tdl-points-value">0</span>
+          <span class="tdl-points-unit" id="tdl-points-unit">pt</span>
+        </span>
       </div>
 
       <div class="tdl-controls">
@@ -1375,19 +1424,27 @@
         <button type="button" class="tdl-icon-btn" data-close="modal-checkboxes" aria-label="Đóng"><i class="fas fa-times"></i></button>
       </div>
       <div class="modal-body">
-        <p class="modal-desc">Bật <strong>Ẩn khi ấn</strong> để các mục đã tick tự xuống cuối danh sách và mờ đi khi hiển thị (vị trí trong JSON vẫn giữ nguyên để uncheck quay lại đúng chỗ cũ).</p>
-        <table class="chk-table">
-          <thead>
-            <tr>
-              <th>ID</th>
-              <th>Màu</th>
-              <th>Tên checkbox</th>
-              <th style="text-align:center;">Ẩn khi ấn</th>
-              <th style="width:36px;"></th>
-            </tr>
-          </thead>
-          <tbody id="chk-manager-tbody"></tbody>
-        </table>
+        <p class="modal-desc">Bật <strong>Ẩn khi ấn</strong> để các mục đã tick tự xuống cuối danh sách và mờ đi khi hiển thị (vị trí trong JSON vẫn giữ nguyên để uncheck quay lại đúng chỗ cũ). Cài đặt số điểm cộng cho từng loại checkbox và đơn vị hiển thị ngay trên dòng tiêu đề cột Điểm.</p>
+        <div class="chk-table-wrap">
+          <table class="chk-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Màu</th>
+                <th>Tên checkbox</th>
+                <th>
+                  <div class="chk-points-th">
+                    <span>Điểm</span>
+                    <input type="text" id="chk-point-unit-input" class="tdl-input chk-unit-inp" placeholder="Đơn vị" title="Đơn vị hiển thị điểm (VD: pt, điểm, XP)" aria-label="Đơn vị điểm" />
+                  </div>
+                </th>
+                <th style="text-align:center;">Ẩn khi ấn</th>
+                <th style="width:36px;"></th>
+              </tr>
+            </thead>
+            <tbody id="chk-manager-tbody"></tbody>
+          </table>
+        </div>
       </div>
       <div class="modal-footer" style="justify-content:space-between;">
         <button type="button" class="tdl-btn" id="btn-add-checkbox"><i class="fas fa-plus"></i> Thêm Checkbox</button>
@@ -1513,7 +1570,7 @@
     </div>
   </div>
 
-  <script src="vendor/userbase.js"></script>
+  <script src="data/userbase.js"></script>
   <script>
     (function () {
       "use strict";
@@ -1708,7 +1765,7 @@
       const FOLDER_DONE_ID = "folder_done";
 
       function defaultFolderDoneCheckbox() {
-        return { id: FOLDER_DONE_ID, name: "Folder Done", color: "#3fb950", dimOnCheck: true };
+        return { id: FOLDER_DONE_ID, name: "Folder Done", color: "#3fb950", dimOnCheck: true, points: 0 };
       }
 
       function getFolderCheckbox(checkboxes) {
@@ -1745,8 +1802,9 @@
         return {
           tdlTheme: "dark",
           tdlHideDimmed: false,
+          tdlPointUnit: "pt",
           tdlCheckboxes: [
-            { id: "chk_done", name: "Done", color: "#3fb950", dimOnCheck: true },
+            { id: "chk_done", name: "Done", color: "#3fb950", dimOnCheck: true, points: 0 },
             defaultFolderDoneCheckbox(),
           ],
           tdlRoot: {
@@ -1803,6 +1861,7 @@
         const out = Object.assign({}, src);
         out.tdlTheme = out.tdlTheme === "light" ? "light" : "dark";
         out.tdlHideDimmed = Boolean(out.tdlHideDimmed);
+        out.tdlPointUnit = typeof src.tdlPointUnit === "string" ? src.tdlPointUnit : "pt";
         if (!Array.isArray(out.tdlCheckboxes)) {
           out.tdlCheckboxes = defaultData().tdlCheckboxes;
         } else {
@@ -1814,11 +1873,13 @@
               if (seenFolderDone.value) continue;
               seenFolderDone.value = true;
             }
+            const rawPts = Number(c?.points);
             out.tdlCheckboxes.push({
               id,
               name: String(c?.name ?? (id === FOLDER_DONE_ID ? "Folder Done" : "Checkbox")),
               color: /^#[0-9a-fA-F]{6}$/.test(String(c?.color || "")) ? c.color : (id === FOLDER_DONE_ID ? "#3fb950" : "#4493f8"),
               dimOnCheck: c && Object.prototype.hasOwnProperty.call(c, "dimOnCheck") ? Boolean(c.dimOnCheck) : (id === FOLDER_DONE_ID),
+              points: Number.isFinite(rawPts) ? rawPts : 0,
             });
           }
           if (!seenFolderDone.value) {
@@ -2002,6 +2063,45 @@
         }
         if (hideDimmed) return normal;
         return normal.concat(dimmed);
+      }
+
+      function calculateTotalPoints(root, checkboxes) {
+        const list = Array.isArray(checkboxes) ? checkboxes : [];
+        if (!root || list.length === 0) return 0;
+        const itemCbs = getItemCheckboxes(list).filter((c) => {
+          const pts = Number(c && c.points);
+          return Number.isFinite(pts) && pts !== 0;
+        });
+        const folderChk = getFolderCheckbox(list);
+        const folderPts = Number.isFinite(Number(folderChk && folderChk.points)) ? Number(folderChk.points) : 0;
+        let total = 0;
+        const walk = (node) => {
+          if (!node) return;
+          if (node.type === "item") {
+            if (node.checks && itemCbs.length > 0) {
+              for (const cb of itemCbs) {
+                if (node.checks[cb.id]) total += Number(cb.points);
+              }
+            }
+            return;
+          }
+          if (node.type === "folder") {
+            if (node.id !== "root" && folderPts !== 0 && node.checks && node.checks[FOLDER_DONE_ID]) {
+              total += folderPts;
+            }
+            if (Array.isArray(node.children)) {
+              for (const ch of node.children) walk(ch);
+            }
+          }
+        };
+        walk(root);
+        const rounded = Math.round(total * 1e6) / 1e6;
+        return Object.is(rounded, -0) ? 0 : rounded;
+      }
+
+      function formatPointsValue(val) {
+        const n = Number.isFinite(Number(val)) ? Math.round(Number(val) * 1e6) / 1e6 : 0;
+        return Object.is(n, -0) ? "0" : String(n);
       }
 
       function getLastCheckedColor(node, checkboxes) {
@@ -3235,6 +3335,20 @@
           }
         },
 
+        renderPointsBadge() {
+          const valEl = document.getElementById("tdl-points-value");
+          const unitEl = document.getElementById("tdl-points-unit");
+          const total = calculateTotalPoints(Store.data.tdlRoot, Store.data.tdlCheckboxes);
+          if (valEl) {
+            valEl.textContent = formatPointsValue(total);
+          }
+          if (unitEl) {
+            const unit = typeof Store.data.tdlPointUnit === "string" ? Store.data.tdlPointUnit.trim() : "pt";
+            unitEl.textContent = unit;
+            unitEl.style.display = unit ? "inline" : "none";
+          }
+        },
+
         /* ================= RENDERING ================= */
         renderAll(opts) {
           this.swipedNodeId = null;
@@ -3242,6 +3356,7 @@
           this.validateSelectionIntegrity();
           this.applyTheme(Store.data.tdlTheme);
           this.syncHideDimmedToggle();
+          this.renderPointsBadge();
           this.renderPane1();
           this.renderPane2();
           this.renderPane3();
@@ -4515,20 +4630,26 @@
         },
 
         renderCheckboxManager() {
+          const unitInp = document.getElementById("chk-point-unit-input");
+          if (unitInp) {
+            unitInp.value = typeof Store.data.tdlPointUnit === "string" ? Store.data.tdlPointUnit : "pt";
+          }
           const tbody = document.getElementById("chk-manager-tbody");
           const list = Store.data.tdlCheckboxes || [];
           if (list.length === 0) {
-            tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:var(--text-muted);">Chưa có checkbox nào. Bấm Thêm Checkbox bên dưới.</td></tr>`;
+            tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:var(--text-muted);">Chưa có checkbox nào. Bấm Thêm Checkbox bên dưới.</td></tr>`;
             return;
           }
           tbody.innerHTML = "";
           list.forEach((chk, idx) => {
             const isSystemFolderChk = chk.id === FOLDER_DONE_ID;
+            const ptsVal = Number.isFinite(Number(chk.points)) ? Number(chk.points) : 0;
             const tr = document.createElement("tr");
             tr.innerHTML = `
               <td><code>${escHtml(chk.id)}</code></td>
               <td><input type="color" class="chk-color-inp" value="${escHtml(chk.color)}" /></td>
-              <td><input type="text" class="tdl-input" value="${escHtml(chk.name)}" style="width:100%;" /></td>
+              <td><input type="text" class="tdl-input chk-name-inp" value="${escHtml(chk.name)}" style="width:100%;" /></td>
+              <td><input type="number" class="tdl-input chk-points-inp" step="any" value="${escHtml(String(ptsVal))}" title="Điểm cộng khi check" /></td>
               <td style="text-align:center;"><input type="checkbox" class="chk-dim-toggle" ${chk.dimOnCheck ? "checked" : ""} title="Ẩn (làm mờ &amp; xuống cuối) khi ấn" /></td>
               <td>${
                 isSystemFolderChk
@@ -4541,10 +4662,16 @@
               Store.save();
               this.renderAll();
             });
-            tr.querySelector('input[type="text"]').addEventListener("input", (e) => {
+            tr.querySelector(".chk-name-inp").addEventListener("input", (e) => {
               chk.name = e.target.value;
               Store.save();
               this.renderAll();
+            });
+            tr.querySelector(".chk-points-inp").addEventListener("input", (e) => {
+              const parsed = parseFloat(e.target.value);
+              chk.points = Number.isFinite(parsed) ? parsed : 0;
+              Store.save();
+              this.renderPointsBadge();
             });
             tr.querySelector(".chk-dim-toggle").addEventListener("change", (e) => {
               chk.dimOnCheck = e.target.checked;
@@ -4745,6 +4872,14 @@
             });
             hideWrap.addEventListener("pointerleave", () => this.hideChkTooltip());
           }
+          const unitInp = document.getElementById("chk-point-unit-input");
+          if (unitInp) {
+            unitInp.addEventListener("input", (e) => {
+              Store.data.tdlPointUnit = e.target.value;
+              Store.save();
+              this.renderPointsBadge();
+            });
+          }
           document.getElementById("btn-add-checkbox").addEventListener("click", () => {
             if (!Array.isArray(Store.data.tdlCheckboxes)) Store.data.tdlCheckboxes = [];
             Store.data.tdlCheckboxes.push({
@@ -4752,6 +4887,7 @@
               name: "Mới",
               color: "#4493f8",
               dimOnCheck: false,
+              points: 0,
             });
             Store.save();
             this.renderCheckboxManager();
@@ -5231,6 +5367,8 @@
         switchNodeTypeInTree,
         isNodeDimmed,
         getOrderedChildrenForRender,
+        calculateTotalPoints,
+        formatPointsValue,
         getLastCheckedColor,
         normalizeUrl,
         Store,
