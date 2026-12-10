@@ -12,6 +12,7 @@
   const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   const UB_MAX_ITEM_BYTES = 8000;
   const UB_MAX_TX_OPS = 10;
+  const UB_SESSION_LENGTH_HOURS = 8760; // 365 ngày
 
   // Isolate Userbase SDK session & seed keys per app so fitness_tracker and todolist can use different usernames on the same origin
   function installUserbaseStorageNamespace(prefix) {
@@ -673,6 +674,7 @@
       }
       const session = await window.userbase.init({
         appId: USERBASE_APP_ID,
+		sessionLength: UB_SESSION_LENGTH_HOURS,
         updateUserHandler: (payload) => {
           if (payload && payload.user) {
             this.ubUser = payload.user;
@@ -859,6 +861,7 @@
           email: cleanEmail,
           profile: { displayName: cleanUser },
           rememberMe: "local",
+		  sessionLength: UB_SESSION_LENGTH_HOURS,
         });
         this.ubUser = user;
         this.mode = "userbase";
@@ -897,6 +900,7 @@
           username: cleanUser,
           password: pw,
           rememberMe: "local",
+		  sessionLength: UB_SESSION_LENGTH_HOURS,
         });
         this.ubUser = user;
         this.mode = "userbase";

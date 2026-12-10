@@ -171,6 +171,7 @@
     <script type="text/javascript">
         const APP_ID = '3524161b-599a-4758-a7a5-b39b763cbb91'; 
         const YOUTUBE_API_KEY = 'AIzaSyBKy5iwnUFy6PUkmVyj2CCPQ08HjJ4r1TA'; 
+		const SESSION_LENGTH_HOURS = 8760;
         
         const DB_DATA = 'yt-tracker-data'; 
         const DB_HISTORY = 'yt-tracker-history'; 
@@ -183,7 +184,7 @@
         let pendingUncheck = null; // Trạng thái chờ xử lý khi hiện Alert Uncheck
 
         // AUTH & INIT
-        userbase.init({ appId: APP_ID })
+        userbase.init({ appId: APP_ID, sessionLength: SESSION_LENGTH_HOURS })
             .then((session) => {
                 if (session.user) {
                     currentUser = session.user;
@@ -212,14 +213,14 @@
 
         document.getElementById('login-form').addEventListener('submit', (e) => {
             e.preventDefault();
-            userbase.signIn({ username: document.getElementById('login-username').value, password: document.getElementById('login-password').value, rememberMe: 'local' })
+            userbase.signIn({ username: document.getElementById('login-username').value, password: document.getElementById('login-password').value, rememberMe: 'local', sessionLength: SESSION_LENGTH_HOURS })
             .then(user => { currentUser = user; showApp(user.username); })
             .catch(err => showError(err.message));
         });
 
         document.getElementById('signup-form').addEventListener('submit', (e) => {
             e.preventDefault();
-            userbase.signUp({ username: document.getElementById('signup-username').value, password: document.getElementById('signup-password').value, rememberMe: 'local' })
+            userbase.signUp({ username: document.getElementById('signup-username').value, password: document.getElementById('signup-password').value, rememberMe: 'local', sessionLength: SESSION_LENGTH_HOURS })
             .then(user => { currentUser = user; showApp(user.username); })
             .catch(err => showError(err.message));
         });
