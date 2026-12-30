@@ -1126,6 +1126,32 @@ select:focus, input:focus {
   border-color: var(--cat-color);
   background: rgba(177, 186, 196, 0.08);
 }
+.apply-edit-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--surface-3);
+  border: 1px solid var(--green);
+  color: var(--green);
+  border-radius: var(--radius);
+  padding: 5px 12px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.14s ease;
+  margin-left: 4px;
+}
+.apply-edit-btn:hover:not(:disabled) {
+  background: rgba(63, 185, 80, 0.14);
+}
+.apply-edit-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.apply-edit-btn.has-edits {
+  background: rgba(63, 185, 80, 0.16);
+  box-shadow: 0 0 0 1px rgba(63, 185, 80, 0.35);
+}
 
 .anatomy-workspace {
   display: flex;

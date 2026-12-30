@@ -1065,6 +1065,79 @@
       }
     },
 
+    async applyExerciseEditsToBackend() {
+      if (this.mode !== "backend" || !this.apiBase) {
+        throw new Error("Chỉ dùng được khi đang kết nối Python local server (Backend JSON).");
+      }
+      const exerciseNotes = (this.data && this.data.exerciseNotes) || {};
+      const deletedRefs = (this.data && this.data.deletedRefs) || {};
+      const resourceEdits = (this.data && this.data.resourceEdits) || {};
+
+      const r = await fetchWithTimeout(
+        `${this.apiBase}/api/exercises/apply-edits`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ exerciseNotes, deletedRefs, resourceEdits }),
+        },
+        15000
+      );
+      if (r.status === 404) {
+        throw new Error("server.py hiện tại chưa có endpoint /api/exercises/apply-edits. Hãy chạy file server.py mới nhất trong thư mục dự án.");
+      }
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || !j.ok) {
+        throw new Error(j.error || "Không thể ghi các chỉnh sửa vào database bài tập.");
+      }
+
+      // Sync in-memory window.EXERCISES_DATA so UI reflects baked changes immediately
+      const exData = window.EXERCISES_DATA;
+      if (exData && Array.isArray(exData.exercises)) {
+        for (const ex of exData.exercises) {
+          if (Object.prototype.hasOwnProperty.call(exerciseNotes, ex.id) && typeof exerciseNotes[ex.id] === "string" && exerciseNotes[ex.id].trim() !== "") {
+            ex.description = exerciseNotes[ex.id];
+          }
+          const del = deletedRefs[ex.id];
+          if (del && ex.refs) {
+            if (Array.isArray(del.youtube) && del.youtube.length && Array.isArray(ex.refs.youtube)) {
+              const delYt = new Set(del.youtube);
+              ex.refs.youtube = ex.refs.youtube.filter((v) => !delYt.has(v.url));
+            }
+            if (Array.isArray(del.resources) && del.resources.length && Array.isArray(ex.refs.resources)) {
+              const delRes = new Set(del.resources);
+              ex.refs.resources = ex.refs.resources.filter((item) => !delRes.has(item.url));
+            }
+          }
+        }
+      }
+      if (exData && resourceEdits && typeof resourceEdits === "object") {
+        if (!exData.resourceArticles || typeof exData.resourceArticles !== "object") {
+          exData.resourceArticles = {};
+        }
+        for (const url of Object.keys(resourceEdits)) {
+          const edit = resourceEdits[url];
+          if (!edit || typeof edit !== "object") continue;
+          if (!exData.resourceArticles[url]) {
+            exData.resourceArticles[url] = { summary: [], fullTranslation: "" };
+          }
+          if (Array.isArray(edit.summary)) {
+            exData.resourceArticles[url].summary = edit.summary.slice();
+          }
+          if (typeof edit.fullTranslation === "string") {
+            exData.resourceArticles[url].fullTranslation = edit.fullTranslation;
+          }
+        }
+      }
+
+      // Clear user-level overrides now that they are baked into exercises.json & exercises.js
+      this.data.exerciseNotes = {};
+      this.data.deletedRefs = {};
+      this.data.resourceEdits = {};
+      this.save();
+      await this.flushPendingSave();
+      return j;
+    },
+
     save() {
       if (this.mode === "local") {
         this.saveLocalData();

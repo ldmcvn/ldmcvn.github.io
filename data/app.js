@@ -475,6 +475,9 @@
         const srcEl = document.getElementById("imex-source-label");
         if (srcEl) srcEl.textContent = this.getImexSourceLabel(store);
       }
+      if (window.YOYGAnatomy && typeof window.YOYGAnatomy.updateApplyEditButton === "function") {
+        window.YOYGAnatomy.updateApplyEditButton();
+      }
     },
 
     setUserbaseAuthTab(tabName) {

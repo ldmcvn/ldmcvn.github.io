@@ -111,7 +111,8 @@
         {
           "title": "Nâng cấp độ khó",
           "type": "upgrade",
-          "description": "Một lần nữa, bắt đầu ở tư thế chuẩn bị của Classic Push Up, nhưng hạ người xuống cách mặt sàn trong khoảng 5 inch, y như thể bạn đang thực sự hít đất. Khi đã ở vị trí thấp nhất, dùng mũi chân đẩy người trượt về phía trước 6 đến 10 inch, giữ thân người song song với mặt sàn. Xem thử bạn trụ được bao lâu. Hoặc bạn có thể thực hiện thêm một nhịp hít đất sau mỗi lần lặp."
+          "description": "Một lần nữa, bắt đầu ở tư thế chuẩn bị của Classic Push Up, nhưng hạ người xuống cách mặt sàn trong khoảng 5 inch, y như thể bạn đang thực sự hít đất. Khi đã ở vị trí thấp nhất, dùng mũi chân đẩy người trượt về phía trước 6 đến 10 inch, giữ thân người song song với mặt sàn. Xem thử bạn trụ được bao lâu. Hoặc bạn có thể thực hiện thêm một nhịp hít đất sau mỗi lần lặp.",
+          "hideInPanel2": true
         }
       ],
       "images": [
@@ -244,12 +245,14 @@
         {
           "title": "Biến thể",
           "type": "variation",
-          "description": "Nếu bạn chưa sẵn sàng cho bài Classic Push Up, bạn có thể tập từng bước bằng cách đặt tay lên một bề mặt cao như mặt bàn, tủ ngăn kéo, tay vịn ghế sofa, hoặc tường. Bề mặt càng cao, động tác càng dễ. Đây là cách tập tiến bộ lên Classic Push Up vượt trội hơn hẳn so với việc quỳ gối xuống sàn để hít đất, bởi nó giúp bạn xây dựng sức mạnh cơ lõi quan trọng cần thiết.\n\nTương tự, kê cao chân sẽ khiến bài tập khó hơn, đồng thời tập trung nhiều áp lực hơn vào cơ vai. Từ một cuốn danh bạ điện thoại, bàn trà cho đến giường ngủ — bề mặt càng cao thì càng khó.\n\nMột cách tuyệt vời để tăng cường thêm cho lưng dưới (vùng thắt lưng) là chỉ để một chân chạm bề mặt đỡ, chân còn lại giơ lên không trung trong lúc hít đất. Bạn có thể đổi chân sau mỗi lần lặp hoặc mỗi hiệp."
+          "description": "Nếu bạn chưa sẵn sàng cho bài Classic Push Up, bạn có thể tập từng bước bằng cách đặt tay lên một bề mặt cao như mặt bàn, tủ ngăn kéo, tay vịn ghế sofa, hoặc tường. Bề mặt càng cao, động tác càng dễ. Đây là cách tập tiến bộ lên Classic Push Up vượt trội hơn hẳn so với việc quỳ gối xuống sàn để hít đất, bởi nó giúp bạn xây dựng sức mạnh cơ lõi quan trọng cần thiết.\n\nTương tự, kê cao chân sẽ khiến bài tập khó hơn, đồng thời tập trung nhiều áp lực hơn vào cơ vai. Từ một cuốn danh bạ điện thoại, bàn trà cho đến giường ngủ — bề mặt càng cao thì càng khó.\n\nMột cách tuyệt vời để tăng cường thêm cho lưng dưới (vùng thắt lưng) là chỉ để một chân chạm bề mặt đỡ, chân còn lại giơ lên không trung trong lúc hít đất. Bạn có thể đổi chân sau mỗi lần lặp hoặc mỗi hiệp.",
+          "hideInPanel2": true
         },
         {
           "title": "Nâng cấp độ khó",
           "type": "upgrade",
-          "description": "Hãy kê chân lên một bề mặt thiếu ổn định, chẳng hạn như một quả bóng rổ. Cách này vừa giúp tăng cường cơ lõi, vừa huy động thêm nhiều cơ ổn định ở cánh tay bạn.\n\nDù chân bạn đang đặt ở đâu, bạn luôn có thể tăng thêm kháng lực bằng cách đặt thêm vật nặng lên lưng như một chiếc ba lô nhét đầy sách, hay con trai, bạn gái hoặc vợ bạn — bất cứ thứ gì bạn nghĩ ra được."
+          "description": "Hãy kê chân lên một bề mặt thiếu ổn định, chẳng hạn như một quả bóng rổ. Cách này vừa giúp tăng cường cơ lõi, vừa huy động thêm nhiều cơ ổn định ở cánh tay bạn.\n\nDù chân bạn đang đặt ở đâu, bạn luôn có thể tăng thêm kháng lực bằng cách đặt thêm vật nặng lên lưng như một chiếc ba lô nhét đầy sách, hay con trai, bạn gái hoặc vợ bạn — bất cứ thứ gì bạn nghĩ ra được.",
+          "hideInPanel2": true
         }
       ],
       "images": [
@@ -448,7 +451,8 @@
         {
           "title": "Biến thể",
           "type": "variation",
-          "description": "Kê chân lên một bề mặt như bàn thấp hoặc giường sẽ tạo ra khác biệt rất lớn ở bài này."
+          "description": "Kê chân lên một bề mặt như bàn thấp hoặc giường sẽ tạo ra khác biệt rất lớn ở bài này.",
+          "hideInPanel2": true
         }
       ],
       "images": [
@@ -517,7 +521,8 @@
         {
           "title": "Biến thể",
           "type": "variation",
-          "description": "Kê cao chân hoặc kê cao tay để làm bài tập này khó hơn hoặc dễ hơn."
+          "description": "Kê cao chân hoặc kê cao tay để làm bài tập này khó hơn hoặc dễ hơn.",
+          "hideInPanel2": true
         }
       ],
       "images": [
@@ -571,7 +576,8 @@
         {
           "title": "Biến thể",
           "type": "variation",
-          "description": "Bề mặt càng thấp, lực đẩy bật phải càng mạnh và bạn sẽ càng xây dựng được nhiều sức mạnh bùng nổ hơn."
+          "description": "Bề mặt càng thấp, lực đẩy bật phải càng mạnh và bạn sẽ càng xây dựng được nhiều sức mạnh bùng nổ hơn.",
+          "hideInPanel2": true
         }
       ],
       "images": [
@@ -635,7 +641,8 @@
         {
           "title": "Nâng cấp độ khó",
           "type": "upgrade",
-          "description": "Thử bật tay lên những cuốn danh bạ điện thoại đặt ngay sát bên ngoài hoặc bên trong hai tay bạn, rồi đẩy bật khỏi chồng sách để tiếp đất trở lại mặt sàn, luân phiên qua lại giữa mặt sàn và chồng sách."
+          "description": "Thử bật tay lên những cuốn danh bạ điện thoại đặt ngay sát bên ngoài hoặc bên trong hai tay bạn, rồi đẩy bật khỏi chồng sách để tiếp đất trở lại mặt sàn, luân phiên qua lại giữa mặt sàn và chồng sách.",
+          "hideInPanel2": true
         }
       ],
       "images": [
@@ -762,7 +769,8 @@
         {
           "title": "Nâng cấp độ khó",
           "type": "upgrade",
-          "description": "Thử đặt cả hai tay lên cùng một quả bóng để tập trung vào cơ tay sau, hoặc lăn quả bóng từ tay này sang tay kia sau mỗi lần lặp. Bạn cũng có thể đặt mỗi tay lên một quả bóng rổ riêng biệt và hạ người xuống cho đến khi cơ ngực căng giãn hoàn toàn."
+          "description": "Thử đặt cả hai tay lên cùng một quả bóng để tập trung vào cơ tay sau, hoặc lăn quả bóng từ tay này sang tay kia sau mỗi lần lặp. Bạn cũng có thể đặt mỗi tay lên một quả bóng rổ riêng biệt và hạ người xuống cho đến khi cơ ngực căng giãn hoàn toàn.",
+          "hideInPanel2": true
         }
       ],
       "images": [
@@ -878,7 +886,8 @@
         {
           "title": "Nâng cấp độ khó",
           "type": "upgrade",
-          "description": "Đưa chân tiến gần hai tay hơn sẽ khiến bài này khó hơn. Hãy thử đặt tay chỉ cách bàn chân khoảng năm gang tay. Tự nhiên thôi, bạn càng đưa chân lại gần tay thì mông bạn sẽ càng ở trên cao hơn tại điểm thấp nhất của động tác. Hãy chống bằng nắm đấm để tăng biên độ chuyển động, và lót một chiếc khăn gấp gọn dưới nắm đấm cho êm."
+          "description": "Đưa chân tiến gần hai tay hơn sẽ khiến bài này khó hơn. Hãy thử đặt tay chỉ cách bàn chân khoảng năm gang tay. Tự nhiên thôi, bạn càng đưa chân lại gần tay thì mông bạn sẽ càng ở trên cao hơn tại điểm thấp nhất của động tác. Hãy chống bằng nắm đấm để tăng biên độ chuyển động, và lót một chiếc khăn gấp gọn dưới nắm đấm cho êm.",
+          "hideInPanel2": true
         }
       ],
       "images": [
@@ -947,12 +956,14 @@
         {
           "title": "Biến thể",
           "type": "variation",
-          "description": "Để dễ hơn, hãy thử dang hai chân rộng hơn độ rộng vai. Để dễ hơn nữa, hãy đặt hai tay lên một bề mặt cao như bàn trà.\n\nNgoài ra, từ vị trí thấp nhất khi lưng đang võng, ngực và mắt hướng về phía trước, bạn chỉ cần nhấc thẳng mông lên cao trở lại mà không cần đảo ngược trọn vẹn cả quỹ đạo nếu phần đó quá khó hoặc bạn đã thấm mệt. Động tác này hơi giống bài nâng tạ đơn thẳng ra trước mặt — chỉ khác là huy động nhiều cơ hơn — cực kỳ tốt cho cơ vai trước. Làm thêm mười cái kiểu này là cách tuyệt vời để vắt kiệt sức sau khi bạn đã chạm ngưỡng mỏi cơ hoàn toàn ở một hiệp Dive Bombers chuẩn."
+          "description": "Để dễ hơn, hãy thử dang hai chân rộng hơn độ rộng vai. Để dễ hơn nữa, hãy đặt hai tay lên một bề mặt cao như bàn trà.\n\nNgoài ra, từ vị trí thấp nhất khi lưng đang võng, ngực và mắt hướng về phía trước, bạn chỉ cần nhấc thẳng mông lên cao trở lại mà không cần đảo ngược trọn vẹn cả quỹ đạo nếu phần đó quá khó hoặc bạn đã thấm mệt. Động tác này hơi giống bài nâng tạ đơn thẳng ra trước mặt — chỉ khác là huy động nhiều cơ hơn — cực kỳ tốt cho cơ vai trước. Làm thêm mười cái kiểu này là cách tuyệt vời để vắt kiệt sức sau khi bạn đã chạm ngưỡng mỏi cơ hoàn toàn ở một hiệp Dive Bombers chuẩn.",
+          "hideInPanel2": true
         },
         {
           "title": "Nâng cấp độ khó",
           "type": "upgrade",
-          "description": "Hãy thực hiện Dive Bombers với chỉ một chân chạm đất."
+          "description": "Hãy thực hiện Dive Bombers với chỉ một chân chạm đất.",
+          "hideInPanel2": true
         }
       ],
       "images": [
@@ -1025,12 +1036,14 @@
         {
           "title": "Biến thể",
           "type": "variation",
-          "description": "Bài tập này sẽ dễ hơn nếu bạn đặt tay nhích lên trước một chút so với ngang eo, gần về phía khung sườn hơn."
+          "description": "Bài tập này sẽ dễ hơn nếu bạn đặt tay nhích lên trước một chút so với ngang eo, gần về phía khung sườn hơn.",
+          "hideInPanel2": true
         },
         {
           "title": "Nâng cấp độ khó",
           "type": "upgrade",
-          "description": "Hãy kê chân lên một bề mặt thấp như một cuốn danh bạ điện thoại. Tăng dần độ cao của bề mặt khi bạn khỏe hơn.\n\nBạn cũng nên thử chỉ chống một chân xuống đất, chân kia giơ lên không trung. Đổ người về phía trước và dồn ít trọng lượng nhất có thể lên chân đang chạm đất. Khi bạn ngày càng thành thạo kiểu hít đất này, cuối cùng bạn sẽ nhấc được hẳn bàn chân khỏi sàn, và lúc đó bạn đã sẵn sàng cho bài hít đất tối thượng: The Planche."
+          "description": "Hãy kê chân lên một bề mặt thấp như một cuốn danh bạ điện thoại. Tăng dần độ cao của bề mặt khi bạn khỏe hơn.\n\nBạn cũng nên thử chỉ chống một chân xuống đất, chân kia giơ lên không trung. Đổ người về phía trước và dồn ít trọng lượng nhất có thể lên chân đang chạm đất. Khi bạn ngày càng thành thạo kiểu hít đất này, cuối cùng bạn sẽ nhấc được hẳn bàn chân khỏi sàn, và lúc đó bạn đã sẵn sàng cho bài hít đất tối thượng: The Planche.",
+          "hideInPanel2": true
         }
       ],
       "images": [
@@ -1167,7 +1180,8 @@
         {
           "title": "Nâng cấp độ khó",
           "type": "upgrade",
-          "description": "Để tăng độ khó và tập trung nhiều hơn vào cơ vai, hãy kê cao chân. Hoặc thử nhấc chân cùng bên với cánh tay đang chống sàn lên khỏi mặt đất. Bạn cũng có thể thử tập One-Arm Dive Bombers (Hít đất bổ nhào một tay)!"
+          "description": "Để tăng độ khó và tập trung nhiều hơn vào cơ vai, hãy kê cao chân. Hoặc thử nhấc chân cùng bên với cánh tay đang chống sàn lên khỏi mặt đất. Bạn cũng có thể thử tập One-Arm Dive Bombers (Hít đất bổ nhào một tay)!",
+          "hideInPanel2": true
         }
       ],
       "images": [
@@ -1295,12 +1309,14 @@
         {
           "title": "Biến thể",
           "type": "variation",
-          "description": "Bạn có thể làm bài tập này dễ hơn bằng cách gập đầu gối, thu bàn chân lại gần hơn và đặt cả lòng bàn chân áp phẳng xuống sàn phía trước mặt."
+          "description": "Bạn có thể làm bài tập này dễ hơn bằng cách gập đầu gối, thu bàn chân lại gần hơn và đặt cả lòng bàn chân áp phẳng xuống sàn phía trước mặt.",
+          "hideInPanel2": true
         },
         {
           "title": "Nâng cấp độ khó",
           "type": "upgrade",
-          "description": "Đặt chân lên một chiếc ghế, thùng hộp, giường, bàn hoặc bề mặt cao hơn sẽ khiến bài tập khó hơn nhiều. Bạn cũng có thể đặt thêm vật nặng lên đùi."
+          "description": "Đặt chân lên một chiếc ghế, thùng hộp, giường, bàn hoặc bề mặt cao hơn sẽ khiến bài tập khó hơn nhiều. Bạn cũng có thể đặt thêm vật nặng lên đùi.",
+          "hideInPanel2": true
         }
       ],
       "images": [
@@ -1525,7 +1541,8 @@
         {
           "title": "Nâng cấp độ khó",
           "type": "upgrade",
-          "description": "Giữ hông ở vị trí cao nhất trong ba giây trước khi hạ xuống."
+          "description": "Giữ hông ở vị trí cao nhất trong ba giây trước khi hạ xuống.",
+          "hideInPanel2": true
         }
       ],
       "images": [
@@ -1634,7 +1651,8 @@
         {
           "title": "Biến thể",
           "type": "variation",
-          "description": "Bạn có thể làm bài tập này dễ hơn bằng cách đặt tay lên một bề mặt cao hơn. Đặt chân lên một bề mặt cao hơn sẽ khiến bài tập khó hơn. Dù tập theo biến thể nào, hãy luôn giữ mông đẩy thật cao lên trời và góc gập 90 độ ở thắt lưng."
+          "description": "Bạn có thể làm bài tập này dễ hơn bằng cách đặt tay lên một bề mặt cao hơn. Đặt chân lên một bề mặt cao hơn sẽ khiến bài tập khó hơn. Dù tập theo biến thể nào, hãy luôn giữ mông đẩy thật cao lên trời và góc gập 90 độ ở thắt lưng.",
+          "hideInPanel2": true
         }
       ],
       "images": [
@@ -1703,12 +1721,14 @@
         {
           "title": "Biến thể",
           "type": "variation",
-          "description": "Để bài tập dễ hơn một chút, bạn có thể đặt hai tay gần thẳng hàng dọc chứ chưa cần thẳng tuyệt đối. Hãy tưởng tượng có một đường thẳng dọc vô hình chạy dọc giữa cơ thể trên sàn. Đặt hai bàn tay ở hai bên đường thẳng tưởng tượng này — tay phải hơi lệch sang phải một chút, tay trái hơi lệch sang trái một chút. Đây là cách tuyệt vời để bắt đầu làm quen với bài tập cho đến khi bạn xây dựng đủ sức mạnh và khả năng giữ thăng bằng cần thiết để xếp hai tay thẳng hàng dọc hoàn toàn."
+          "description": "Để bài tập dễ hơn một chút, bạn có thể đặt hai tay gần thẳng hàng dọc chứ chưa cần thẳng tuyệt đối. Hãy tưởng tượng có một đường thẳng dọc vô hình chạy dọc giữa cơ thể trên sàn. Đặt hai bàn tay ở hai bên đường thẳng tưởng tượng này — tay phải hơi lệch sang phải một chút, tay trái hơi lệch sang trái một chút. Đây là cách tuyệt vời để bắt đầu làm quen với bài tập cho đến khi bạn xây dựng đủ sức mạnh và khả năng giữ thăng bằng cần thiết để xếp hai tay thẳng hàng dọc hoàn toàn.",
+          "hideInPanel2": true
         },
         {
           "title": "Nâng cấp độ khó",
           "type": "upgrade",
-          "description": "Nếu tay phải là tay đặt dưới xương ức, hãy nhấc chân trái lên khỏi mặt đất hoặc bề mặt bạn đang đặt chân. Đổi chân khi bạn đổi tay. Kê cao chân lên bàn cà phê hoặc vật tương tự cũng tạo ra khác biệt rất lớn."
+          "description": "Nếu tay phải là tay đặt dưới xương ức, hãy nhấc chân trái lên khỏi mặt đất hoặc bề mặt bạn đang đặt chân. Đổi chân khi bạn đổi tay. Kê cao chân lên bàn cà phê hoặc vật tương tự cũng tạo ra khác biệt rất lớn.",
+          "hideInPanel2": true
         }
       ],
       "images": [
@@ -1762,7 +1782,8 @@
         {
           "title": "Biến thể",
           "type": "variation",
-          "description": "Người mới tập nên bắt đầu với một bề mặt cao ngang tầm mặt, chẳng hạn như nóc tủ hoặc bệ lò sưởi cao. Bề mặt càng thấp, bài tập càng trở nên khó hơn."
+          "description": "Người mới tập nên bắt đầu với một bề mặt cao ngang tầm mặt, chẳng hạn như nóc tủ hoặc bệ lò sưởi cao. Bề mặt càng thấp, bài tập càng trở nên khó hơn.",
+          "hideInPanel2": true
         }
       ],
       "images": [
@@ -1821,12 +1842,14 @@
         {
           "title": "Biến thể",
           "type": "variation",
-          "description": "Bạn có thể dùng chân đẩy nhẹ khỏi mặt sàn để trợ lực giúp động tác dễ hơn. Hoặc đặt một chiếc ghế phía sau, gập gối, đặt hai bàn chân lên ghế và dùng chân hỗ trợ đẩy người lên. Nếu có thể, hãy thử nhấc chân khỏi ghế trong pha hạ người có kiểm soát (negative) và tự hãm tốc độ hạ xuống. Đây là cách tuyệt vời để rèn sức mạnh tiến tới thực hiện bài tập này không cần trợ lực."
+          "description": "Bạn có thể dùng chân đẩy nhẹ khỏi mặt sàn để trợ lực giúp động tác dễ hơn. Hoặc đặt một chiếc ghế phía sau, gập gối, đặt hai bàn chân lên ghế và dùng chân hỗ trợ đẩy người lên. Nếu có thể, hãy thử nhấc chân khỏi ghế trong pha hạ người có kiểm soát (negative) và tự hãm tốc độ hạ xuống. Đây là cách tuyệt vời để rèn sức mạnh tiến tới thực hiện bài tập này không cần trợ lực.",
+          "hideInPanel2": true
         },
         {
           "title": "Nâng cấp độ khó",
           "type": "upgrade",
-          "description": "Bạn có thể đeo thêm một chiếc ba lô có trọng lượng để tăng độ khó cho bài tập này."
+          "description": "Bạn có thể đeo thêm một chiếc ba lô có trọng lượng để tăng độ khó cho bài tập này.",
+          "hideInPanel2": true
         }
       ],
       "images": [
@@ -1893,7 +1916,8 @@
         {
           "title": "Nâng cấp độ khó",
           "type": "upgrade",
-          "description": "Bạn có thể biến động tác này thành một bài tập cơ tay sau cực kỳ hiệu quả bằng cách giữ nguyên ở vị trí cao nhất, rồi chỉ gập tay hạ đầu xuống chạm sàn như trong hình bên phải, sau đó đẩy ngược người lên lại, thực hiện nhiều lần lặp nhất có thể."
+          "description": "Bạn có thể biến động tác này thành một bài tập cơ tay sau cực kỳ hiệu quả bằng cách giữ nguyên ở vị trí cao nhất, rồi chỉ gập tay hạ đầu xuống chạm sàn như trong hình bên phải, sau đó đẩy ngược người lên lại, thực hiện nhiều lần lặp nhất có thể.",
+          "hideInPanel2": true
         }
       ],
       "images": [
@@ -1959,7 +1983,8 @@
         {
           "title": "Biến thể",
           "type": "variation",
-          "description": "Xoay vòng tròn khi duỗi thẳng hai tay ra phía trước mặt sẽ chuyển trọng tâm sang cơ vai trước. Còn nếu bạn gập người về trước, dang thẳng hai tay sang hai bên và đánh tay lên xuống như vỗ cánh, lực sẽ tập trung vào cơ vai sau. Bạn cũng có thể xoay cánh tay khi giơ thẳng hai tay lên qua đầu."
+          "description": "Xoay vòng tròn khi duỗi thẳng hai tay ra phía trước mặt sẽ chuyển trọng tâm sang cơ vai trước. Còn nếu bạn gập người về trước, dang thẳng hai tay sang hai bên và đánh tay lên xuống như vỗ cánh, lực sẽ tập trung vào cơ vai sau. Bạn cũng có thể xoay cánh tay khi giơ thẳng hai tay lên qua đầu.",
+          "hideInPanel2": true
         }
       ],
       "images": [
@@ -2024,7 +2049,8 @@
         {
           "title": "Nâng cấp độ khó",
           "type": "upgrade",
-          "description": "Đặt hai tay lên một hoặc hai bề mặt kê cao để đầu bạn có thể hạ sâu hơn mức bàn tay, giúp tăng biên độ chuyển động. Ví dụ, kéo một chiếc ghế lại gần tay vịn ghế sofa hoặc ghế futon, đặt hai tay lên tay vịn, gác hai chân lên ghế, gập người ở thắt lưng sao cho mông chổng cao lên trời, chân và lưng giữ thẳng, rồi hạ vai xuống cho đến khi tay vịn chạm vào sau gáy bạn.\n\nBạn cũng có thể đặt chân lên một chiếc ghế và đặt mỗi tay lên một chiếc ghế khác, rồi hạ đầu và vai xuống khoảng trống giữa hai chiếc ghế ở điểm thấp nhất của động tác. Hoặc đặt hai thùng hộp đầy, từ điển hay danh bạ điện thoại xuống sàn để kê tay."
+          "description": "Đặt hai tay lên một hoặc hai bề mặt kê cao để đầu bạn có thể hạ sâu hơn mức bàn tay, giúp tăng biên độ chuyển động. Ví dụ, kéo một chiếc ghế lại gần tay vịn ghế sofa hoặc ghế futon, đặt hai tay lên tay vịn, gác hai chân lên ghế, gập người ở thắt lưng sao cho mông chổng cao lên trời, chân và lưng giữ thẳng, rồi hạ vai xuống cho đến khi tay vịn chạm vào sau gáy bạn.\n\nBạn cũng có thể đặt chân lên một chiếc ghế và đặt mỗi tay lên một chiếc ghế khác, rồi hạ đầu và vai xuống khoảng trống giữa hai chiếc ghế ở điểm thấp nhất của động tác. Hoặc đặt hai thùng hộp đầy, từ điển hay danh bạ điện thoại xuống sàn để kê tay.",
+          "hideInPanel2": true
         }
       ],
       "images": [
@@ -2146,7 +2172,8 @@
         {
           "title": "Nâng cấp độ khó",
           "type": "upgrade",
-          "description": "Thử thực hiện Overhead Press ngay khi đang giữ ở điểm thấp nhất của bài Squat, Front hoặc Back Lunge, hay Bulgarian Split Squat."
+          "description": "Thử thực hiện Overhead Press ngay khi đang giữ ở điểm thấp nhất của bài Squat, Front hoặc Back Lunge, hay Bulgarian Split Squat.",
+          "hideInPanel2": true
         }
       ],
       "images": [
@@ -2211,7 +2238,8 @@
         {
           "title": "Nâng cấp độ khó",
           "type": "upgrade",
-          "description": "Chỉ cần thử đẩy và giữ hai tay trên cao lâu nhất có thể, sau đó thả lỏng nghỉ mười lăm giây rồi lặp lại."
+          "description": "Chỉ cần thử đẩy và giữ hai tay trên cao lâu nhất có thể, sau đó thả lỏng nghỉ mười lăm giây rồi lặp lại.",
+          "hideInPanel2": true
         }
       ],
       "images": [
@@ -2275,7 +2303,8 @@
         {
           "title": "Biến thể",
           "type": "variation",
-          "description": "Để tác động thêm vào cơ cầu vai, hãy mở rộng biên độ chuyển động bằng cách đưa hai tay đi hết một vòng cung 180 độ cho đến khi hai bàn tay (hoặc hộp đồ hộp hay bình nước) chạm nhau phía trên đầu. Khi hai tay đi qua mức song song với sàn, xoay cổ tay sao cho ngón cái hướng lên trên."
+          "description": "Để tác động thêm vào cơ cầu vai, hãy mở rộng biên độ chuyển động bằng cách đưa hai tay đi hết một vòng cung 180 độ cho đến khi hai bàn tay (hoặc hộp đồ hộp hay bình nước) chạm nhau phía trên đầu. Khi hai tay đi qua mức song song với sàn, xoay cổ tay sao cho ngón cái hướng lên trên.",
+          "hideInPanel2": true
         }
       ],
       "images": [
@@ -2340,7 +2369,8 @@
         {
           "title": "Biến thể",
           "type": "variation",
-          "description": "Bạn cũng có thể tập bài này khi ngồi trên ghế, mép ghế sofa, giường hoặc bề mặt khác. Chỉ cần đảm bảo giữ lưng thẳng (ưỡn ngực ra) và thắt lưng gập một góc khoảng 45 độ."
+          "description": "Bạn cũng có thể tập bài này khi ngồi trên ghế, mép ghế sofa, giường hoặc bề mặt khác. Chỉ cần đảm bảo giữ lưng thẳng (ưỡn ngực ra) và thắt lưng gập một góc khoảng 45 độ.",
+          "hideInPanel2": true
         }
       ],
       "images": [
@@ -2450,7 +2480,8 @@
         {
           "title": "Nâng cấp độ khó",
           "type": "upgrade",
-          "description": "Cầm thêm các bình sữa gallon, bình nước, danh bạ điện thoại, hộp đồ hộp, gạch bê tông, ba lô nhồi đá, hoặc bất cứ vật nặng nào khác."
+          "description": "Cầm thêm các bình sữa gallon, bình nước, danh bạ điện thoại, hộp đồ hộp, gạch bê tông, ba lô nhồi đá, hoặc bất cứ vật nặng nào khác.",
+          "hideInPanel2": true
         }
       ],
       "images": [
@@ -2505,12 +2536,14 @@
         {
           "title": "Biến thể",
           "type": "variation",
-          "description": "Để tập trung lực vào cơ tay sau, đặt hai bàn tay sát nhau và tạo hình tam giác bằng các ngón tay. Bạn cũng có thể thử nhún vai ngay khi đang ở tư thế trồng chuối để phát triển thêm cơ cầu vai.\n\nVà một khi bạn đã thành thạo Handstand Push Ups, bạn có thể thử tập trồng chuối tĩnh một tay (One-Handed Handstands). Đặt một bàn tay ngay dưới đầu và nhấc tay kia lên khỏi mặt đất. Giữ tư thế này lâu nhất có thể, sau đó đổi sang tay kia. Dang rộng hai chân trong lúc tập sẽ giúp bạn giữ thăng bằng dễ hơn. Bài này thực sự đánh gục cơ vai và các cơ ổn định của bạn."
+          "description": "Để tập trung lực vào cơ tay sau, đặt hai bàn tay sát nhau và tạo hình tam giác bằng các ngón tay. Bạn cũng có thể thử nhún vai ngay khi đang ở tư thế trồng chuối để phát triển thêm cơ cầu vai.\n\nVà một khi bạn đã thành thạo Handstand Push Ups, bạn có thể thử tập trồng chuối tĩnh một tay (One-Handed Handstands). Đặt một bàn tay ngay dưới đầu và nhấc tay kia lên khỏi mặt đất. Giữ tư thế này lâu nhất có thể, sau đó đổi sang tay kia. Dang rộng hai chân trong lúc tập sẽ giúp bạn giữ thăng bằng dễ hơn. Bài này thực sự đánh gục cơ vai và các cơ ổn định của bạn.",
+          "hideInPanel2": true
         },
         {
           "title": "Nâng cấp độ khó",
           "type": "upgrade",
-          "description": "Hạ người xuống cho đến khi mũi bạn chạm nhẹ xuống sàn.\n\nMột khi đã đủ khỏe, bạn có thể tăng biên độ chuyển động bằng cách đặt hai bàn tay lên các bề mặt kê cao như danh bạ điện thoại, gạch bê tông hoặc ghế, rồi hạ đầu xuống sâu hết mức có thể vào khoảng giữa hai bề mặt đó. Hãy đảm bảo chỉ sử dụng những bề mặt cực kỳ vững chắc.\n\nThử tập Handstand Push Ups quay lưng vào tường (mặt hướng ra ngoài). Bắt đầu ở tư thế đứng, mặt quay về phía tường. Gập người xuống và đặt hai tay cách tường khoảng 6–9 inch với các ngón tay hướng về phía tường, sau đó đá chân vung lên qua đầu. Cố gắng kiểm soát tốt đôi chân và đừng đập mạnh gót chân vào tường nếu có thể tránh được. Cách lên tường này sẽ chuẩn bị cho bạn kỹ năng tự bật lên trồng chuối mà không cần tường hỗ trợ. Thực hiện động tác đẩy giống như Handstand Push Up thông thường. Để thoát khỏi tư thế trồng chuối dựa tường này, hạ từng chân một xuống có kiểm soát rồi đứng dậy."
+          "description": "Hạ người xuống cho đến khi mũi bạn chạm nhẹ xuống sàn.\n\nMột khi đã đủ khỏe, bạn có thể tăng biên độ chuyển động bằng cách đặt hai bàn tay lên các bề mặt kê cao như danh bạ điện thoại, gạch bê tông hoặc ghế, rồi hạ đầu xuống sâu hết mức có thể vào khoảng giữa hai bề mặt đó. Hãy đảm bảo chỉ sử dụng những bề mặt cực kỳ vững chắc.\n\nThử tập Handstand Push Ups quay lưng vào tường (mặt hướng ra ngoài). Bắt đầu ở tư thế đứng, mặt quay về phía tường. Gập người xuống và đặt hai tay cách tường khoảng 6–9 inch với các ngón tay hướng về phía tường, sau đó đá chân vung lên qua đầu. Cố gắng kiểm soát tốt đôi chân và đừng đập mạnh gót chân vào tường nếu có thể tránh được. Cách lên tường này sẽ chuẩn bị cho bạn kỹ năng tự bật lên trồng chuối mà không cần tường hỗ trợ. Thực hiện động tác đẩy giống như Handstand Push Up thông thường. Để thoát khỏi tư thế trồng chuối dựa tường này, hạ từng chân một xuống có kiểm soát rồi đứng dậy.",
+          "hideInPanel2": true
         }
       ],
       "images": [
@@ -2632,12 +2665,14 @@
         {
           "title": "Biến thể",
           "type": "variation",
-          "description": "Để làm bài tập này dễ hơn, hãy lùi bàn chân về phía sau. Bạn thậm chí có thể bắt đầu với mũi chân đặt ngay mép cửa. Khi sức mạnh tăng lên, hãy nhích bàn chân tiến dần về phía trước, từng inch một. Hãy nhớ rằng bàn chân bạn càng ở xa về phía trước so với hai tay thì bài tập này càng khó.\n\nBạn có thể thực hiện bài này với kiểu cầm sấp tay, cầm ngửa tay hoặc cầm ngang. Cầm sấp tay (lòng bàn tay hướng xuống dưới) sẽ tác động nhiều hơn vào mặt ngoài cẳng tay (cơ duỗi cẳng tay). Cầm ngang (lòng bàn tay hướng vào phía cánh cửa) sẽ càng tăng thêm trọng tâm vào mặt ngoài cẳng tay. Trong khi đó, thực hiện với kiểu cầm ngửa tay sẽ chuyển trọng tâm sang mặt trong cẳng tay (cơ gập cẳng tay).\n\nGiữ khuỷu tay khép xuống và ép sát vào khung sườn, thực sự ép chặt xương bả vai ở điểm cao nhất của động tác, rồi duỗi giãn chúng ra hết cỡ ở điểm thấp nhất sẽ giúp tập trung bài tập nhiều hơn vào phần lưng. Việc kéo ngực về phía hai tay sẽ tác động vào lưng trên, cơ vai sau và cơ tay trước nhiều hơn so với việc kéo bụng về phía hai tay—cách này sẽ chuyển trọng tâm sang phần lưng dưới.\n\nĐể tăng sức mạnh cầm nắm, bạn có thể vòng một chiếc khăn quanh hai tay nắm cửa như trong hình và nắm lấy khăn sát tay nắm cửa nhất có thể. Xoay cổ tay sao cho lòng bàn tay hơi hướng lên trên (xoay ngửa cổ tay / supination) khi bạn kéo người vào phía cánh cửa; cách này sẽ huy động thêm các nhóm cơ cẳng tay khác và tác động vào cơ tay trước từ nhiều góc độ khác nhau.\n\nĐể cầm nắm dễ dàng hơn, bạn có thể vòng một chiếc khăn lớn hơn hoặc một sợi dây thừng quanh hai tay nắm cửa rồi buộc hai đầu lại với nhau, tạo thành một vòng nhỏ để nắm vào.\n\nĐể tăng kháng lực, nếu bạn quấn một chiếc khăn cỡ thường quanh hai tay nắm cửa và nắm khăn ở vị trí cách tay nắm cửa hẳn một foot, trong khi vẫn giữ bàn chân ngay dưới tay nắm cửa, bài tập sẽ trở nên khó hơn nhiều và thực sự đốt cháy cơ tay trước lẫn lưng của bạn. Một lần nữa, bàn chân bạn càng ở xa về phía trước so với hai tay thì bài tập càng khó.\n\nBài tập này cũng có thể thực hiện với lan can, thân cây nhỏ, đầu giá để xe đạp, cột biển báo đường phố, trụ ban công, cột đèn, hoặc bất kỳ loại cột nào cắm chắc xuống đất. Tôi luôn có thể tìm thấy thứ gì đó để tập Let Me In's dù đang ở bất cứ đâu. Tất cả những gì bạn thực sự cần là một vật chắc chắn để bám vào, cao ngang thắt lưng, đặt dọc hay ngang đều được—miễn là cho phép bạn đặt chân bên dưới hoặc kẹp xung quanh nó. Hãy sáng tạo lên. Bạn có thể tập có khăn hoặc không khăn, thậm chí chỉ cần một sợi dây thừng dày có thắt nút ở hai đầu để tay không bị trượt ra.\n\nMột cách khác nữa để tăng kháng lực là hạ thấp vị trí đặt tay, hoặc thậm chí gác chân lên một vật nào đó cao hơn mặt đất. Ví dụ, ban công tòa chung cư của tôi có một hàng lan can lưới bao quanh. Tôi đặt tay lên thanh vịn trên cùng—cao ngang thắt lưng—rồi móc chân vào phần lưới, cách mặt đất khoảng mười inch, sau đó ngả người ra sau, đẩy mông ra xa hết cỡ và bắt đầu kéo liên tục. Thực tế là có vô số cách khác nhau để tập Let Me In's, nhưng hãy tự giúp mình bằng cách bắt đầu từ kỹ thuật cơ bản trước. Đơn giản là chẳng có bài nào tốt hơn để phát triển toàn diện mọi cơ bắp ở lưng và cơ tay trước của bạn đâu."
+          "description": "Để làm bài tập này dễ hơn, hãy lùi bàn chân về phía sau. Bạn thậm chí có thể bắt đầu với mũi chân đặt ngay mép cửa. Khi sức mạnh tăng lên, hãy nhích bàn chân tiến dần về phía trước, từng inch một. Hãy nhớ rằng bàn chân bạn càng ở xa về phía trước so với hai tay thì bài tập này càng khó.\n\nBạn có thể thực hiện bài này với kiểu cầm sấp tay, cầm ngửa tay hoặc cầm ngang. Cầm sấp tay (lòng bàn tay hướng xuống dưới) sẽ tác động nhiều hơn vào mặt ngoài cẳng tay (cơ duỗi cẳng tay). Cầm ngang (lòng bàn tay hướng vào phía cánh cửa) sẽ càng tăng thêm trọng tâm vào mặt ngoài cẳng tay. Trong khi đó, thực hiện với kiểu cầm ngửa tay sẽ chuyển trọng tâm sang mặt trong cẳng tay (cơ gập cẳng tay).\n\nGiữ khuỷu tay khép xuống và ép sát vào khung sườn, thực sự ép chặt xương bả vai ở điểm cao nhất của động tác, rồi duỗi giãn chúng ra hết cỡ ở điểm thấp nhất sẽ giúp tập trung bài tập nhiều hơn vào phần lưng. Việc kéo ngực về phía hai tay sẽ tác động vào lưng trên, cơ vai sau và cơ tay trước nhiều hơn so với việc kéo bụng về phía hai tay—cách này sẽ chuyển trọng tâm sang phần lưng dưới.\n\nĐể tăng sức mạnh cầm nắm, bạn có thể vòng một chiếc khăn quanh hai tay nắm cửa như trong hình và nắm lấy khăn sát tay nắm cửa nhất có thể. Xoay cổ tay sao cho lòng bàn tay hơi hướng lên trên (xoay ngửa cổ tay / supination) khi bạn kéo người vào phía cánh cửa; cách này sẽ huy động thêm các nhóm cơ cẳng tay khác và tác động vào cơ tay trước từ nhiều góc độ khác nhau.\n\nĐể cầm nắm dễ dàng hơn, bạn có thể vòng một chiếc khăn lớn hơn hoặc một sợi dây thừng quanh hai tay nắm cửa rồi buộc hai đầu lại với nhau, tạo thành một vòng nhỏ để nắm vào.\n\nĐể tăng kháng lực, nếu bạn quấn một chiếc khăn cỡ thường quanh hai tay nắm cửa và nắm khăn ở vị trí cách tay nắm cửa hẳn một foot, trong khi vẫn giữ bàn chân ngay dưới tay nắm cửa, bài tập sẽ trở nên khó hơn nhiều và thực sự đốt cháy cơ tay trước lẫn lưng của bạn. Một lần nữa, bàn chân bạn càng ở xa về phía trước so với hai tay thì bài tập càng khó.\n\nBài tập này cũng có thể thực hiện với lan can, thân cây nhỏ, đầu giá để xe đạp, cột biển báo đường phố, trụ ban công, cột đèn, hoặc bất kỳ loại cột nào cắm chắc xuống đất. Tôi luôn có thể tìm thấy thứ gì đó để tập Let Me In's dù đang ở bất cứ đâu. Tất cả những gì bạn thực sự cần là một vật chắc chắn để bám vào, cao ngang thắt lưng, đặt dọc hay ngang đều được—miễn là cho phép bạn đặt chân bên dưới hoặc kẹp xung quanh nó. Hãy sáng tạo lên. Bạn có thể tập có khăn hoặc không khăn, thậm chí chỉ cần một sợi dây thừng dày có thắt nút ở hai đầu để tay không bị trượt ra.\n\nMột cách khác nữa để tăng kháng lực là hạ thấp vị trí đặt tay, hoặc thậm chí gác chân lên một vật nào đó cao hơn mặt đất. Ví dụ, ban công tòa chung cư của tôi có một hàng lan can lưới bao quanh. Tôi đặt tay lên thanh vịn trên cùng—cao ngang thắt lưng—rồi móc chân vào phần lưới, cách mặt đất khoảng mười inch, sau đó ngả người ra sau, đẩy mông ra xa hết cỡ và bắt đầu kéo liên tục. Thực tế là có vô số cách khác nhau để tập Let Me In's, nhưng hãy tự giúp mình bằng cách bắt đầu từ kỹ thuật cơ bản trước. Đơn giản là chẳng có bài nào tốt hơn để phát triển toàn diện mọi cơ bắp ở lưng và cơ tay trước của bạn đâu.",
+          "hideInPanel2": true
         },
         {
           "title": "Nâng cấp độ khó",
           "type": "upgrade",
-          "description": "Hãy thử tập Let Me In's bằng từng tay một! Điều này sẽ tạo ra sự khác biệt thực sự cho sức mạnh cơ cẳng tay, cơ tay trước và cơ xô của bạn. Có nhiều cách để làm điều này, và mỗi cách đều có lợi ích riêng. Nắm cả hai đầu của một chiếc khăn quấn quanh hai tay nắm cửa là cách tuyệt vời để tăng lực nắm và sức mạnh cẳng tay, cũng giống như việc bám vào bất kỳ cạnh nào của khung cửa nhô ra. Bạn cũng có thể dùng bất kỳ loại ống hay cột nào cắm chắc xuống đất, hoặc thậm chí một thân cây nhỏ. Cứ dang chân kẹp lấy nó như bình thường. Tay vịn cầu thang hay xà đơn cao ngang thắt lưng cũng rất tuyệt. Bạn cũng có thể treo một chiếc vòng thể dục dụng cụ (olympic ring) vào hầu như bất cứ đâu để tập. Lần đầu tiên tôi tập bài này bằng một tay, tôi đã uốn một chiếc móc áo sao cho nó móc được quanh cả hai tay nắm ở hai mặt cửa, rồi quấn một chiếc khăn nhỏ quanh phần \"tay cầm\" để nắm cho êm tay. Bạn cũng có thể làm tương tự bằng cách vòng một sợi dây đai hoặc dây thừng quanh tay nắm cửa, thân cây, lan can hay bất kỳ loại cột nào ở bất cứ đâu."
+          "description": "Hãy thử tập Let Me In's bằng từng tay một! Điều này sẽ tạo ra sự khác biệt thực sự cho sức mạnh cơ cẳng tay, cơ tay trước và cơ xô của bạn. Có nhiều cách để làm điều này, và mỗi cách đều có lợi ích riêng. Nắm cả hai đầu của một chiếc khăn quấn quanh hai tay nắm cửa là cách tuyệt vời để tăng lực nắm và sức mạnh cẳng tay, cũng giống như việc bám vào bất kỳ cạnh nào của khung cửa nhô ra. Bạn cũng có thể dùng bất kỳ loại ống hay cột nào cắm chắc xuống đất, hoặc thậm chí một thân cây nhỏ. Cứ dang chân kẹp lấy nó như bình thường. Tay vịn cầu thang hay xà đơn cao ngang thắt lưng cũng rất tuyệt. Bạn cũng có thể treo một chiếc vòng thể dục dụng cụ (olympic ring) vào hầu như bất cứ đâu để tập. Lần đầu tiên tôi tập bài này bằng một tay, tôi đã uốn một chiếc móc áo sao cho nó móc được quanh cả hai tay nắm ở hai mặt cửa, rồi quấn một chiếc khăn nhỏ quanh phần \"tay cầm\" để nắm cho êm tay. Bạn cũng có thể làm tương tự bằng cách vòng một sợi dây đai hoặc dây thừng quanh tay nắm cửa, thân cây, lan can hay bất kỳ loại cột nào ở bất cứ đâu.",
+          "hideInPanel2": true
         }
       ],
       "images": [
@@ -2707,12 +2742,14 @@
         {
           "title": "Biến thể",
           "type": "variation",
-          "description": "Co gối và đặt phẳng cả hai bàn chân xuống sàn, kéo chân lại gần thân người hơn sẽ giúp động tác này dễ hơn.\n\nCầm tay rộng hơn sẽ tập trung nhiều hơn vào cơ xô, còn cầm hẹp hơn sẽ dồn vào cơ tay trước.\n\nBạn có thể thực hiện bài này với kiểu cầm sấp tay, cầm ngửa tay hoặc cầm ngang. Cầm sấp tay—bằng cách nắm thanh ngang hoặc mép đầu bàn sao cho lòng bàn tay hướng về phía bàn chân—sẽ đặt nhiều trọng tâm hơn vào mặt ngoài cẳng tay (cơ duỗi cẳng tay). Cầm ngang sao cho lòng bàn tay hướng vào phía thân người—ví dụ như nằm dưới một chiếc bàn và nắm vào hai cạnh đối diện của nó—sẽ càng tập trung nhiều hơn nữa vào mặt ngoài cẳng tay. Trong khi đó, thực hiện với kiểu \"Cầm ngửa tay\" (Reverse Grip)—như trong hình bên trái—sẽ chuyển trọng tâm sang mặt trong cẳng tay (cơ gập cẳng tay)."
+          "description": "Co gối và đặt phẳng cả hai bàn chân xuống sàn, kéo chân lại gần thân người hơn sẽ giúp động tác này dễ hơn.\n\nCầm tay rộng hơn sẽ tập trung nhiều hơn vào cơ xô, còn cầm hẹp hơn sẽ dồn vào cơ tay trước.\n\nBạn có thể thực hiện bài này với kiểu cầm sấp tay, cầm ngửa tay hoặc cầm ngang. Cầm sấp tay—bằng cách nắm thanh ngang hoặc mép đầu bàn sao cho lòng bàn tay hướng về phía bàn chân—sẽ đặt nhiều trọng tâm hơn vào mặt ngoài cẳng tay (cơ duỗi cẳng tay). Cầm ngang sao cho lòng bàn tay hướng vào phía thân người—ví dụ như nằm dưới một chiếc bàn và nắm vào hai cạnh đối diện của nó—sẽ càng tập trung nhiều hơn nữa vào mặt ngoài cẳng tay. Trong khi đó, thực hiện với kiểu \"Cầm ngửa tay\" (Reverse Grip)—như trong hình bên trái—sẽ chuyển trọng tâm sang mặt trong cẳng tay (cơ gập cẳng tay).",
+          "hideInPanel2": true
         },
         {
           "title": "Nâng cấp độ khó",
           "type": "upgrade",
-          "description": "Gác chân lên một vật gì đó như chiếc bàn nhỏ hoặc ghế sẽ thực sự tạo ra khác biệt lớn ở đây. Chỉ cần nhớ giữ thẳng lưng, và chỉ hơi gập hông cùng chân một chút nếu bạn thực sự cần để hoàn thành động tác.\n\nBạn cũng có thể nhấc một chân lên không trung trong suốt hiệp tập để tác động nhiều hơn vào cơ đùi trước và cơ bụng, đồng thời kích thích cả cơ mông và cơ đùi sau vì chân còn lại đặt trên điểm tựa phải đạp mạnh xuống để giữ cơ thể thẳng trong suốt bài tập.\n\nTìm chỗ để tập Let Me Up's:\n\nHãy nhìn quanh nhà và phát huy sự sáng tạo. Lần đầu tôi tập bài này là bằng cách gác một cán chổi chắc chắn ngang qua đỉnh hai chiếc loa thùng cao, như trong hình. Bạn cũng có thể dùng cây lau nhà hoặc bất kỳ thanh sào nào không bị gãy. Bạn chỉ cần gác nó ngang qua hai bề mặt bằng nhau đủ cao để thanh ngang nằm cao hơn tầm với cánh tay tính từ mặt sàn: ghế, bàn, tủ hồ sơ, thứ gì cũng được. Trừ khi bạn có một thanh sào cực kỳ cứng cáp, hãy đặt hai bề mặt tựa chỉ rộng hơn chiều rộng vai một chút thôi. Đảm bảo thanh ngang đứng vững và không bị trượt sang bên này hay bên kia. (Nếu cần, và nếu bề mặt tựa làm bằng gỗ, bạn có thể đóng hai chiếc đinh nhỏ kẹp hai bên cán chổi trên mỗi bề mặt để cố định nó, rồi khi tập xong, nếu muốn thì chỉ việc nhổ đinh ra cất đi cho lần sau.)\n\nNhà có sẵn một đôi nạng cũ không? Hãy gác chúng ngang qua hai bề mặt theo hai chiều ngược nhau sao cho hai tay cầm cách nhau khoảng một foot và nằm ngay trên ngực bạn, rồi bắt tay vào tập thôi! Nạng là dụng cụ hoàn hảo tuyệt đối cho bài tập này.\n\nTuy nhiên, hãy nhớ rằng bạn thậm chí chẳng cần bất kỳ loại thanh sào nào. Bạn hoàn toàn có thể dùng bàn ăn hoặc bàn làm việc. Đây là cách tôi hay dùng khi đi công tác và tập luyện trong phòng khách sạn. Nằm ngửa dưới sàn bên dưới một chiếc bàn đủ cao để mặt bàn cách bạn ít nhất một sải tay. Ngực bạn phải nằm dưới mép đầu bàn, còn đầu thò ra ngoài nhìn lên trần nhà. Sau đó, chỉ việc với tay lên nắm lấy mép bàn. Giống như mô tả ở trên, giữ gót chân cố định trên sàn, kéo người lên cho đến khi ngực chạm vào mặt dưới của bàn. Hạ người xuống từ từ cho đến khi hai tay duỗi thẳng và bạn thực sự cảm nhận được độ căng giãn ở lưng. Nếu bàn không quá rộng, bạn cũng có thể nắm vào hai cạnh đối diện của bàn rồi kéo người lên. Thậm chí bạn có thể tập kiểu cầm ngửa tay bằng cách đảo ngược tư thế nằm dưới bàn—nói cách khác, nằm sao cho đầu bạn ở dưới gầm bàn còn thân và chân duỗi ra phía ngoài. Chỉ cần với tay lên nắm mép bàn theo kiểu cầm ngửa tay và chiến thôi!\n\nCuối cùng, bạn không nhất thiết phải có, nhưng nếu muốn, bạn có thể mua một thanh xà đơn gắn cửa trên Amazon.com với giá chưa tới $20 để tập cả Pull Ups lẫn Let Me Ups ngay tại khung cửa. Hầu hết các thanh xà đơn gắn cửa đều đi kèm hai cặp ngàm lắp ở hai độ cao khác nhau. Hãy gắn một cặp ở độ cao lý tưởng cho Pull Ups và cặp còn lại ở độ cao phù hợp cho Let Me Ups, khoảng ngang thắt lưng. Sau đó bạn cũng có thể dùng luôn thanh xà này để tập Let Me In's nếu muốn."
+          "description": "Gác chân lên một vật gì đó như chiếc bàn nhỏ hoặc ghế sẽ thực sự tạo ra khác biệt lớn ở đây. Chỉ cần nhớ giữ thẳng lưng, và chỉ hơi gập hông cùng chân một chút nếu bạn thực sự cần để hoàn thành động tác.\n\nBạn cũng có thể nhấc một chân lên không trung trong suốt hiệp tập để tác động nhiều hơn vào cơ đùi trước và cơ bụng, đồng thời kích thích cả cơ mông và cơ đùi sau vì chân còn lại đặt trên điểm tựa phải đạp mạnh xuống để giữ cơ thể thẳng trong suốt bài tập.\n\nTìm chỗ để tập Let Me Up's:\n\nHãy nhìn quanh nhà và phát huy sự sáng tạo. Lần đầu tôi tập bài này là bằng cách gác một cán chổi chắc chắn ngang qua đỉnh hai chiếc loa thùng cao, như trong hình. Bạn cũng có thể dùng cây lau nhà hoặc bất kỳ thanh sào nào không bị gãy. Bạn chỉ cần gác nó ngang qua hai bề mặt bằng nhau đủ cao để thanh ngang nằm cao hơn tầm với cánh tay tính từ mặt sàn: ghế, bàn, tủ hồ sơ, thứ gì cũng được. Trừ khi bạn có một thanh sào cực kỳ cứng cáp, hãy đặt hai bề mặt tựa chỉ rộng hơn chiều rộng vai một chút thôi. Đảm bảo thanh ngang đứng vững và không bị trượt sang bên này hay bên kia. (Nếu cần, và nếu bề mặt tựa làm bằng gỗ, bạn có thể đóng hai chiếc đinh nhỏ kẹp hai bên cán chổi trên mỗi bề mặt để cố định nó, rồi khi tập xong, nếu muốn thì chỉ việc nhổ đinh ra cất đi cho lần sau.)\n\nNhà có sẵn một đôi nạng cũ không? Hãy gác chúng ngang qua hai bề mặt theo hai chiều ngược nhau sao cho hai tay cầm cách nhau khoảng một foot và nằm ngay trên ngực bạn, rồi bắt tay vào tập thôi! Nạng là dụng cụ hoàn hảo tuyệt đối cho bài tập này.\n\nTuy nhiên, hãy nhớ rằng bạn thậm chí chẳng cần bất kỳ loại thanh sào nào. Bạn hoàn toàn có thể dùng bàn ăn hoặc bàn làm việc. Đây là cách tôi hay dùng khi đi công tác và tập luyện trong phòng khách sạn. Nằm ngửa dưới sàn bên dưới một chiếc bàn đủ cao để mặt bàn cách bạn ít nhất một sải tay. Ngực bạn phải nằm dưới mép đầu bàn, còn đầu thò ra ngoài nhìn lên trần nhà. Sau đó, chỉ việc với tay lên nắm lấy mép bàn. Giống như mô tả ở trên, giữ gót chân cố định trên sàn, kéo người lên cho đến khi ngực chạm vào mặt dưới của bàn. Hạ người xuống từ từ cho đến khi hai tay duỗi thẳng và bạn thực sự cảm nhận được độ căng giãn ở lưng. Nếu bàn không quá rộng, bạn cũng có thể nắm vào hai cạnh đối diện của bàn rồi kéo người lên. Thậm chí bạn có thể tập kiểu cầm ngửa tay bằng cách đảo ngược tư thế nằm dưới bàn—nói cách khác, nằm sao cho đầu bạn ở dưới gầm bàn còn thân và chân duỗi ra phía ngoài. Chỉ cần với tay lên nắm mép bàn theo kiểu cầm ngửa tay và chiến thôi!\n\nCuối cùng, bạn không nhất thiết phải có, nhưng nếu muốn, bạn có thể mua một thanh xà đơn gắn cửa trên Amazon.com với giá chưa tới $20 để tập cả Pull Ups lẫn Let Me Ups ngay tại khung cửa. Hầu hết các thanh xà đơn gắn cửa đều đi kèm hai cặp ngàm lắp ở hai độ cao khác nhau. Hãy gắn một cặp ở độ cao lý tưởng cho Pull Ups và cặp còn lại ở độ cao phù hợp cho Let Me Ups, khoảng ngang thắt lưng. Sau đó bạn cũng có thể dùng luôn thanh xà này để tập Let Me In's nếu muốn.",
+          "hideInPanel2": true
         }
       ],
       "images": [
@@ -2782,12 +2819,14 @@
         {
           "title": "Biến thể",
           "type": "variation",
-          "description": "Vẫn chưa làm được một cái Pull Up nào? Hãy dùng một vật kê, chẳng hạn như một chiếc ghế, đặt phía sau để gác chân lên với đầu gối co, nhờ đó bạn có thể dùng chân hỗ trợ bản thân trong suốt động tác. Sau khi đã tập như vậy một thời gian, hoặc nếu cách này quá dễ, hãy thử nhảy lên vị trí cao nhất của động tác Pull Up và tập trung vào pha hạ người có kiểm soát (negative) bằng cách hạ mình xuống thật chậm và thật chắc. Cứ kiên trì như vậy cho đến khi bạn xây dựng đủ sức mạnh để tự kéo mình lên mà không cần trợ giúp.\n\nGiống như với Let Me Up's, cầm xà rộng hơn sẽ tập trung vào cơ xô còn cầm hẹp hơn sẽ dồn nhiều hơn vào cơ tay trước. Bạn có thể tập kiểu cầm sấp tay hoặc cầm ngửa tay, trong đó kiểu cầm ngửa tay—lòng bàn tay hướng về phía mặt bạn—sẽ đặt nhiều trọng tâm hơn vào mặt trong cẳng tay (cơ gập cẳng tay)."
+          "description": "Vẫn chưa làm được một cái Pull Up nào? Hãy dùng một vật kê, chẳng hạn như một chiếc ghế, đặt phía sau để gác chân lên với đầu gối co, nhờ đó bạn có thể dùng chân hỗ trợ bản thân trong suốt động tác. Sau khi đã tập như vậy một thời gian, hoặc nếu cách này quá dễ, hãy thử nhảy lên vị trí cao nhất của động tác Pull Up và tập trung vào pha hạ người có kiểm soát (negative) bằng cách hạ mình xuống thật chậm và thật chắc. Cứ kiên trì như vậy cho đến khi bạn xây dựng đủ sức mạnh để tự kéo mình lên mà không cần trợ giúp.\n\nGiống như với Let Me Up's, cầm xà rộng hơn sẽ tập trung vào cơ xô còn cầm hẹp hơn sẽ dồn nhiều hơn vào cơ tay trước. Bạn có thể tập kiểu cầm sấp tay hoặc cầm ngửa tay, trong đó kiểu cầm ngửa tay—lòng bàn tay hướng về phía mặt bạn—sẽ đặt nhiều trọng tâm hơn vào mặt trong cẳng tay (cơ gập cẳng tay).",
+          "hideInPanel2": true
         },
         {
           "title": "Nâng cấp độ khó",
           "type": "upgrade",
-          "description": "Để tăng độ khó cho Pull Ups, hãy đeo thêm một chiếc ba lô nặng. Bạn chỉ cần rất ít trọng lượng là đã đủ biến bài tập này trở nên khó nhằn hơn rất nhiều rồi. Hoặc kéo người lên cho đến khi xương ức chạm vào thanh xà, và giữ nguyên tư thế đó vài giây trước khi hạ người xuống."
+          "description": "Để tăng độ khó cho Pull Ups, hãy đeo thêm một chiếc ba lô nặng. Bạn chỉ cần rất ít trọng lượng là đã đủ biến bài tập này trở nên khó nhằn hơn rất nhiều rồi. Hoặc kéo người lên cho đến khi xương ức chạm vào thanh xà, và giữ nguyên tư thế đó vài giây trước khi hạ người xuống.",
+          "hideInPanel2": true
         }
       ],
       "images": [
@@ -2853,7 +2892,8 @@
         {
           "title": "Biến thể",
           "type": "variation",
-          "description": "Tập từng tay một."
+          "description": "Tập từng tay một.",
+          "hideInPanel2": true
         }
       ],
       "images": [
@@ -2913,7 +2953,8 @@
         {
           "title": "Biến thể",
           "type": "variation",
-          "description": "Bạn cũng có thể tập bài này với kiểu cầm ngang để tập trung nhiều hơn vào mặt ngoài cẳng tay, rất giống bài cuốn tạ búa (hammer curls). Chỉ cần nắm chặt tay thành nắm đấm bên dưới gờ bạn đang kéo sao cho ngón cái và ngón trỏ hướng lên trên và chạm vào gờ, giống như trong hình. Nếu chỗ bạn có lan can cầu thang nằm ngang hoặc tay vịn có các thanh con tiện, chỉ cần mỗi tay nắm lấy phần đỉnh của một thanh con tiện rồi bắt đầu tập, cố gắng theo đúng nghĩa đen là giật tung cả lan can lên trong suốt bài tập."
+          "description": "Bạn cũng có thể tập bài này với kiểu cầm ngang để tập trung nhiều hơn vào mặt ngoài cẳng tay, rất giống bài cuốn tạ búa (hammer curls). Chỉ cần nắm chặt tay thành nắm đấm bên dưới gờ bạn đang kéo sao cho ngón cái và ngón trỏ hướng lên trên và chạm vào gờ, giống như trong hình. Nếu chỗ bạn có lan can cầu thang nằm ngang hoặc tay vịn có các thanh con tiện, chỉ cần mỗi tay nắm lấy phần đỉnh của một thanh con tiện rồi bắt đầu tập, cố gắng theo đúng nghĩa đen là giật tung cả lan can lên trong suốt bài tập.",
+          "hideInPanel2": true
         }
       ],
       "images": [
@@ -2967,7 +3008,8 @@
         {
           "title": "Biến thể",
           "type": "variation",
-          "description": "Tập cuốn tay với lòng bàn tay hướng xuống dưới sẽ làm bài tập khó hơn kha khá và nhấn mạnh nhiều hơn vào mặt ngoài cẳng tay (cơ duỗi cẳng tay)."
+          "description": "Tập cuốn tay với lòng bàn tay hướng xuống dưới sẽ làm bài tập khó hơn kha khá và nhấn mạnh nhiều hơn vào mặt ngoài cẳng tay (cơ duỗi cẳng tay).",
+          "hideInPanel2": true
         }
       ],
       "images": [
@@ -3084,7 +3126,8 @@
         {
           "title": "Biến thể",
           "type": "variation",
-          "description": "Một cách tuyệt vời để làm săn chắc cả hai mặt cẳng tay cùng lúc, đồng thời tăng lực cầm nắm, là cầm vật đó duỗi thẳng ra trước mặt rồi xoay lật nó qua lại liên tục, hết sấp lại ngửa. Thỉnh thoảng tôi vẫn làm động tác này ngay sau một hiệp Forearm Curls thông thường."
+          "description": "Một cách tuyệt vời để làm săn chắc cả hai mặt cẳng tay cùng lúc, đồng thời tăng lực cầm nắm, là cầm vật đó duỗi thẳng ra trước mặt rồi xoay lật nó qua lại liên tục, hết sấp lại ngửa. Thỉnh thoảng tôi vẫn làm động tác này ngay sau một hiệp Forearm Curls thông thường.",
+          "hideInPanel2": true
         }
       ],
       "images": [
@@ -3266,7 +3309,8 @@
         {
           "title": "Nâng cấp độ khó",
           "type": "upgrade",
-          "description": "Đừng đổi chân luân phiên, mà hãy tập liên tục trên từng chân một cho đến khi mỏi rã rời rồi mới đổi sang chân kia."
+          "description": "Đừng đổi chân luân phiên, mà hãy tập liên tục trên từng chân một cho đến khi mỏi rã rời rồi mới đổi sang chân kia.",
+          "hideInPanel2": true
         }
       ],
       "images": [
@@ -3329,7 +3373,8 @@
         {
           "title": "Nâng cấp độ khó",
           "type": "upgrade",
-          "description": "Đừng đổi chân luân phiên, mà hãy tập liên tục từng chân một cho đến khi cơ nóng rát như lửa đốt rồi mới đổi sang chân kia."
+          "description": "Đừng đổi chân luân phiên, mà hãy tập liên tục từng chân một cho đến khi cơ nóng rát như lửa đốt rồi mới đổi sang chân kia.",
+          "hideInPanel2": true
         }
       ],
       "images": [
@@ -3489,7 +3534,8 @@
         {
           "title": "Nâng cấp độ khó",
           "type": "upgrade",
-          "description": "Hãy thực hiện trên một bề mặt mềm như chiếc gối hoặc đệm ghế sofa để thử thách khả năng giữ thăng bằng của bạn. Bạn cũng có thể đeo thêm ba lô nặng. Hoặc kết thúc mỗi lần lặp bằng một cú bật nhảy. Động tác Romanian Dead Lift và cú bật nhảy phải nối tiếp nhau thành một chuyển động mượt mà. Tiếp đất bằng cả hai chân. Hãy thử nhảy lên một vật cao nếu bạn đủ khỏe!"
+          "description": "Hãy thực hiện trên một bề mặt mềm như chiếc gối hoặc đệm ghế sofa để thử thách khả năng giữ thăng bằng của bạn. Bạn cũng có thể đeo thêm ba lô nặng. Hoặc kết thúc mỗi lần lặp bằng một cú bật nhảy. Động tác Romanian Dead Lift và cú bật nhảy phải nối tiếp nhau thành một chuyển động mượt mà. Tiếp đất bằng cả hai chân. Hãy thử nhảy lên một vật cao nếu bạn đủ khỏe!",
+          "hideInPanel2": true
         }
       ],
       "images": [
@@ -3542,7 +3588,8 @@
         {
           "title": "Nâng cấp độ khó",
           "type": "upgrade",
-          "description": "Thực hiện bài tập này bằng từng chân một."
+          "description": "Thực hiện bài tập này bằng từng chân một.",
+          "hideInPanel2": true
         }
       ],
       "images": [
@@ -3611,7 +3658,8 @@
         {
           "title": "Nâng cấp độ khó",
           "type": "upgrade",
-          "description": "Khi bạn đã làm được một phút ngon ơ, hãy thử tập với mắt mở nhưng ngửa đầu ra sau, nhìn thẳng lên trần nhà phía trên. Và một khi đã chinh phục được mức đó trong một phút, hãy thử vừa ngửa đầu nhìn lên vừa nhắm mắt lại.\n\nTiếp theo, hãy thử đứng trên một chiếc gối dày hoặc bề mặt mềm khác, ngửa đầu ra sau, nhắm mắt lại. Và khi đã thuần thục cả mức đó rồi, hãy thử đứng trên một bề mặt cong như một khúc gỗ tròn xem sao!"
+          "description": "Khi bạn đã làm được một phút ngon ơ, hãy thử tập với mắt mở nhưng ngửa đầu ra sau, nhìn thẳng lên trần nhà phía trên. Và một khi đã chinh phục được mức đó trong một phút, hãy thử vừa ngửa đầu nhìn lên vừa nhắm mắt lại.\n\nTiếp theo, hãy thử đứng trên một chiếc gối dày hoặc bề mặt mềm khác, ngửa đầu ra sau, nhắm mắt lại. Và khi đã thuần thục cả mức đó rồi, hãy thử đứng trên một bề mặt cong như một khúc gỗ tròn xem sao!",
+          "hideInPanel2": true
         }
       ],
       "images": [
@@ -3723,7 +3771,8 @@
         {
           "title": "Nâng cấp độ khó",
           "type": "upgrade",
-          "description": "Tập bài này bằng một tay sẽ thực sự ép bạn phải vận dụng cơ đùi sau ở mức tối đa, và giảm phụ thuộc rất nhiều vào cơ tay để hãm đà rơi cũng như đẩy người lên. Hãy thử dùng tay ngày càng ít đi, cho đến khi bạn hầu như chẳng cần đẩy bằng tay nữa. Cuối cùng, bạn có thể thử thực hiện mà không cần dùng tay chút nào luôn!"
+          "description": "Tập bài này bằng một tay sẽ thực sự ép bạn phải vận dụng cơ đùi sau ở mức tối đa, và giảm phụ thuộc rất nhiều vào cơ tay để hãm đà rơi cũng như đẩy người lên. Hãy thử dùng tay ngày càng ít đi, cho đến khi bạn hầu như chẳng cần đẩy bằng tay nữa. Cuối cùng, bạn có thể thử thực hiện mà không cần dùng tay chút nào luôn!",
+          "hideInPanel2": true
         }
       ],
       "images": [
@@ -3793,12 +3842,14 @@
         {
           "title": "Biến thể",
           "type": "variation",
-          "description": "Nếu lúc đầu việc ngồi xổm sâu hết cỡ quá khó, bạn chỉ cần hạ người xuống sâu nhất trong khả năng của mình, cho đến khi phát triển đủ sức mạnh và độ dẻo dai cần thiết để hạ người xuống hết biên độ.\n\nNếu cần, bạn có thể vịn tay vào một vật cao ngang thắt lưng để giữ thăng bằng và hỗ trợ đẩy người đứng dậy.\n\nNếu bạn đặt hai bàn chân gần nhau hơn (và/hoặc xoay mũi chân hướng ra ngoài), bài tập sẽ tập trung nhiều hơn vào nhóm cơ mặt trong đùi; trong khi nếu đứng hai chân rộng hơn vai (và/hoặc mũi chân hướng thẳng về trước hay hơi xoay vào trong), bài tập sẽ tác động nhiều hơn vào mặt ngoài đùi."
+          "description": "Nếu lúc đầu việc ngồi xổm sâu hết cỡ quá khó, bạn chỉ cần hạ người xuống sâu nhất trong khả năng của mình, cho đến khi phát triển đủ sức mạnh và độ dẻo dai cần thiết để hạ người xuống hết biên độ.\n\nNếu cần, bạn có thể vịn tay vào một vật cao ngang thắt lưng để giữ thăng bằng và hỗ trợ đẩy người đứng dậy.\n\nNếu bạn đặt hai bàn chân gần nhau hơn (và/hoặc xoay mũi chân hướng ra ngoài), bài tập sẽ tập trung nhiều hơn vào nhóm cơ mặt trong đùi; trong khi nếu đứng hai chân rộng hơn vai (và/hoặc mũi chân hướng thẳng về trước hay hơi xoay vào trong), bài tập sẽ tác động nhiều hơn vào mặt ngoài đùi.",
+          "hideInPanel2": true
         },
         {
           "title": "Nâng cấp độ khó",
           "type": "upgrade",
-          "description": "Đeo thêm một chiếc ba lô nặng, hoặc thậm chí để bạn tập, bạn gái, vợ hay con nhỏ ngồi lên vai bạn."
+          "description": "Đeo thêm một chiếc ba lô nặng, hoặc thậm chí để bạn tập, bạn gái, vợ hay con nhỏ ngồi lên vai bạn.",
+          "hideInPanel2": true
         }
       ],
       "images": [
@@ -3865,7 +3916,8 @@
         {
           "title": "Nâng cấp độ khó",
           "type": "upgrade",
-          "description": "Thử ôm thêm một vật nặng."
+          "description": "Thử ôm thêm một vật nặng.",
+          "hideInPanel2": true
         }
       ],
       "images": [
@@ -4028,7 +4080,8 @@
         {
           "title": "Biến thể",
           "type": "variation",
-          "description": "Thử thực hiện bài này khi kiễng trên các đầu ngón chân."
+          "description": "Thử thực hiện bài này khi kiễng trên các đầu ngón chân.",
+          "hideInPanel2": true
         }
       ],
       "images": [
@@ -4141,12 +4194,14 @@
         {
           "title": "Biến thể",
           "type": "variation",
-          "description": "Để bài tập dễ hơn một chút, hãy đứng sẵn hai chân tách rộng trước sau như đang ở giữa sải bước. Nếu cần, vịn tay vào ghế hoặc bề mặt vững chắc nào đó để giữ thăng bằng. Phân bổ trọng lượng đều lên cả hai bàn chân, từ từ hạ hông xuống cho đến khi cả hai đầu gối tạo góc 90 độ và đầu gối chân sau gần chạm sàn. Một lần nữa, không để đầu gối chân trước vượt quá mũi chân. Đạp lực qua gót bàn chân trước, siết cơ mông và nâng người trở lại vị trí ban đầu mà không khóa khớp gối.\n\nBạn cũng có thể giảm độ khó bằng cách chùng chân bước lên một bậc thang hoặc chiếc bàn thấp đặt trước mặt. Sau đó nâng dần lên cho đến khi thực hiện được trên mặt đất.\n\nNếu có không gian rộng, bạn thậm chí có thể tập \"Walking Lunges\" (Chùng chân bước đi) bằng cách bước chân trái lên trước như mô tả ở trên, nhưng thay vì thu chân trái về vị trí cũ, bạn bước chân phải lên ngang với chân trái. Sau đó tiếp tục bước chân phải lên trước và lặp lại chuyển động. Cứ tiếp tục \"đi bộ\" như vậy cho đến khi không thể đi thêm được nữa.\n\nBack Lunges (Chùng chân lùi) được thực hiện bằng cách bước một bước lớn về phía sau thay vì bước lên trước. Tương tự, gập gối và hạ hông cho đến khi đầu gối chân sau gần chạm đất. Sau đó dùng bàn chân trước đẩy người đứng lên và bước chân sau lên để hai bàn chân khép sát nhau trở lại."
+          "description": "Để bài tập dễ hơn một chút, hãy đứng sẵn hai chân tách rộng trước sau như đang ở giữa sải bước. Nếu cần, vịn tay vào ghế hoặc bề mặt vững chắc nào đó để giữ thăng bằng. Phân bổ trọng lượng đều lên cả hai bàn chân, từ từ hạ hông xuống cho đến khi cả hai đầu gối tạo góc 90 độ và đầu gối chân sau gần chạm sàn. Một lần nữa, không để đầu gối chân trước vượt quá mũi chân. Đạp lực qua gót bàn chân trước, siết cơ mông và nâng người trở lại vị trí ban đầu mà không khóa khớp gối.\n\nBạn cũng có thể giảm độ khó bằng cách chùng chân bước lên một bậc thang hoặc chiếc bàn thấp đặt trước mặt. Sau đó nâng dần lên cho đến khi thực hiện được trên mặt đất.\n\nNếu có không gian rộng, bạn thậm chí có thể tập \"Walking Lunges\" (Chùng chân bước đi) bằng cách bước chân trái lên trước như mô tả ở trên, nhưng thay vì thu chân trái về vị trí cũ, bạn bước chân phải lên ngang với chân trái. Sau đó tiếp tục bước chân phải lên trước và lặp lại chuyển động. Cứ tiếp tục \"đi bộ\" như vậy cho đến khi không thể đi thêm được nữa.\n\nBack Lunges (Chùng chân lùi) được thực hiện bằng cách bước một bước lớn về phía sau thay vì bước lên trước. Tương tự, gập gối và hạ hông cho đến khi đầu gối chân sau gần chạm đất. Sau đó dùng bàn chân trước đẩy người đứng lên và bước chân sau lên để hai bàn chân khép sát nhau trở lại.",
+          "hideInPanel2": true
         },
         {
           "title": "Nâng cấp độ khó",
           "type": "upgrade",
-          "description": "Thử cầm thêm bình nước, bao cát hoặc bất cứ vật nặng nào bạn kiếm được. Cứ cầm xuôi thẳng xuống hai bên thân người. Hoặc nhét đồ nặng vào ba lô rồi đeo lên lưng. Chỉ cần thêm một chút trọng lượng thôi cũng sẽ khiến việc giữ thăng bằng khó hơn nhiều và bắt cơ bắp phải làm việc vất vả hơn hẳn. Bạn cũng có thể tập \"Overhead Lunges\" (Chùng chân giơ tạ qua đầu) bằng cách cầm hai vật nặng hoặc một vật nặng như chiếc ba lô đầy đồ giơ thẳng qua đầu với hai khuỷu tay duỗi thẳng khóa khớp."
+          "description": "Thử cầm thêm bình nước, bao cát hoặc bất cứ vật nặng nào bạn kiếm được. Cứ cầm xuôi thẳng xuống hai bên thân người. Hoặc nhét đồ nặng vào ba lô rồi đeo lên lưng. Chỉ cần thêm một chút trọng lượng thôi cũng sẽ khiến việc giữ thăng bằng khó hơn nhiều và bắt cơ bắp phải làm việc vất vả hơn hẳn. Bạn cũng có thể tập \"Overhead Lunges\" (Chùng chân giơ tạ qua đầu) bằng cách cầm hai vật nặng hoặc một vật nặng như chiếc ba lô đầy đồ giơ thẳng qua đầu với hai khuỷu tay duỗi thẳng khóa khớp.",
+          "hideInPanel2": true
         }
       ],
       "images": [
@@ -4214,12 +4269,14 @@
         {
           "title": "Biến thể",
           "type": "variation",
-          "description": "Bạn cũng có thể tập Side Lunges bằng cách giữ cố định hai bàn chân ở tư thế đứng rộng, như trong bức ảnh ở giữa. Đơn giản là không thu chân về vị trí ban đầu, mà tiếp tục hạ người ngồi xổm luân phiên sang từng chân một với tư thế như mô tả ở trên, cho đến khi cả hai chân đều kiệt sức và bạn hoàn thành hiệp tập."
+          "description": "Bạn cũng có thể tập Side Lunges bằng cách giữ cố định hai bàn chân ở tư thế đứng rộng, như trong bức ảnh ở giữa. Đơn giản là không thu chân về vị trí ban đầu, mà tiếp tục hạ người ngồi xổm luân phiên sang từng chân một với tư thế như mô tả ở trên, cho đến khi cả hai chân đều kiệt sức và bạn hoàn thành hiệp tập.",
+          "hideInPanel2": true
         },
         {
           "title": "Nâng cấp độ khó",
           "type": "upgrade",
-          "description": "Đeo thêm một chiếc ba lô chứa đầy sách, chai nước hoặc đá. Sự khác biệt sẽ cực kỳ rõ rệt."
+          "description": "Đeo thêm một chiếc ba lô chứa đầy sách, chai nước hoặc đá. Sự khác biệt sẽ cực kỳ rõ rệt.",
+          "hideInPanel2": true
         }
       ],
       "images": [
@@ -4283,7 +4340,8 @@
         {
           "title": "Biến thể",
           "type": "variation",
-          "description": "Thử kiễng trên các đầu ngón chân trong suốt động tác. Cách này không chỉ phát triển cơ bắp chân mà còn nâng cấp cả sức mạnh đôi chân lẫn khả năng giữ thăng bằng của bạn lên một tầm cao mới."
+          "description": "Thử kiễng trên các đầu ngón chân trong suốt động tác. Cách này không chỉ phát triển cơ bắp chân mà còn nâng cấp cả sức mạnh đôi chân lẫn khả năng giữ thăng bằng của bạn lên một tầm cao mới.",
+          "hideInPanel2": true
         }
       ],
       "images": [
@@ -4394,7 +4452,8 @@
         {
           "title": "Biến thể",
           "type": "variation",
-          "description": "Giữ gót chân nhấc khỏi mặt đất trong suốt động tác sẽ phát triển thêm cả cơ bắp chân lẫn khả năng giữ thăng bằng của bạn."
+          "description": "Giữ gót chân nhấc khỏi mặt đất trong suốt động tác sẽ phát triển thêm cả cơ bắp chân lẫn khả năng giữ thăng bằng của bạn.",
+          "hideInPanel2": true
         }
       ],
       "images": [
@@ -4445,7 +4504,8 @@
         {
           "title": "Nâng cấp độ khó",
           "type": "upgrade",
-          "description": "Thực hiện bằng một chân. Cứ tiếp tục nhảy cho đến khi việc vượt qua vật cản trở nên rất khó khăn, rồi đổi chân, sau đó nhảy bằng cả hai chân cùng lúc. An toàn nhất là chỉ cần đặt một chiếc gối dưới đất, hoặc thậm chí hai chiếc giày hay đôi tất cách nhau khoảng một foot, rồi nhảy từ bên này sang bên kia, thay vì dùng vật cao như thùng hộp dễ khiến bạn vấp ngã ở những lần lặp cuối."
+          "description": "Thực hiện bằng một chân. Cứ tiếp tục nhảy cho đến khi việc vượt qua vật cản trở nên rất khó khăn, rồi đổi chân, sau đó nhảy bằng cả hai chân cùng lúc. An toàn nhất là chỉ cần đặt một chiếc gối dưới đất, hoặc thậm chí hai chiếc giày hay đôi tất cách nhau khoảng một foot, rồi nhảy từ bên này sang bên kia, thay vì dùng vật cao như thùng hộp dễ khiến bạn vấp ngã ở những lần lặp cuối.",
+          "hideInPanel2": true
         }
       ],
       "images": [
@@ -4510,7 +4570,8 @@
         {
           "title": "Nâng cấp độ khó",
           "type": "upgrade",
-          "description": "Thử nhảy bằng từng chân một! Bài này cực kỳ tuyệt vời không chỉ để xây dựng sức mạnh mà còn cả khả năng giữ thăng bằng và phối hợp vận động."
+          "description": "Thử nhảy bằng từng chân một! Bài này cực kỳ tuyệt vời không chỉ để xây dựng sức mạnh mà còn cả khả năng giữ thăng bằng và phối hợp vận động.",
+          "hideInPanel2": true
         }
       ],
       "images": [
@@ -4931,7 +4992,8 @@
         {
           "title": "Nâng cấp độ khó",
           "type": "upgrade",
-          "description": "Thử bật nhảy lên không ở điểm cao nhất của động tác! Chỉ cần nhớ tiếp đất thật êm trên mũi chân rồi hạ ngay xuống tư thế ngồi xổm."
+          "description": "Thử bật nhảy lên không ở điểm cao nhất của động tác! Chỉ cần nhớ tiếp đất thật êm trên mũi chân rồi hạ ngay xuống tư thế ngồi xổm.",
+          "hideInPanel2": true
         }
       ],
       "images": [
@@ -4994,7 +5056,8 @@
         {
           "title": "Nâng cấp độ khó",
           "type": "upgrade",
-          "description": "Thử đeo thêm một chiếc ba lô nặng.\n\nĐể tập biến thể khó hơn nữa, đồng thời rèn luyện cả cơ vai cùng lúc, hãy thử giữ chiếc ba lô nặng thẳng qua đầu với hai tay duỗi thẳng khóa khớp, hoặc đẩy ba lô từ ngực lên qua đầu rồi hạ xuống lại ngay khi đang ở vị trí thấp nhất của động tác Split Squat. Và một khi bạn đã chinh phục được chúng, đã đến lúc cho…"
+          "description": "Thử đeo thêm một chiếc ba lô nặng.\n\nĐể tập biến thể khó hơn nữa, đồng thời rèn luyện cả cơ vai cùng lúc, hãy thử giữ chiếc ba lô nặng thẳng qua đầu với hai tay duỗi thẳng khóa khớp, hoặc đẩy ba lô từ ngực lên qua đầu rồi hạ xuống lại ngay khi đang ở vị trí thấp nhất của động tác Split Squat. Và một khi bạn đã chinh phục được chúng, đã đến lúc cho…",
+          "hideInPanel2": true
         }
       ],
       "images": [
@@ -5062,12 +5125,14 @@
         {
           "title": "Biến thể",
           "type": "variation",
-          "description": "Để bài tập dễ hơn, hãy dùng một bề mặt cao để ngồi chạm mông xuống trước khi đứng dậy, như bàn cà phê thấp hoặc ghế. Bề mặt càng cao thì bài tập càng dễ. Đơn giản là hạ người từ từ ngồi xuống bề mặt đó bằng một chân, sau đó tập trung dùng chân đó đẩy người đứng dậy. Khi khỏe hơn, hãy chuyển sang bề mặt thấp hơn, cho đến khi cuối cùng bạn có thể ngồi bệt xuống sàn và bật bùng nổ đứng dậy chỉ bằng một chân. Đến lúc đó, bài One-Legged Squat thông thường sẽ dễ như trở bàn tay.\n\nHãy thử tập One-Legged Squats với chân không trụ nhấc khỏi mặt đất và gập về phía sau. Hạ người xuống cho đến khi đầu gối của chân không trụ chạm nhẹ xuống đất. Bạn sẽ cần nghiêng người về phía trước khá nhiều khi thực hiện động tác này, và duỗi thẳng hai tay ra phía trước để giữ thăng bằng."
+          "description": "Để bài tập dễ hơn, hãy dùng một bề mặt cao để ngồi chạm mông xuống trước khi đứng dậy, như bàn cà phê thấp hoặc ghế. Bề mặt càng cao thì bài tập càng dễ. Đơn giản là hạ người từ từ ngồi xuống bề mặt đó bằng một chân, sau đó tập trung dùng chân đó đẩy người đứng dậy. Khi khỏe hơn, hãy chuyển sang bề mặt thấp hơn, cho đến khi cuối cùng bạn có thể ngồi bệt xuống sàn và bật bùng nổ đứng dậy chỉ bằng một chân. Đến lúc đó, bài One-Legged Squat thông thường sẽ dễ như trở bàn tay.\n\nHãy thử tập One-Legged Squats với chân không trụ nhấc khỏi mặt đất và gập về phía sau. Hạ người xuống cho đến khi đầu gối của chân không trụ chạm nhẹ xuống đất. Bạn sẽ cần nghiêng người về phía trước khá nhiều khi thực hiện động tác này, và duỗi thẳng hai tay ra phía trước để giữ thăng bằng.",
+          "hideInPanel2": true
         },
         {
           "title": "Nâng cấp độ khó",
           "type": "upgrade",
-          "description": "Buông chiếc ghế đó ra! Đừng vịn vào bất cứ thứ gì nữa, thay vào đó chỉ cần đưa hai tay ra để giữ thăng bằng. Tôi không quan tâm bạn có thể gánh bao nhiêu tạ trên lưng ở khung squat trong phòng gym, bài tập này sẽ giúp đôi chân và cơ mông của bạn khỏe lên chưa từng thấy, đồng thời cải thiện vượt bậc khả năng giữ thăng bằng.\n\nThực sự sẵn sàng nâng cấp độ khó tối đa chưa? Hãy tập Pistols (Ngồi xổm một chân kiểu súng lục). Hạ mông xuống hết cỡ cho đến khi chạm gót bàn chân trụ. Giữ pha hạ người có kiểm soát (negative) thật chậm rãi rồi bật đẩy bùng nổ đứng lên.\n\nNếu bạn thiếu độ dẻo dai ở cổ chân và cơ gập hông, hãy thử kê gót chân cao lên một chút bằng cách đặt một vật có độ dày cỡ chiếc dép tông xuống dưới gót chân.\n\nBạn có thể làm bài này khó hơn nữa bằng cách ôm thêm một vật nặng bằng cả hai tay trước ngực, như bình nước hay ba lô nhét đầy đá — cứ phát huy trí tưởng tượng, và bài tập tuyệt vời này sẽ không bao giờ ngừng giúp bạn khỏe hơn.\n\nMột cách tuyệt vời khác để tập Pistols — đặc biệt nếu bạn gặp khó khăn về độ dẻo dai khi phải giữ chân không trụ duỗi thẳng ra phía trước — là thực hiện trên một chiếc bàn thật chắc chắn, bàn làm việc, mặt bếp hoặc bất kỳ bục cao ngang thắt lưng nào chịu được trọng lượng của bạn. Đứng trên bục sao cho mép bục nằm giữa hai chân, một chân đặt trên bục gần sát mép, còn chân kia thõng tự do ngoài không trung. Chân không trụ cứ để buông thõng thẳng xuống khi bạn thực hiện động tác Squat bằng chân còn lại. Hạ người xuống hết biên độ cho đến khi mông chạm bề mặt bục. Cách này cho phép biên độ chuyển động lớn hơn cả một động tác Pistol thông thường và thực sự là bài tập xây dựng cơ bắp cực kỳ lợi hại.\n\nĐể làm bài tập này khó hơn và thực sự rèn luyện khả năng giữ thăng bằng, hãy dùng tay giữ lấy chân không trụ như khi bạn đang giãn cơ đùi trước. Nắm lấy mu bàn chân ở phía sau mông sao cho đầu gối của chân không trụ hướng thẳng xuống đất. Giờ hãy hạ người xuống bằng chân trụ cho đến khi đầu gối của chân không trụ chạm nhẹ xuống đất (nếu không tập trên thảm, hãy lót gối hoặc khăn).\n\nMột phương pháp khác để xây dựng sức mạnh bùng nổ tuyệt vời cho đôi chân là dừng lại hai lần trên đường đứng lên. Khi đùi bạn ở ngay dưới mức song song với mặt sàn, hãy dừng lại và đếm năm giây. Sau đó dừng lại lần nữa khi đùi ở ngay trên mức song song với mặt sàn, tiếp tục đếm chậm đến năm. Cuối cùng, đẩy người đứng hết lên. Đây chính là hai điểm nghẽn lớn nhất của bạn, và việc rèn luyện tại hai điểm này sẽ đưa sức mạnh đôi đùi lên một tầm cao mới. Hãy thử ôm một vật thật nặng trước ngực và chỉ làm một lần lặp trên mỗi chân.\n\nThêm một biến tấu cực hay nữa là kết thúc động tác One-Legged Squat bằng một cú bật nhảy. Động tác ngồi xổm và cú nhảy phải là một chuyển động liền mạch. Tiếp đất bằng chân còn lại, sau đó thực hiện động tác ngồi xổm và bật nhảy bằng chân đó. Thử bật nhảy lên một vật như cuốn danh bạ điện thoại hay thứ gì tương tự nếu bạn làm được."
+          "description": "Buông chiếc ghế đó ra! Đừng vịn vào bất cứ thứ gì nữa, thay vào đó chỉ cần đưa hai tay ra để giữ thăng bằng. Tôi không quan tâm bạn có thể gánh bao nhiêu tạ trên lưng ở khung squat trong phòng gym, bài tập này sẽ giúp đôi chân và cơ mông của bạn khỏe lên chưa từng thấy, đồng thời cải thiện vượt bậc khả năng giữ thăng bằng.\n\nThực sự sẵn sàng nâng cấp độ khó tối đa chưa? Hãy tập Pistols (Ngồi xổm một chân kiểu súng lục). Hạ mông xuống hết cỡ cho đến khi chạm gót bàn chân trụ. Giữ pha hạ người có kiểm soát (negative) thật chậm rãi rồi bật đẩy bùng nổ đứng lên.\n\nNếu bạn thiếu độ dẻo dai ở cổ chân và cơ gập hông, hãy thử kê gót chân cao lên một chút bằng cách đặt một vật có độ dày cỡ chiếc dép tông xuống dưới gót chân.\n\nBạn có thể làm bài này khó hơn nữa bằng cách ôm thêm một vật nặng bằng cả hai tay trước ngực, như bình nước hay ba lô nhét đầy đá — cứ phát huy trí tưởng tượng, và bài tập tuyệt vời này sẽ không bao giờ ngừng giúp bạn khỏe hơn.\n\nMột cách tuyệt vời khác để tập Pistols — đặc biệt nếu bạn gặp khó khăn về độ dẻo dai khi phải giữ chân không trụ duỗi thẳng ra phía trước — là thực hiện trên một chiếc bàn thật chắc chắn, bàn làm việc, mặt bếp hoặc bất kỳ bục cao ngang thắt lưng nào chịu được trọng lượng của bạn. Đứng trên bục sao cho mép bục nằm giữa hai chân, một chân đặt trên bục gần sát mép, còn chân kia thõng tự do ngoài không trung. Chân không trụ cứ để buông thõng thẳng xuống khi bạn thực hiện động tác Squat bằng chân còn lại. Hạ người xuống hết biên độ cho đến khi mông chạm bề mặt bục. Cách này cho phép biên độ chuyển động lớn hơn cả một động tác Pistol thông thường và thực sự là bài tập xây dựng cơ bắp cực kỳ lợi hại.\n\nĐể làm bài tập này khó hơn và thực sự rèn luyện khả năng giữ thăng bằng, hãy dùng tay giữ lấy chân không trụ như khi bạn đang giãn cơ đùi trước. Nắm lấy mu bàn chân ở phía sau mông sao cho đầu gối của chân không trụ hướng thẳng xuống đất. Giờ hãy hạ người xuống bằng chân trụ cho đến khi đầu gối của chân không trụ chạm nhẹ xuống đất (nếu không tập trên thảm, hãy lót gối hoặc khăn).\n\nMột phương pháp khác để xây dựng sức mạnh bùng nổ tuyệt vời cho đôi chân là dừng lại hai lần trên đường đứng lên. Khi đùi bạn ở ngay dưới mức song song với mặt sàn, hãy dừng lại và đếm năm giây. Sau đó dừng lại lần nữa khi đùi ở ngay trên mức song song với mặt sàn, tiếp tục đếm chậm đến năm. Cuối cùng, đẩy người đứng hết lên. Đây chính là hai điểm nghẽn lớn nhất của bạn, và việc rèn luyện tại hai điểm này sẽ đưa sức mạnh đôi đùi lên một tầm cao mới. Hãy thử ôm một vật thật nặng trước ngực và chỉ làm một lần lặp trên mỗi chân.\n\nThêm một biến tấu cực hay nữa là kết thúc động tác One-Legged Squat bằng một cú bật nhảy. Động tác ngồi xổm và cú nhảy phải là một chuyển động liền mạch. Tiếp đất bằng chân còn lại, sau đó thực hiện động tác ngồi xổm và bật nhảy bằng chân đó. Thử bật nhảy lên một vật như cuốn danh bạ điện thoại hay thứ gì tương tự nếu bạn làm được.",
+          "hideInPanel2": true
         }
       ],
       "images": [
@@ -5126,7 +5191,8 @@
         {
           "title": "Nâng cấp độ khó",
           "type": "upgrade",
-          "description": "Bạn có thể dùng tay còn lại ôm một vật nặng trước ngực, hoặc đeo thêm chiếc ba lô nặng.\n\nThực sự sẵn sàng nâng cấp độ khó tối đa chưa? Thử thực hiện bài này bằng từng chân một! Để giữ thăng bằng, bạn sẽ cần vịn nhẹ vào hai vật cao ngang thắt lưng (như hai chiếc ghế) đặt ở hai bên người. Giữ chân không trụ duỗi thẳng ra phía trước, cách mặt đất vừa đủ để không chạm sàn."
+          "description": "Bạn có thể dùng tay còn lại ôm một vật nặng trước ngực, hoặc đeo thêm chiếc ba lô nặng.\n\nThực sự sẵn sàng nâng cấp độ khó tối đa chưa? Thử thực hiện bài này bằng từng chân một! Để giữ thăng bằng, bạn sẽ cần vịn nhẹ vào hai vật cao ngang thắt lưng (như hai chiếc ghế) đặt ở hai bên người. Giữ chân không trụ duỗi thẳng ra phía trước, cách mặt đất vừa đủ để không chạm sàn.",
+          "hideInPanel2": true
         }
       ],
       "images": [
@@ -5188,17 +5254,20 @@
         {
           "title": "Biến thể",
           "type": "variation",
-          "description": "Nếu ban đầu tập từng chân một quá nặng, hãy thử tập bằng cả hai chân cùng lúc.\n\nMuốn có một buổi tập bắp chân cực đã? Bắt đầu từ chân cầu thang và tập một hiệp cho mỗi chân ngay tại bậc dưới cùng, rồi bước lên bậc kế tiếp. Tập thêm một hiệp nữa, rồi lại bước lên bậc tiếp theo. Leo hết mười bậc thang không nghỉ là bạn đã hoàn thành bài tập bắp chân cho cả tuần. Sang hôm sau bạn sẽ cảm nhận rõ khi đôi bắp chân bắt đầu phát triển mạnh mẽ và vào phom.\n\nBạn cũng có thể tập \"Donkey Calf Raises\" (Nhón bắp chân kiểu con lừa) — một biến tấu tuyệt vời khi cơ bắp bạn đã quá quen với bài Calf Raises thông thường và không còn phản ứng mạnh như trước nữa. Đơn giản là gập người ở hông một góc khoảng 90 độ, tay vịn nhẹ vào một vật để giữ thăng bằng như chiếc ghế, tay vịn cầu thang hoặc bậc thang cao hơn vài bậc."
+          "description": "Nếu ban đầu tập từng chân một quá nặng, hãy thử tập bằng cả hai chân cùng lúc.\n\nMuốn có một buổi tập bắp chân cực đã? Bắt đầu từ chân cầu thang và tập một hiệp cho mỗi chân ngay tại bậc dưới cùng, rồi bước lên bậc kế tiếp. Tập thêm một hiệp nữa, rồi lại bước lên bậc tiếp theo. Leo hết mười bậc thang không nghỉ là bạn đã hoàn thành bài tập bắp chân cho cả tuần. Sang hôm sau bạn sẽ cảm nhận rõ khi đôi bắp chân bắt đầu phát triển mạnh mẽ và vào phom.\n\nBạn cũng có thể tập \"Donkey Calf Raises\" (Nhón bắp chân kiểu con lừa) — một biến tấu tuyệt vời khi cơ bắp bạn đã quá quen với bài Calf Raises thông thường và không còn phản ứng mạnh như trước nữa. Đơn giản là gập người ở hông một góc khoảng 90 độ, tay vịn nhẹ vào một vật để giữ thăng bằng như chiếc ghế, tay vịn cầu thang hoặc bậc thang cao hơn vài bậc.",
+          "hideInPanel2": true
         },
         {
           "title": "Biến thể",
           "type": "variation",
-          "description": "Bạn có thể tăng cường sức mạnh cực tốt cho phần bắp chân dưới bằng cách gập đầu gối trong suốt động tác. Chỉ cần gập gối nhiều nhất có thể — thường đùi bạn sẽ tạo với cẳng chân một góc hơi nhỏ hơn 90 độ — đồng thời đẩy mông ra sau và đưa vai về trước, tay vịn nhẹ phía trước lên một bậc thang cao hơn hay vật gì đó để giữ thăng bằng. Nhưng nhớ giữ nguyên đúng góc gập của đầu gối trong suốt bài tập — ở đây bạn không tập đùi."
+          "description": "Bạn có thể tăng cường sức mạnh cực tốt cho phần bắp chân dưới bằng cách gập đầu gối trong suốt động tác. Chỉ cần gập gối nhiều nhất có thể — thường đùi bạn sẽ tạo với cẳng chân một góc hơi nhỏ hơn 90 độ — đồng thời đẩy mông ra sau và đưa vai về trước, tay vịn nhẹ phía trước lên một bậc thang cao hơn hay vật gì đó để giữ thăng bằng. Nhưng nhớ giữ nguyên đúng góc gập của đầu gối trong suốt bài tập — ở đây bạn không tập đùi.",
+          "hideInPanel2": true
         },
         {
           "title": "Nâng cấp độ khó",
           "type": "upgrade",
-          "description": "Nhét đầy sách, cát, đá vào ba lô hoặc — nếu đang tập Donkey Calf Raises — bạn thậm chí có thể nhờ ai đó ngồi vắt vẻo lên hông mình. Cá nhân tôi luôn để sẵn một chiếc ba lô cũ nhét đầy đá và một chiếc xô cũ loại năm gallon luôn đổ đầy nước có nắp đậy kín. Vừa đeo ba lô vừa xách xô nước không chỉ đốt cháy cơ bắp chân mà còn rèn luyện cùng lúc cả cơ cẳng tay, cơ vai và cơ cầu vai. Thông thường, tôi bắt đầu bằng chân trái, làm một hiệp Calf Raises chuẩn trong khi đeo ba lô và xách xô. Tiếp đó tôi đặt xô xuống, cúi người và gập gối, làm thêm mười lần lặp Donkey Calf Raises để đánh vào bắp chân dưới. Cuối cùng, tôi đứng thẳng dậy không xách xô và chốt lại bằng mười lần lặp Calf Raises chuẩn nữa. Rồi tôi xách xô lên lại, đổi chân và lặp lại quy trình. Xong xuôi thì bước lên bậc thang kế tiếp! Tôi đi hết bảy bậc, và sau đó thì chỉ còn nước cắm nĩa vào bắp chân thôi, vì chúng đã \"chín nhừ\" rồi.\n\nMột buổi tập bắp chân tuyệt vời khác là thực hiện bốn hiệp Tabata, mỗi hiệp năm phút. Tôi đeo một chiếc ba lô nặng và bắt đầu với chân trái, tập các hiệp 20 giây bài Donkey Calf Raises với đầu gối gập, xen kẽ 10 giây nghỉ. Sau năm phút, tôi đổi sang chân phải và làm tương tự. Sau đó tôi quay lại chân trái, lần này đứng thẳng người để tập trung vào bắp chân trên, vẫn đeo ba lô. Một lần nữa, tôi tập năm phút Tabata (20 giây tập, 10 giây nghỉ), rồi đổi chân. Chỉ mất đúng 20 phút, nhưng bạn đã hoàn thành tới 20 hiệp cho mỗi bên chân!"
+          "description": "Nhét đầy sách, cát, đá vào ba lô hoặc — nếu đang tập Donkey Calf Raises — bạn thậm chí có thể nhờ ai đó ngồi vắt vẻo lên hông mình. Cá nhân tôi luôn để sẵn một chiếc ba lô cũ nhét đầy đá và một chiếc xô cũ loại năm gallon luôn đổ đầy nước có nắp đậy kín. Vừa đeo ba lô vừa xách xô nước không chỉ đốt cháy cơ bắp chân mà còn rèn luyện cùng lúc cả cơ cẳng tay, cơ vai và cơ cầu vai. Thông thường, tôi bắt đầu bằng chân trái, làm một hiệp Calf Raises chuẩn trong khi đeo ba lô và xách xô. Tiếp đó tôi đặt xô xuống, cúi người và gập gối, làm thêm mười lần lặp Donkey Calf Raises để đánh vào bắp chân dưới. Cuối cùng, tôi đứng thẳng dậy không xách xô và chốt lại bằng mười lần lặp Calf Raises chuẩn nữa. Rồi tôi xách xô lên lại, đổi chân và lặp lại quy trình. Xong xuôi thì bước lên bậc thang kế tiếp! Tôi đi hết bảy bậc, và sau đó thì chỉ còn nước cắm nĩa vào bắp chân thôi, vì chúng đã \"chín nhừ\" rồi.\n\nMột buổi tập bắp chân tuyệt vời khác là thực hiện bốn hiệp Tabata, mỗi hiệp năm phút. Tôi đeo một chiếc ba lô nặng và bắt đầu với chân trái, tập các hiệp 20 giây bài Donkey Calf Raises với đầu gối gập, xen kẽ 10 giây nghỉ. Sau năm phút, tôi đổi sang chân phải và làm tương tự. Sau đó tôi quay lại chân trái, lần này đứng thẳng người để tập trung vào bắp chân trên, vẫn đeo ba lô. Một lần nữa, tôi tập năm phút Tabata (20 giây tập, 10 giây nghỉ), rồi đổi chân. Chỉ mất đúng 20 phút, nhưng bạn đã hoàn thành tới 20 hiệp cho mỗi bên chân!",
+          "hideInPanel2": true
         }
       ],
       "images": [
@@ -5427,7 +5496,8 @@
         {
           "title": "Nâng cấp độ khó",
           "type": "upgrade",
-          "description": "Buông tay ra. Dang hai tay để giữ thăng bằng nhưng tuyệt đối không vịn vào bất cứ thứ gì. Điều này làm tăng hiệu quả của bài tập lên gấp bội.\n\nKhi bạn đã làm được ba mươi lần lặp Little Piggies mà không cần vịn tay, hãy thử tập từng chân một trước (lúc này bạn sẽ cần vịn nhẹ vào một vật tựa), rồi chuyển sang chân còn lại, và sau khi cả hai bắp chân đã kiệt sức, hãy tập cùng lúc cả hai chân mà không vịn vào bất cứ thứ gì."
+          "description": "Buông tay ra. Dang hai tay để giữ thăng bằng nhưng tuyệt đối không vịn vào bất cứ thứ gì. Điều này làm tăng hiệu quả của bài tập lên gấp bội.\n\nKhi bạn đã làm được ba mươi lần lặp Little Piggies mà không cần vịn tay, hãy thử tập từng chân một trước (lúc này bạn sẽ cần vịn nhẹ vào một vật tựa), rồi chuyển sang chân còn lại, và sau khi cả hai bắp chân đã kiệt sức, hãy tập cùng lúc cả hai chân mà không vịn vào bất cứ thứ gì.",
+          "hideInPanel2": true
         }
       ],
       "images": [
@@ -5545,7 +5615,8 @@
         {
           "title": "Nâng cấp độ khó",
           "type": "upgrade",
-          "description": "Hãy thực hiện bài tập này trong khi chống người lên bằng khuỷu tay. Toàn bộ cơ thể bạn, từ đầu xuống đến bàn chân bên dưới, phải luôn nằm trên một đường thẳng. Cách này vượt trội hơn so với bài Beach Scissors tiêu chuẩn vì nó tăng cường sức mạnh cho toàn bộ các nhóm cơ lõi, đặc biệt là hai bên thành bụng."
+          "description": "Hãy thực hiện bài tập này trong khi chống người lên bằng khuỷu tay. Toàn bộ cơ thể bạn, từ đầu xuống đến bàn chân bên dưới, phải luôn nằm trên một đường thẳng. Cách này vượt trội hơn so với bài Beach Scissors tiêu chuẩn vì nó tăng cường sức mạnh cho toàn bộ các nhóm cơ lõi, đặc biệt là hai bên thành bụng.",
+          "hideInPanel2": true
         }
       ],
       "images": [
@@ -5671,12 +5742,14 @@
         {
           "title": "Biến thể",
           "type": "variation",
-          "description": "Nếu động tác này quá khó, hãy thử chống người lên bằng đầu gối thay vì bàn chân. Bạn sẽ cần hơi gập gối lại một chút để cẳng chân không bị vướng.\n\nBạn cũng có thể chống đỡ cơ thể bằng một bàn tay với cánh tay duỗi thẳng, thay vì chống bằng khuỷu tay, cách này sẽ làm bài tập khó hơn một chút."
+          "description": "Nếu động tác này quá khó, hãy thử chống người lên bằng đầu gối thay vì bàn chân. Bạn sẽ cần hơi gập gối lại một chút để cẳng chân không bị vướng.\n\nBạn cũng có thể chống đỡ cơ thể bằng một bàn tay với cánh tay duỗi thẳng, thay vì chống bằng khuỷu tay, cách này sẽ làm bài tập khó hơn một chút.",
+          "hideInPanel2": true
         },
         {
           "title": "Nâng cấp độ khó",
           "type": "upgrade",
-          "description": "Hãy giữ người trên không càng lâu càng tốt. Thử giữ trọn một phút xem sao. Một khi làm được điều đó, hãy thử nâng chân phía trên lên không trung và giữ nguyên. Một cách tuyệt vời khác để tăng độ khó cho bài này và thực sự phát triển cơ liên sườn ấn tượng là nhấp nhẹ hông lên xuống ở phần trên cùng của biên độ chuyển động càng lâu càng tốt."
+          "description": "Hãy giữ người trên không càng lâu càng tốt. Thử giữ trọn một phút xem sao. Một khi làm được điều đó, hãy thử nâng chân phía trên lên không trung và giữ nguyên. Một cách tuyệt vời khác để tăng độ khó cho bài này và thực sự phát triển cơ liên sườn ấn tượng là nhấp nhẹ hông lên xuống ở phần trên cùng của biên độ chuyển động càng lâu càng tốt.",
+          "hideInPanel2": true
         }
       ],
       "images": [
@@ -5741,7 +5814,8 @@
         {
           "title": "Biến thể",
           "type": "variation",
-          "description": "Bạn có thể tăng độ khó bằng cách mở rộng biên độ chuyển động. Không móc bàn chân vào dưới vật gì cả và đưa hai khuỷu tay ra xa thân người hơn để chúng chạm vào phần đùi gần đầu gối hơn."
+          "description": "Bạn có thể tăng độ khó bằng cách mở rộng biên độ chuyển động. Không móc bàn chân vào dưới vật gì cả và đưa hai khuỷu tay ra xa thân người hơn để chúng chạm vào phần đùi gần đầu gối hơn.",
+          "hideInPanel2": true
         }
       ],
       "images": [
@@ -5799,7 +5873,8 @@
         {
           "title": "Biến thể",
           "type": "variation",
-          "description": "Bài tập này đặc biệt hiệu quả nếu bạn có thể thực hiện mà không để xương bả vai chạm đất lần nào trong suốt hiệp.\n\nBạn cũng có thể thực hiện bài Side Crunches (Gập bụng chéo) bằng cách gập người về phía trước và xoay sang một bên sao cho khuỷu tay trái chạm vào xương bánh chè phải, sau đó lập tức đưa khuỷu tay phải chạm vào đầu gối trái, rồi hạ vai xuống và lặp lại. Hoặc đưa khuỷu tay trái chạm đầu gối phải, hạ vai xuống, rồi đưa khuỷu tay phải chạm đầu gối trái... cứ thế luân phiên qua lại... bạn hiểu ý rồi đấy."
+          "description": "Bài tập này đặc biệt hiệu quả nếu bạn có thể thực hiện mà không để xương bả vai chạm đất lần nào trong suốt hiệp.\n\nBạn cũng có thể thực hiện bài Side Crunches (Gập bụng chéo) bằng cách gập người về phía trước và xoay sang một bên sao cho khuỷu tay trái chạm vào xương bánh chè phải, sau đó lập tức đưa khuỷu tay phải chạm vào đầu gối trái, rồi hạ vai xuống và lặp lại. Hoặc đưa khuỷu tay trái chạm đầu gối phải, hạ vai xuống, rồi đưa khuỷu tay phải chạm đầu gối trái... cứ thế luân phiên qua lại... bạn hiểu ý rồi đấy.",
+          "hideInPanel2": true
         }
       ],
       "images": [
@@ -5852,12 +5927,14 @@
         {
           "title": "Biến thể",
           "type": "variation",
-          "description": "Bắt đầu với hai chân ở góc 45 độ so với mặt đất và nâng lên cho đến khi đạt góc 90 độ.\n\nĐể tăng độ khó, hãy đặt hai tay lên ngực."
+          "description": "Bắt đầu với hai chân ở góc 45 độ so với mặt đất và nâng lên cho đến khi đạt góc 90 độ.\n\nĐể tăng độ khó, hãy đặt hai tay lên ngực.",
+          "hideInPanel2": true
         },
         {
           "title": "Nâng cấp độ khó",
           "type": "upgrade",
-          "description": "Muốn thử chút gì đó thú vị không? Hãy dùng hai bàn chân khép sát và duỗi thẳng chân để viết toàn bộ tên của bạn lên không trung, từng chữ cái một. Tôi học được chiêu này từ quân đội Ukraine."
+          "description": "Muốn thử chút gì đó thú vị không? Hãy dùng hai bàn chân khép sát và duỗi thẳng chân để viết toàn bộ tên của bạn lên không trung, từng chữ cái một. Tôi học được chiêu này từ quân đội Ukraine.",
+          "hideInPanel2": true
         }
       ],
       "images": [
@@ -5923,7 +6000,8 @@
         {
           "title": "Biến thể",
           "type": "variation",
-          "description": "Đặt hai tay lên ngực để làm bài tập khó hơn một chút."
+          "description": "Đặt hai tay lên ngực để làm bài tập khó hơn một chút.",
+          "hideInPanel2": true
         }
       ],
       "images": [
@@ -5990,7 +6068,8 @@
         {
           "title": "Nâng cấp độ khó",
           "type": "upgrade",
-          "description": "Đặt hai tay lên ngực để tăng độ khó cho bài tập này.\n\nBạn cũng có thể bắt chéo hai mắt cá chân vào cuối mỗi lần lặp, thay vì chỉ đơn thuần khép hai bàn chân lại với nhau. Đổi chân nằm trên sau mỗi lần lặp."
+          "description": "Đặt hai tay lên ngực để tăng độ khó cho bài tập này.\n\nBạn cũng có thể bắt chéo hai mắt cá chân vào cuối mỗi lần lặp, thay vì chỉ đơn thuần khép hai bàn chân lại với nhau. Đổi chân nằm trên sau mỗi lần lặp.",
+          "hideInPanel2": true
         }
       ],
       "images": [
@@ -6104,7 +6183,8 @@
         {
           "title": "Biến thể",
           "type": "variation",
-          "description": "Còn được biết đến với tên gọi \"Rowers\" (Chèo thuyền), bạn có thể dùng hai tay như thể đang chèo thuyền: duỗi thẳng hai tay ra trước khi kéo gối vào, rồi thu hai tay về sát ngực khi duỗi chân và ngả người ra sau. Nhớ chỉ gập ở khớp khuỷu tay, và giữ cố định vị trí khuỷu tay tách khỏi thân người."
+          "description": "Còn được biết đến với tên gọi \"Rowers\" (Chèo thuyền), bạn có thể dùng hai tay như thể đang chèo thuyền: duỗi thẳng hai tay ra trước khi kéo gối vào, rồi thu hai tay về sát ngực khi duỗi chân và ngả người ra sau. Nhớ chỉ gập ở khớp khuỷu tay, và giữ cố định vị trí khuỷu tay tách khỏi thân người.",
+          "hideInPanel2": true
         }
       ],
       "images": [
@@ -6230,7 +6310,8 @@
         {
           "title": "Biến thể",
           "type": "variation",
-          "description": "Thực hiện bài tập này với đầu gối hơi gập sẽ giúp động tác dễ hơn."
+          "description": "Thực hiện bài tập này với đầu gối hơi gập sẽ giúp động tác dễ hơn.",
+          "hideInPanel2": true
         }
       ],
       "images": [
@@ -6295,7 +6376,8 @@
         {
           "title": "Biến thể",
           "type": "variation",
-          "description": "Để làm bài tập dễ hơn một chút, bạn có thể hạ vai chạm hẳn xuống mặt đất ở điểm thấp nhất của động tác."
+          "description": "Để làm bài tập dễ hơn một chút, bạn có thể hạ vai chạm hẳn xuống mặt đất ở điểm thấp nhất của động tác.",
+          "hideInPanel2": true
         }
       ],
       "images": [
@@ -6361,12 +6443,14 @@
         {
           "title": "Biến thể",
           "type": "variation",
-          "description": "Đưa hai chân sang hai bên, lần lượt từng bên một, sẽ dồn nhiều áp lực hơn vào các cơ dọc theo và bên dưới xương sườn (cơ gian sườn và cơ liên sườn)."
+          "description": "Đưa hai chân sang hai bên, lần lượt từng bên một, sẽ dồn nhiều áp lực hơn vào các cơ dọc theo và bên dưới xương sườn (cơ gian sườn và cơ liên sườn).",
+          "hideInPanel2": true
         },
         {
           "title": "Nâng cấp độ khó",
           "type": "upgrade",
-          "description": "Một khi đã thành thạo động tác nâng chân gập gối, hãy thử thực hiện bài tập này với hai chân duỗi thẳng! Đối với trình độ tinh nhuệ, tôi khuyên bạn nên đưa hai bàn chân lên tận chạm vào hai bàn tay (hoặc sát nhất trong giới hạn độ dẻo dai cho phép) rồi hạ xuống mà không đung đưa. Bạn sẽ cần cực kỳ dẻo dai và khỏe mới làm được điều này trên cánh cửa, trong khi sẽ dễ hơn nếu dùng thứ gì đó không cản trở thân trên ngả nhẹ ra sau ở phần trên cùng của động tác, chẳng hạn như thanh xà đơn."
+          "description": "Một khi đã thành thạo động tác nâng chân gập gối, hãy thử thực hiện bài tập này với hai chân duỗi thẳng! Đối với trình độ tinh nhuệ, tôi khuyên bạn nên đưa hai bàn chân lên tận chạm vào hai bàn tay (hoặc sát nhất trong giới hạn độ dẻo dai cho phép) rồi hạ xuống mà không đung đưa. Bạn sẽ cần cực kỳ dẻo dai và khỏe mới làm được điều này trên cánh cửa, trong khi sẽ dễ hơn nếu dùng thứ gì đó không cản trở thân trên ngả nhẹ ra sau ở phần trên cùng của động tác, chẳng hạn như thanh xà đơn.",
+          "hideInPanel2": true
         }
       ],
       "images": [
@@ -6547,7 +6631,8 @@
         {
           "title": "Biến thể",
           "type": "variation",
-          "description": "Có nhiều bài tập Hyperextensions (Duỗi lưng) thay thế khác cũng tác động lên các nhóm cơ tương tự. Bạn có thể đặt hai tay dọc theo hai bên thân người, hoặc đặt dưới cằm rồi nâng lên cùng lúc với hai chân, giống hệt như bài Supermans. Một biến thể yêu thích của tôi là động tác tôi gọi là \"The Flying Jesus\" (Chúa Giê-su bay), trong đó bạn dang thẳng hai tay sang hai bên sao cho chúng tạo thành góc 90 độ với thân người."
+          "description": "Có nhiều bài tập Hyperextensions (Duỗi lưng) thay thế khác cũng tác động lên các nhóm cơ tương tự. Bạn có thể đặt hai tay dọc theo hai bên thân người, hoặc đặt dưới cằm rồi nâng lên cùng lúc với hai chân, giống hệt như bài Supermans. Một biến thể yêu thích của tôi là động tác tôi gọi là \"The Flying Jesus\" (Chúa Giê-su bay), trong đó bạn dang thẳng hai tay sang hai bên sao cho chúng tạo thành góc 90 độ với thân người.",
+          "hideInPanel2": true
         }
       ],
       "images": [
@@ -6669,12 +6754,14 @@
         {
           "title": "Biến thể",
           "type": "variation",
-          "description": "Static Push Ups (Hít đất tĩnh). Chỉ cần giữ bất động ở tư thế bắt đầu của bài Push Up, hai cánh tay duỗi thẳng khóa khớp. Ngoài việc tác động lên cơ lõi, động tác này còn tăng cường sức mạnh cho cơ vai, cơ tay sau và cơ ngực.\n\nMột khi đã làm chủ được tư thế này, hãy thử thực hiện động tác tương tự, nhưng lần này kéo đầu gối phải lên hướng về phía ngực. Giữ ở đó trong 3 giây, rồi đưa chân trở lại sàn và kéo đầu gối trái vào."
+          "description": "Static Push Ups (Hít đất tĩnh). Chỉ cần giữ bất động ở tư thế bắt đầu của bài Push Up, hai cánh tay duỗi thẳng khóa khớp. Ngoài việc tác động lên cơ lõi, động tác này còn tăng cường sức mạnh cho cơ vai, cơ tay sau và cơ ngực.\n\nMột khi đã làm chủ được tư thế này, hãy thử thực hiện động tác tương tự, nhưng lần này kéo đầu gối phải lên hướng về phía ngực. Giữ ở đó trong 3 giây, rồi đưa chân trở lại sàn và kéo đầu gối trái vào.",
+          "hideInPanel2": true
         },
         {
           "title": "Nâng cấp độ khó",
           "type": "upgrade",
-          "description": "Hãy thử giữ tư thế Static Push Up (Hít đất tĩnh) với hai khuỷu tay gập một góc 90 độ."
+          "description": "Hãy thử giữ tư thế Static Push Up (Hít đất tĩnh) với hai khuỷu tay gập một góc 90 độ.",
+          "hideInPanel2": true
         }
       ],
       "images": [
@@ -6743,7 +6830,8 @@
         {
           "title": "Biến thể",
           "type": "variation",
-          "description": "Để làm động tác này dễ hơn, hãy bắt đầu từ tư thế bò — hai bàn tay và hai đầu gối chống trên sàn — và giữ nguyên một đầu gối chạm đất trong suốt bài tập. Để làm bài tập khó hơn rất nhiều, hãy thực hiện một lần One-Arm Push Up (Hít đất một tay) trong khi vẫn giữ một tay và chân đối diện duỗi thẳng hoàn toàn trên không."
+          "description": "Để làm động tác này dễ hơn, hãy bắt đầu từ tư thế bò — hai bàn tay và hai đầu gối chống trên sàn — và giữ nguyên một đầu gối chạm đất trong suốt bài tập. Để làm bài tập khó hơn rất nhiều, hãy thực hiện một lần One-Arm Push Up (Hít đất một tay) trong khi vẫn giữ một tay và chân đối diện duỗi thẳng hoàn toàn trên không.",
+          "hideInPanel2": true
         }
       ],
       "images": [
@@ -6808,7 +6896,8 @@
         {
           "title": "Nâng cấp độ khó",
           "type": "upgrade",
-          "description": "Đặt mu cổ tay của một bên lên trán trong khi tay kia nắm lấy cổ tay đó, và cố đẩy đầu bạn hướng xuống sàn để tăng thêm kháng lực cho các động tác Yes's hoặc Maybe's.\n\nMột khi cổ bạn đã đủ khỏe, bạn cũng có thể giữ bất kỳ vật nặng nào trên trán và thực hiện tất cả các bài tập trên. Một cuốn từ điển, danh bạ điện thoại, hoặc thậm chí một hòn đá cỡ vừa hay viên gạch block có lót khăn gấp bên dưới đều có thể dùng tốt."
+          "description": "Đặt mu cổ tay của một bên lên trán trong khi tay kia nắm lấy cổ tay đó, và cố đẩy đầu bạn hướng xuống sàn để tăng thêm kháng lực cho các động tác Yes's hoặc Maybe's.\n\nMột khi cổ bạn đã đủ khỏe, bạn cũng có thể giữ bất kỳ vật nặng nào trên trán và thực hiện tất cả các bài tập trên. Một cuốn từ điển, danh bạ điện thoại, hoặc thậm chí một hòn đá cỡ vừa hay viên gạch block có lót khăn gấp bên dưới đều có thể dùng tốt.",
+          "hideInPanel2": true
         }
       ],
       "images": [
@@ -6960,7 +7049,8 @@
         {
           "title": "Biến thể",
           "type": "variation",
-          "description": "Nếu việc thực hiện Push Up trên sàn vẫn còn hơi nặng, hãy thử tập bài này với hai bàn tay kê cao lên một vật như bàn trà hoặc mép ghế sofa."
+          "description": "Nếu việc thực hiện Push Up trên sàn vẫn còn hơi nặng, hãy thử tập bài này với hai bàn tay kê cao lên một vật như bàn trà hoặc mép ghế sofa.",
+          "hideInPanel2": true
         }
       ],
       "images": [
@@ -7031,7 +7121,8 @@
         {
           "title": "Nâng cấp độ khó",
           "type": "upgrade",
-          "description": "Hãy thử bật dang rộng hai bàn chân ngay khi đang ở điểm thấp nhất của tư thế Push Up để làm bài tập này khó hơn. Tư thế của bạn càng siết chặt và chuẩn xác, bài tập này càng trở nên nặng đô và mang lại hiệu quả cao hơn."
+          "description": "Hãy thử bật dang rộng hai bàn chân ngay khi đang ở điểm thấp nhất của tư thế Push Up để làm bài tập này khó hơn. Tư thế của bạn càng siết chặt và chuẩn xác, bài tập này càng trở nên nặng đô và mang lại hiệu quả cao hơn.",
+          "hideInPanel2": true
         }
       ],
       "images": [
@@ -7110,12 +7201,14 @@
         {
           "title": "Biến thể",
           "type": "variation",
-          "description": "Thực hiện động tác hoàn toàn tương tự, nhưng thay vì đặt tay phía trước, hãy dang hai tay ra hai bên. Cách này sẽ dồn nhiều lực hơn vào cơ ngực và làm bài tập dễ hơn một chút.\n\nBạn cũng có thể úp hẳn lòng bàn tay xuống sàn để giảm áp lực cho các ngón tay."
+          "description": "Thực hiện động tác hoàn toàn tương tự, nhưng thay vì đặt tay phía trước, hãy dang hai tay ra hai bên. Cách này sẽ dồn nhiều lực hơn vào cơ ngực và làm bài tập dễ hơn một chút.\n\nBạn cũng có thể úp hẳn lòng bàn tay xuống sàn để giảm áp lực cho các ngón tay.",
+          "hideInPanel2": true
         },
         {
           "title": "Nâng cấp độ khó",
           "type": "upgrade",
-          "description": "Bắt đầu với bụng chạm sàn, nhưng kê hai tay và hai chân lên các bề mặt thấp, chẳng hạn như những cuốn danh bạ điện thoại."
+          "description": "Bắt đầu với bụng chạm sàn, nhưng kê hai tay và hai chân lên các bề mặt thấp, chẳng hạn như những cuốn danh bạ điện thoại.",
+          "hideInPanel2": true
         }
       ],
       "images": [

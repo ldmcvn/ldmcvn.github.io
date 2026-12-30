@@ -128,10 +128,86 @@
     updateSubtitle() {
       const subEl = document.getElementById("anatomy-panel-subtitle");
       if (!subEl) return;
-      const count = this.getExercises().length;
+      const count = this.getExercises().filter((e) => !e.hideInPanel2).length;
       subEl.textContent = this.isMobile()
         ? `Chọn nhóm cơ để lọc ${count} bài tập, bấm vào bài tập để xem chi tiết`
         : `Bấm vào nhóm cơ trên mô hình 3D để lọc ${count} bài tập & biến thể từ sách`;
+    },
+
+    countPendingEdits() {
+      const Store = window.YOYGStore;
+      if (!Store || !Store.data) return 0;
+      let count = 0;
+      const notes = Store.data.exerciseNotes || {};
+      for (const k of Object.keys(notes)) {
+        if (typeof notes[k] === "string" && notes[k].trim() !== "") count++;
+      }
+      const delRefs = Store.data.deletedRefs || {};
+      for (const k of Object.keys(delRefs)) {
+        const d = delRefs[k];
+        if (!d) continue;
+        if (Array.isArray(d.youtube)) count += d.youtube.length;
+        if (Array.isArray(d.resources)) count += d.resources.length;
+      }
+      const resEdits = Store.data.resourceEdits || {};
+      for (const url of Object.keys(resEdits)) {
+        const e = resEdits[url];
+        if (!e) continue;
+        if (Array.isArray(e.summary)) count++;
+        if (typeof e.fullTranslation === "string") count++;
+      }
+      return count;
+    },
+
+    updateApplyEditButton() {
+      const btn = document.getElementById("btn-apply-exercise-edits");
+      if (!btn) return;
+      const Store = window.YOYGStore;
+      const isPythonLocal = Boolean(Store && Store.mode === "backend" && Store.apiBase);
+      btn.style.display = isPythonLocal ? "inline-flex" : "none";
+      if (!isPythonLocal) return;
+      const pending = this.countPendingEdits();
+      btn.classList.toggle("has-edits", pending > 0);
+      if (!btn.disabled) {
+        btn.innerHTML = pending > 0
+          ? `<i class="fas fa-check-double"></i> Apply Edit (${pending})`
+          : `<i class="fas fa-check-double"></i> Apply Edit`;
+      }
+    },
+
+    async handleApplyEdits() {
+      const btn = document.getElementById("btn-apply-exercise-edits");
+      const Store = window.YOYGStore;
+      if (!btn || !Store || Store.mode !== "backend" || !Store.apiBase) return;
+      const pending = this.countPendingEdits();
+      if (pending === 0) {
+        btn.innerHTML = '<i class="fas fa-info-circle"></i> Chưa có chỉnh sửa';
+        setTimeout(() => this.updateApplyEditButton(), 1500);
+        return;
+      }
+      const ok = window.confirm(
+        `Áp dụng ${pending} chỉnh sửa chi tiết bài tập vào database thật (data/exercises.json & data/exercises.js)?\n\nSau khi áp dụng, bạn chỉ cần re-upload file data/exercises.json và data/exercises.js để đồng bộ giữa Userbase và Python local server.`
+      );
+      if (!ok) return;
+
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Đang lưu...';
+      try {
+        await Store.applyExerciseEditsToBackend();
+        this.isEditingDetail = false;
+        if (this.selectedExerciseId) {
+          const ex = this.getExercises().find((e) => e.id === this.selectedExerciseId);
+          if (ex) this.renderDetail(ex, this.selectedVarIdx);
+        }
+        this.renderList();
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fas fa-check"></i> Đã Apply!';
+        setTimeout(() => this.updateApplyEditButton(), 1800);
+      } catch (err) {
+        btn.disabled = false;
+        this.updateApplyEditButton();
+        alert(err.message || "Lỗi khi áp dụng chỉnh sửa vào database.");
+      }
     },
 
     setMobilePage(page) {
@@ -229,6 +305,12 @@
       this.renderMuscleChips();
       this.renderList();
       this.bindResourceReaderModal();
+
+      const applyBtn = document.getElementById("btn-apply-exercise-edits");
+      if (applyBtn) {
+        applyBtn.addEventListener("click", () => this.handleApplyEdits());
+      }
+      this.updateApplyEditButton();
     },
 
     initDetailHeightObserver() {
@@ -333,6 +415,7 @@
 
     onShow() {
       this.updateSubtitle();
+      this.updateApplyEditButton();
       if (this.isMobile()) return;
       if (!this._initialized3D) {
         this.initThree();
@@ -370,10 +453,35 @@
       this.renderList();
     },
 
+    resolveMainExerciseId(exerciseId) {
+      if (!exerciseId) return null;
+      const allEx = this.getExercises();
+      const byId = new Map(allEx.map((e) => [e.id, e]));
+      let cur = byId.get(exerciseId);
+      if (!cur) return exerciseId;
+      const visited = new Set();
+      while (cur && cur.hideInPanel2) {
+        visited.add(cur.id);
+        const nextId = cur.mainExerciseId || cur.parentId;
+        if (!nextId || visited.has(nextId) || !byId.has(nextId)) break;
+        cur = byId.get(nextId);
+      }
+      return cur ? cur.id : exerciseId;
+    },
+
     filterByExercises(exerciseIds, dateStr, dayLabel) {
-      const validIds = (exerciseIds || []).filter(Boolean);
-      this.filteredExerciseIds = validIds.length ? new Set(validIds) : null;
-      this.filteredDayInfo = validIds.length ? { dateStr: dateStr || "", label: dayLabel || "" } : null;
+      const resolvedIds = [];
+      const seenIds = new Set();
+      for (const rawId of exerciseIds || []) {
+        if (!rawId) continue;
+        const targetId = this.resolveMainExerciseId(rawId);
+        if (targetId && !seenIds.has(targetId)) {
+          seenIds.add(targetId);
+          resolvedIds.push(targetId);
+        }
+      }
+      this.filteredExerciseIds = resolvedIds.length ? new Set(resolvedIds) : null;
+      this.filteredDayInfo = resolvedIds.length ? { dateStr: dateStr || "", label: dayLabel || "" } : null;
       this.selectedMuscle = null;
       this.hoveredExerciseMuscles = null;
       this.hoveredExerciseColor = null;
@@ -386,7 +494,7 @@
         btn.classList.add("active");
       });
 
-      const firstEx = this.getExercises().find((e) => this.filteredExerciseIds && this.filteredExerciseIds.has(e.id));
+      const firstEx = this.getExercises().find((e) => !e.hideInPanel2 && this.filteredExerciseIds && this.filteredExerciseIds.has(e.id));
       if (firstEx) {
         this.selectedExerciseId = firstEx.id;
         this.selectedVarIdx = null;
@@ -450,6 +558,7 @@
       }
 
       const matchesFilter = (ex) => {
+        if (ex.hideInPanel2) return false;
         if (this.filteredExerciseIds && !this.filteredExerciseIds.has(ex.id)) return false;
         if (!this.activeCategories.has(ex.category)) return false;
         if (this.selectedMuscle && !(ex.muscles || []).includes(this.selectedMuscle)) return false;
@@ -551,7 +660,10 @@
 
       for (const root of roots) {
         appendCard(root, Boolean(root.parentId && !filteredSet.has(root.parentId)), null, null);
-        (root.variations || []).forEach((v, vi) => appendCard(root, true, vi, v));
+        (root.variations || []).forEach((v, vi) => {
+          if (v && v.hideInPanel2) return;
+          appendCard(root, true, vi, v);
+        });
         const kids = childrenMap.get(root.id) || [];
         for (const kid of kids) {
           appendCard(kid, true, null, null);
