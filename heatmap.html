@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Compelling Scoreboard</title>
+  <title>Heat Map</title>
   <link rel="icon" type="image/png" sizes="256x256" href="data/favicon.png" />
   <link rel="icon" href="data/favicon.ico" sizes="any" />
   <link rel="apple-touch-icon" href="data/favicon.png" />
@@ -11,53 +11,73 @@
   <style>
     :root,
     html[data-theme="dark"] {
-      --bg: #0d1117;
-      --bg-inset: #080b10;
-      --surface: #131820;
-      --surface-2: #1c222b;
-      --surface-3: #252c37;
-      --surface-hover: rgba(255, 255, 255, 0.045);
-      --surface-active: rgba(68, 147, 248, 0.14);
-      --pane-border: #30363d;
-      --divider: rgba(240, 246, 252, 0.08);
-      --text: #e6edf3;
-      --text-muted: #8d96a0;
-      --accent: #4493f8;
-      --accent-soft: rgba(68, 147, 248, 0.16);
-      --btn-primary-bg: #238636;
-      --btn-primary-hover: #2ea043;
-      --green: #3fb950;
-      --red: #f85149;
-      --amber: #d29922;
-      --tooltip-bg: #21262d;
-      --tooltip-text: #f0f6fc;
-      --shadow: 0 8px 24px rgba(1, 4, 9, 0.65);
+      --bg: #212121;
+      --bg-inset: #1b1b1b;
+      --surface: #2c2c2c;
+      --surface-2: #363636;
+      --surface-3: #424242;
+      --surface-hover: rgba(255, 255, 255, 0.055);
+      --surface-active: rgba(0, 150, 136, 0.22);
+      --pane-border: #3f3f3f;
+      --divider: rgba(255, 255, 255, 0.08);
+      --text: #f2f4f4;
+      --text-muted: #9eaaaa;
+      --accent: #009688;
+      --accent-soft: rgba(0, 150, 136, 0.20);
+      --btn-primary-bg: #00897b;
+      --btn-primary-hover: #009688;
+      --green: #00bfa5;
+      --red: #ef5350;
+      --amber: #ffb300;
+      --tooltip-bg: #1e1e1e;
+      --tooltip-text: #f5f5f5;
+      --clock-accent: #009688;
+      --clock-accent-bright: #00bfa5;
+      --clock-min-badge: #1d5c55;
+      --clock-face-bg: #383838;
+      --clock-face-border: #4a4a4a;
+      --clock-num-hour: #f5f5f5;
+      --clock-num-min: #a6b0af;
+      --clock-ampm-bg: #1f4541;
+      --clock-ampm-border: #2c5f5a;
+      --clock-ampm-text: #d9ebe9;
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
       --radius: 6px;
       --font: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
     }
 
     html[data-theme="light"] {
-      --bg: #f6f8fa;
-      --bg-inset: #eef1f5;
+      --bg: #f3f6f6;
+      --bg-inset: #e8efef;
       --surface: #ffffff;
-      --surface-2: #eaeef2;
-      --surface-3: #dfe5ec;
-      --surface-hover: rgba(0, 0, 0, 0.04);
-      --surface-active: rgba(9, 105, 218, 0.10);
-      --pane-border: #d0d7de;
-      --divider: #e5e9ee;
-      --text: #1f2328;
-      --text-muted: #656d76;
-      --accent: #0969da;
-      --accent-soft: rgba(9, 105, 218, 0.12);
-      --btn-primary-bg: #1f883d;
-      --btn-primary-hover: #1a7f37;
-      --green: #1a7f37;
-      --red: #cf222e;
-      --amber: #9a6700;
-      --tooltip-bg: #1f2328;
+      --surface-2: #edf2f2;
+      --surface-3: #dfeae9;
+      --surface-hover: rgba(0, 137, 123, 0.055);
+      --surface-active: rgba(0, 137, 123, 0.14);
+      --pane-border: #ccd9d8;
+      --divider: #e3eceb;
+      --text: #1c2424;
+      --text-muted: #5a6b6a;
+      --accent: #00897b;
+      --accent-soft: rgba(0, 137, 123, 0.14);
+      --btn-primary-bg: #00897b;
+      --btn-primary-hover: #00796b;
+      --green: #00897b;
+      --red: #d32f2f;
+      --amber: #e68900;
+      --tooltip-bg: #242b2b;
       --tooltip-text: #ffffff;
-      --shadow: 0 8px 24px rgba(31, 35, 40, 0.16);
+      --clock-accent: #00897b;
+      --clock-accent-bright: #00796b;
+      --clock-min-badge: #26a69a;
+      --clock-face-bg: #e7efef;
+      --clock-face-border: #cad8d7;
+      --clock-num-hour: #162020;
+      --clock-num-min: #536665;
+      --clock-ampm-bg: #d9ecea;
+      --clock-ampm-border: #b2dfdb;
+      --clock-ampm-text: #1c2424;
+      --shadow: 0 8px 24px rgba(28, 36, 36, 0.16);
     }
 
     * { box-sizing: border-box; }
@@ -881,107 +901,155 @@
       cursor: pointer;
     }
 
-    /* CIRCULAR 12H CONCENTRIC TIME RANGE PICKER WIDGET */
-    .dial-wrap {
+    /* DUAL CLOCK PICKER WIDGET (2 CENTERS: START & END, OUTER 1-12H / INNER 0-15-30-45M) */
+    .dual-clock-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 2px 0;
+    }
+    .dual-clock-summary {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 7px;
+      background: var(--bg-inset);
+      border: 1px solid var(--divider);
+    }
+    .dual-summary-side {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+    .dual-summary-side.is-end {
+      align-items: flex-end;
+      text-align: right;
+    }
+    .dual-summary-lbl {
+      font-size: 10.5px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-weight: 600;
+    }
+    .dual-summary-time {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.2;
+    }
+    .dual-summary-ampm {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-left: 2px;
+    }
+    .dual-summary-dur {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--clock-accent-bright);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+      text-align: center;
+      padding: 0 6px;
+    }
+    .dual-clocks-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 14px;
+      align-items: start;
+    }
+    .clock-unit {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 6px;
-      padding: 2px 0;
     }
-    .dial-ring-legend {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      font-size: 11px;
-      color: var(--text-muted);
-    }
-    .dial-ring-legend span {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-    }
-    .dial-ring-badge {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      display: inline-block;
-    }
-    .dial-svg {
-      width: 268px;
-      height: 268px;
-      max-width: 100%;
+    .clock-svg {
+      width: 100%;
+      max-width: 220px;
+      height: auto;
+      aspect-ratio: 1 / 1;
       touch-action: none;
       user-select: none;
       -webkit-user-select: none;
-      overflow: visible;
-    }
-    .dial-track-am {
-      fill: none;
-      stroke: var(--surface-2);
-      stroke-width: 18;
       cursor: pointer;
+      display: block;
     }
-    .dial-track-pm {
-      fill: none;
-      stroke: var(--surface-3);
-      stroke-width: 18;
-      cursor: pointer;
+    .clock-bg {
+      fill: var(--clock-face-bg);
+      stroke: var(--clock-face-border);
+      stroke-width: 1.2;
     }
-    .dial-arc {
+    .clock-inner-guide {
       fill: none;
-      stroke-width: 18;
-      stroke-linecap: round;
-      cursor: grab;
-    }
-    .dial-arc:active { cursor: grabbing; }
-    .dial-bridge {
-      fill: none;
-      stroke-width: 6;
-      stroke-linecap: round;
-      opacity: 0.7;
+      stroke: var(--clock-face-border);
+      stroke-width: 1;
+      stroke-dasharray: 2 3;
       pointer-events: none;
     }
-    .dial-tick {
-      stroke: var(--pane-border);
-      stroke-width: 1.4;
-    }
-    .dial-tick-major {
-      stroke: var(--text-muted);
-      stroke-width: 2;
-    }
-    .dial-label {
-      fill: var(--text-muted);
-      font-size: 9.5px;
+    .clock-num-hour {
+      fill: var(--clock-num-hour);
+      font-size: 14px;
       font-weight: 600;
       text-anchor: middle;
       dominant-baseline: central;
       pointer-events: none;
     }
-    .dial-label-major {
-      fill: var(--text);
-      font-size: 10.5px;
-      font-weight: 700;
-    }
-    .dial-handle {
-      cursor: grab;
-      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.48));
-    }
-    .dial-handle:active { cursor: grabbing; }
-    .dial-center-dur {
-      fill: var(--text);
-      font-size: 19px;
-      font-weight: 700;
-      text-anchor: middle;
-      pointer-events: none;
-    }
-    .dial-center-range {
-      fill: var(--text-muted);
-      font-size: 11.5px;
+    .clock-num-min {
+      fill: var(--clock-num-min);
+      font-size: 12px;
       font-weight: 600;
       text-anchor: middle;
+      dominant-baseline: central;
       pointer-events: none;
+    }
+    .clock-num-active {
+      fill: #ffffff !important;
+      font-weight: 700 !important;
+    }
+    .clock-ampm-row {
+      width: 100%;
+      max-width: 220px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: -24px;
+      padding: 0 2px;
+      position: relative;
+      z-index: 2;
+      pointer-events: none;
+    }
+    .clock-ampm-btn {
+      pointer-events: auto;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--clock-ampm-border);
+      background: var(--clock-ampm-bg);
+      color: var(--clock-ampm-text);
+      font-size: 11px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.12s ease, color 0.12s ease, border-color 0.12s ease, transform 0.08s ease;
+    }
+    .clock-ampm-btn:hover {
+      filter: brightness(1.12);
+    }
+    .clock-ampm-btn:active {
+      transform: scale(0.93);
+    }
+    .clock-ampm-btn.is-active {
+      background: var(--clock-accent);
+      border-color: var(--clock-accent);
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(0, 150, 136, 0.35);
     }
     .dial-presets {
       display: flex;
@@ -989,11 +1057,31 @@
       justify-content: center;
       gap: 5px;
       flex-wrap: wrap;
+      margin-top: 2px;
     }
     .dial-preset-btn {
       padding: 3px 8px;
       font-size: 11.5px;
       border-radius: 999px;
+    }
+    @media (max-width: 480px) {
+      .dual-clocks-grid {
+        gap: 8px;
+      }
+      .dual-summary-time {
+        font-size: 14px;
+      }
+      .dual-summary-dur {
+        font-size: 20px;
+      }
+      .clock-ampm-row {
+        margin-top: -18px;
+      }
+      .clock-ampm-btn {
+        width: 32px;
+        height: 32px;
+        font-size: 10px;
+      }
     }
 
     /* IMEX MODAL */
@@ -1203,7 +1291,7 @@
     <header class="csb-topbar">
       <div class="csb-brand">
         <i class="fas fa-chart-pie"></i>
-        <span>Compelling Scoreboard</span>
+        <span>Heat Map</span>
       </div>
 
       <div class="csb-controls">
@@ -1348,13 +1436,14 @@
         <button type="button" class="csb-icon-btn" data-close="modal-settings" aria-label="Đóng"><i class="fas fa-times"></i></button>
       </div>
       <div class="modal-body">
-        <p class="modal-desc">Thêm các công việc và chọn màu đại diện. Màu của mỗi ngày trên lịch sẽ được trộn theo phần trăm thời gian của các công việc trong ngày đó.</p>
+        <p class="modal-desc">Thêm các công việc, chọn màu đại diện và <strong>Trọng số</strong> (hệ số nhân với thời gian trước khi tính trung bình cộng màu của mỗi ngày trên lịch).</p>
         <table class="task-table">
           <thead>
             <tr>
               <th style="width:28px;"></th>
               <th style="width:52px;">Màu</th>
               <th>Tên công việc</th>
+              <th style="width:82px;">Trọng số</th>
               <th style="width:38px;"></th>
             </tr>
           </thead>
@@ -1368,9 +1457,9 @@
     </div>
   </div>
 
-  <!-- MODAL: EDIT TIME ENTRY (WITH CIRCULAR TIME RANGE PICKER) -->
+  <!-- MODAL: EDIT TIME ENTRY (DUAL CLOCK PICKER) -->
   <div class="modal-backdrop" id="modal-entry-edit">
-    <div class="modal-dialog modal-sm">
+    <div class="modal-dialog" style="max-width:540px;">
       <div class="modal-header">
         <h3><i class="fas fa-clock"></i> Điều chỉnh thời gian</h3>
         <button type="button" class="csb-icon-btn" data-close="modal-entry-edit" aria-label="Đóng"><i class="fas fa-times"></i></button>
@@ -1387,28 +1476,43 @@
           </label>
         </div>
 
-        <!-- CIRCULAR 12H CONCENTRIC TIME RANGE DIAL (AM OUTER / PM INNER) -->
-        <div class="dial-wrap">
-          <div class="dial-ring-legend">
-            <span><i class="dial-ring-badge" style="background:var(--surface-2);border:1.5px solid var(--text-muted);"></i> Vòng ngoài: 00–12h (AM)</span>
-            <span><i class="dial-ring-badge" style="background:var(--surface-3);border:1.5px solid var(--text-muted);"></i> Vòng trong: 12–24h (PM)</span>
+        <!-- DUAL CLOCK PICKER: ALWAYS VISIBLE -->
+        <div class="dual-clock-wrap" id="dual-clock-wrap">
+          <div class="dual-clock-summary">
+            <div class="dual-summary-side">
+              <span class="dual-summary-lbl">Bắt đầu</span>
+              <div class="dual-summary-time">
+                <span id="summary-start-time">09:00</span><span class="dual-summary-ampm" id="summary-start-ampm">AM</span>
+              </div>
+            </div>
+            <div class="dual-summary-dur" id="summary-dur">15p</div>
+            <div class="dual-summary-side is-end">
+              <span class="dual-summary-lbl">Kết thúc</span>
+              <div class="dual-summary-time">
+                <span id="summary-end-time">09:15</span><span class="dual-summary-ampm" id="summary-end-ampm">AM</span>
+              </div>
+            </div>
           </div>
-          <svg class="dial-svg" id="time-dial-svg" viewBox="0 0 280 280" aria-label="Đồng hồ 12 giờ với 2 vòng tròn đồng tâm">
-            <g id="dial-ticks-layer"></g>
-            <circle class="dial-track-am" id="dial-track-am" cx="140" cy="140" r="114"></circle>
-            <circle class="dial-track-pm" id="dial-track-pm" cx="140" cy="140" r="90"></circle>
-            <g id="dial-arcs-layer"></g>
-            <g id="dial-handle-start" class="dial-handle">
-              <circle cx="140" cy="26" r="10.5" fill="var(--surface)" stroke-width="3"></circle>
-              <circle cx="140" cy="26" r="3.8"></circle>
-            </g>
-            <g id="dial-handle-end" class="dial-handle">
-              <circle cx="140" cy="26" r="10.5" fill="var(--surface)" stroke-width="3"></circle>
-              <circle cx="140" cy="26" r="3.8"></circle>
-            </g>
-            <text class="dial-center-dur" id="dial-center-dur" x="140" y="135">15p</text>
-            <text class="dial-center-range" id="dial-center-range" x="140" y="155">09:00 – 09:15</text>
-          </svg>
+
+          <div class="dual-clocks-grid">
+            <!-- LEFT CLOCK: START -->
+            <div class="clock-unit" data-clock="start">
+              <svg class="clock-svg" id="clock-svg-start" viewBox="0 0 220 220" aria-label="Đồng hồ chọn giờ bắt đầu"></svg>
+              <div class="clock-ampm-row">
+                <button type="button" class="clock-ampm-btn" data-clock-ampm="start" data-period="AM">AM</button>
+                <button type="button" class="clock-ampm-btn" data-clock-ampm="start" data-period="PM">PM</button>
+              </div>
+            </div>
+
+            <!-- RIGHT CLOCK: END -->
+            <div class="clock-unit" data-clock="end">
+              <svg class="clock-svg" id="clock-svg-end" viewBox="0 0 220 220" aria-label="Đồng hồ chọn giờ kết thúc"></svg>
+              <div class="clock-ampm-row">
+                <button type="button" class="clock-ampm-btn" data-clock-ampm="end" data-period="AM">AM</button>
+                <button type="button" class="clock-ampm-btn" data-clock-ampm="end" data-period="PM">PM</button>
+              </div>
+            </div>
+          </div>
 
           <div class="dial-presets" id="dial-presets">
             <button type="button" class="csb-btn dial-preset-btn" data-preset="15">15p</button>
@@ -1709,10 +1813,10 @@
           csbTheme: "dark",
           csbFilter: "week",
           csbTasks: [
-            { id: "tsk_work", name: "Công việc chính", color: "#4493f8" },
-            { id: "tsk_study", name: "Học tập", color: "#3fb950" },
-            { id: "tsk_read", name: "Đọc sách", color: "#f0883e" },
-            { id: "tsk_health", name: "Thể thao", color: "#a371f7" },
+            { id: "tsk_work", name: "Công việc chính", color: "#009688", weight: 1 },
+            { id: "tsk_study", name: "Học tập", color: "#3fb950", weight: 1 },
+            { id: "tsk_read", name: "Đọc sách", color: "#f0883e", weight: 1 },
+            { id: "tsk_health", name: "Thể thao", color: "#a371f7", weight: 1 },
           ],
           csbLogs: [],
         };
@@ -1726,11 +1830,15 @@
         if (!Array.isArray(out.csbTasks)) {
           out.csbTasks = defaultData().csbTasks;
         } else {
-          out.csbTasks = out.csbTasks.map((t, i) => ({
-            id: typeof t?.id === "string" && t.id ? t.id : genId("tsk"),
-            name: String(t?.name ?? "Công việc"),
-            color: /^#[0-9a-fA-F]{6}$/.test(String(t?.color || "")) ? t.color : PALETTE[i % PALETTE.length],
-          }));
+          out.csbTasks = out.csbTasks.map((t, i) => {
+            const rawW = Number(t?.weight);
+            return {
+              id: typeof t?.id === "string" && t.id ? t.id : genId("tsk"),
+              name: String(t?.name ?? "Công việc"),
+              color: /^#[0-9a-fA-F]{6}$/.test(String(t?.color || "")) ? t.color : PALETTE[i % PALETTE.length],
+              weight: Number.isFinite(rawW) && rawW >= 0 ? rawW : 1,
+            };
+          });
         }
         if (!Array.isArray(out.csbLogs)) {
           out.csbLogs = [];
@@ -2374,103 +2482,98 @@
         },
       };
 
-      /* ================= CIRCULAR 12H CONCENTRIC TIME RANGE DIAL ================= */
+      /* ================= DUAL CLOCK PICKER (2 CENTERS: OUTER 1-12H / INNER 0-15-30-45M) ================= */
       const TimeDial = {
-        SIZE: 280,
-        CX: 140,
-        CY: 140,
-        R_OUT: 114, // Outer ring: 00:00 – 12:00 (AM)
-        R_IN: 90,   // Inner ring: 12:00 – 24:00 (PM)
-        R_MID: 102, // Threshold between outer & inner rings
+        SIZE: 220,
+        CX: 110,
+        CY: 110,
+        R_BG: 104,
+        R_HOUR: 84,  // Outer ring: 12, 1..11
+        R_MIN: 46,   // Inner ring: 00, 15, 30, 45
+        R_MID: 65,   // Threshold between outer (hours) and inner (minutes)
         startMin: 540,
         endMin: 555,
         color: "#4493f8",
-        dragMode: null, // "start" | "end" | "arc"
-        dragOffsetMin: 0,
-        dragDuration: 15,
+        dragState: null, // { side: "start"|"end", ring: "hour"|"minute" }
         onChange: null,
 
         init(onChange) {
           this.onChange = onChange;
-          this._renderTicks();
-          const svg = document.getElementById("time-dial-svg");
-          const hStart = document.getElementById("dial-handle-start");
-          const hEnd = document.getElementById("dial-handle-end");
-          const arcsLayer = document.getElementById("dial-arcs-layer");
-          const trackAm = document.getElementById("dial-track-am");
-          const trackPm = document.getElementById("dial-track-pm");
+          this._bindClock("start", document.getElementById("clock-svg-start"));
+          this._bindClock("end", document.getElementById("clock-svg-end"));
 
-          const startDrag = (mode, ev) => {
-            ev.preventDefault();
-            ev.stopPropagation();
-            this.dragMode = mode;
-            if (mode === "arc") {
-              const pointerMin = this._pointerToMins(ev).totalMin;
-              this.dragOffsetMin = (pointerMin - this.startMin + 1440) % 1440;
-              this.dragDuration = calcDurationMins(this.startMin, this.endMin);
+          document.querySelectorAll("[data-clock-ampm]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              const side = btn.dataset.clockAmpm;
+              const wantPM = btn.dataset.period === "PM";
+              const cur = side === "start" ? this.startMin : this.endMin;
+              const isPM = cur >= 720;
+              if (isPM === wantPM) return;
+              const next = wantPM ? cur + 720 : cur - 720;
+              if (side === "start") this.startMin = next;
+              else this.endMin = next;
+              this.render();
+              if (this.onChange) this.onChange(this.startMin, this.endMin);
+            });
+          });
+
+          this.render();
+        },
+
+        _bindClock(side, svg) {
+          if (!svg) return;
+
+          const applyPointer = (ev, ring) => {
+            const rect = svg.getBoundingClientRect();
+            const x = ((ev.clientX - rect.left) / rect.width) * this.SIZE - this.CX;
+            const y = ((ev.clientY - rect.top) / rect.height) * this.SIZE - this.CY;
+            let angle = Math.atan2(y, x) + Math.PI / 2;
+            if (angle < 0) angle += Math.PI * 2;
+
+            const cur = side === "start" ? this.startMin : this.endMin;
+            const isPM = cur >= 720;
+            let hour12 = Math.floor(cur / 60) % 12; // 0..11
+            let minute = cur % 60;
+
+            if (ring === "hour") {
+              hour12 = Math.round((angle / (Math.PI * 2)) * 12) % 12;
+            } else {
+              const q = Math.round((angle / (Math.PI * 2)) * 4) % 4;
+              minute = q * 15; // 0, 15, 30, 45
             }
+
+            const next = (isPM ? 720 : 0) + hour12 * 60 + minute;
+            if (next !== cur) {
+              if (side === "start") this.startMin = next;
+              else this.endMin = next;
+              this.render();
+              if (this.onChange) this.onChange(this.startMin, this.endMin);
+            }
+          };
+
+          svg.addEventListener("pointerdown", (ev) => {
+            ev.preventDefault();
+            const rect = svg.getBoundingClientRect();
+            const x = ((ev.clientX - rect.left) / rect.width) * this.SIZE - this.CX;
+            const y = ((ev.clientY - rect.top) / rect.height) * this.SIZE - this.CY;
+            const dist = Math.hypot(x, y);
+            const ring = dist < this.R_MID ? "minute" : "hour";
+            this.dragState = { side, ring };
+            applyPointer(ev, ring);
             if (svg.setPointerCapture) {
               try { svg.setPointerCapture(ev.pointerId); } catch (_) {}
             }
-          };
-
-          const onTrackDown = (ev) => {
-            const p = this._pointerToMins(ev);
-            const snapped = this._snapTo5(p.mins12, p.isPM);
-            const distStart = Math.min(Math.abs(snapped - this.startMin), 1440 - Math.abs(snapped - this.startMin));
-            const distEnd = Math.min(Math.abs(snapped - this.endMin), 1440 - Math.abs(snapped - this.endMin));
-            const mode = distStart <= distEnd ? "start" : "end";
-            if (mode === "start" && snapped !== this.endMin) {
-              this.startMin = snapped;
-              this.render();
-              if (this.onChange) this.onChange(this.startMin, this.endMin);
-            } else if (mode === "end" && snapped !== this.startMin) {
-              this.endMin = snapped;
-              this.render();
-              if (this.onChange) this.onChange(this.startMin, this.endMin);
-            }
-            startDrag(mode, ev);
-          };
-
-          hStart.addEventListener("pointerdown", (e) => startDrag("start", e));
-          hEnd.addEventListener("pointerdown", (e) => startDrag("end", e));
-          arcsLayer.addEventListener("pointerdown", (e) => startDrag("arc", e));
-          trackAm.addEventListener("pointerdown", onTrackDown);
-          trackPm.addEventListener("pointerdown", onTrackDown);
+          });
 
           svg.addEventListener("pointermove", (ev) => {
-            if (!this.dragMode) return;
+            if (!this.dragState || this.dragState.side !== side) return;
             ev.preventDefault();
-            const p = this._pointerToMins(ev);
-            const snapped = this._snapTo5(p.mins12, p.isPM);
-
-            if (this.dragMode === "start") {
-              if (snapped !== this.endMin) {
-                this.startMin = snapped;
-                this.render();
-                if (this.onChange) this.onChange(this.startMin, this.endMin);
-              }
-            } else if (this.dragMode === "end") {
-              if (snapped !== this.startMin) {
-                this.endMin = snapped;
-                this.render();
-                if (this.onChange) this.onChange(this.startMin, this.endMin);
-              }
-            } else if (this.dragMode === "arc") {
-              const nextStart = ((Math.round((p.totalMin - this.dragOffsetMin) / 5) * 5) % 1440 + 1440) % 1440;
-              const nextEnd = (nextStart + this.dragDuration) % 1440;
-              if (nextStart !== this.startMin || nextEnd !== this.endMin) {
-                this.startMin = nextStart;
-                this.endMin = nextEnd;
-                this.render();
-                if (this.onChange) this.onChange(this.startMin, this.endMin);
-              }
-            }
+            applyPointer(ev, this.dragState.ring);
           });
 
           const endDrag = (ev) => {
-            if (!this.dragMode) return;
-            this.dragMode = null;
+            if (!this.dragState || this.dragState.side !== side) return;
+            this.dragState = null;
             if (svg.releasePointerCapture) {
               try { svg.releasePointerCapture(ev.pointerId); } catch (_) {}
             }
@@ -2479,66 +2582,71 @@
           svg.addEventListener("pointercancel", endDrag);
         },
 
-        _snapTo5(mins12, isPM) {
-          const s12 = (Math.round(mins12 / 5) * 5) % 720;
-          return (isPM ? 720 : 0) + s12;
-        },
-
-        _renderTicks() {
-          const g = document.getElementById("dial-ticks-layer");
-          if (!g) return;
-          let html = "";
-          for (let h = 0; h < 12; h++) {
-            const angle = (h / 12) * Math.PI * 2 - Math.PI / 2;
-            const isMajor = h % 3 === 0;
-            const r1 = this.R_IN - 12;
-            const r2 = isMajor ? this.R_IN - 18 : this.R_IN - 15;
-            const x1 = this.CX + Math.cos(angle) * r1;
-            const y1 = this.CY + Math.sin(angle) * r1;
-            const x2 = this.CX + Math.cos(angle) * r2;
-            const y2 = this.CY + Math.sin(angle) * r2;
-            html += `<line class="${isMajor ? "dial-tick-major" : "dial-tick"}" x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}"></line>`;
-
-            const rl = this.R_IN - 27;
-            const xl = this.CX + Math.cos(angle) * rl;
-            const yl = this.CY + Math.sin(angle) * rl;
-            const lbl = h === 0 ? "12" : String(h);
-            html += `<text class="dial-label${isMajor ? " dial-label-major" : ""}" x="${xl.toFixed(1)}" y="${yl.toFixed(1)}">${lbl}</text>`;
-          }
-          g.innerHTML = html;
-        },
-
-        _pointerToMins(ev) {
-          const svg = document.getElementById("time-dial-svg");
-          const rect = svg.getBoundingClientRect();
-          const x = ((ev.clientX - rect.left) / rect.width) * this.SIZE - this.CX;
-          const y = ((ev.clientY - rect.top) / rect.height) * this.SIZE - this.CY;
-          const dist = Math.hypot(x, y);
-          let angle = Math.atan2(y, x) + Math.PI / 2;
-          if (angle < 0) angle += Math.PI * 2;
-          const mins12 = Math.round((angle / (Math.PI * 2)) * 720) % 720;
-          const isPM = dist < this.R_MID;
-          return { mins12, isPM, totalMin: (isPM ? 720 : 0) + mins12 };
-        },
-
-        _mins12ToPoint(mins12, radius) {
-          const angle = ((mins12 % 720) / 720) * Math.PI * 2 - Math.PI / 2;
+        _pointOnRing(fraction, radius) {
+          const angle = fraction * Math.PI * 2 - Math.PI / 2;
           return {
             x: this.CX + Math.cos(angle) * radius,
             y: this.CY + Math.sin(angle) * radius,
           };
         },
 
-        _buildArcPath(start12, span, radius) {
-          if (span >= 720) {
-            const topY = this.CY - radius;
-            const botY = this.CY + radius;
-            return `M ${this.CX} ${topY} A ${radius} ${radius} 0 1 1 ${this.CX} ${botY} A ${radius} ${radius} 0 1 1 ${this.CX} ${topY}`;
+        _format12(totalMins) {
+          const m = ((Math.round(totalMins) % 1440) + 1440) % 1440;
+          const h24 = Math.floor(m / 60);
+          const min = m % 60;
+          const isPM = h24 >= 12;
+          const h12 = h24 % 12 === 0 ? 12 : h24 % 12;
+          return {
+            text: `${pad2(h12)}:${pad2(min)}`,
+            ampm: isPM ? "PM" : "AM",
+            hourIdx: h24 % 12,
+            min,
+            isPM,
+          };
+        },
+
+        _renderSingleClock(svgId, totalMins) {
+          const svg = document.getElementById(svgId);
+          if (!svg) return;
+          const info = this._format12(totalMins);
+          const hPt = this._pointOnRing(info.hourIdx / 12, this.R_HOUR);
+          const mPt = this._pointOnRing(info.min / 60, this.R_MIN);
+
+          let html = `
+            <circle class="clock-bg" cx="${this.CX}" cy="${this.CY}" r="${this.R_BG}"></circle>
+            <circle class="clock-inner-guide" cx="${this.CX}" cy="${this.CY}" r="${this.R_MIN}"></circle>
+            <!-- Hour hand & selection badge (Material Teal) -->
+            <line x1="${this.CX}" y1="${this.CY}" x2="${hPt.x.toFixed(1)}" y2="${hPt.y.toFixed(1)}" stroke="var(--clock-accent)" stroke-width="2"></line>
+            <circle cx="${hPt.x.toFixed(1)}" cy="${hPt.y.toFixed(1)}" r="15.5" fill="var(--clock-accent)"></circle>
+            <!-- Minute hand & selection badge -->
+            <line x1="${this.CX}" y1="${this.CY}" x2="${mPt.x.toFixed(1)}" y2="${mPt.y.toFixed(1)}" stroke="var(--clock-accent-bright)" stroke-width="1.8" stroke-opacity="0.85"></line>
+            <circle cx="${mPt.x.toFixed(1)}" cy="${mPt.y.toFixed(1)}" r="13" fill="var(--clock-min-badge)" stroke="var(--clock-accent)" stroke-width="1.5"></circle>
+            <!-- Center pivot dot -->
+            <circle cx="${this.CX}" cy="${this.CY}" r="3.5" fill="#ffffff" stroke="var(--clock-accent)" stroke-width="1.8"></circle>
+          `;
+
+          // Outer ring: 12, 1..11
+          for (let h = 0; h < 12; h++) {
+            const pt = this._pointOnRing(h / 12, this.R_HOUR);
+            const lbl = h === 0 ? "12" : String(h);
+            const active = h === info.hourIdx ? " clock-num-active" : "";
+            html += `<text class="clock-num-hour${active}" x="${pt.x.toFixed(1)}" y="${pt.y.toFixed(1)}">${lbl}</text>`;
           }
-          const p1 = this._mins12ToPoint(start12, radius);
-          const p2 = this._mins12ToPoint((start12 + span) % 720, radius);
-          const largeArc = span > 360 ? 1 : 0;
-          return `M ${p1.x.toFixed(2)} ${p1.y.toFixed(2)} A ${radius} ${radius} 0 ${largeArc} 1 ${p2.x.toFixed(2)} ${p2.y.toFixed(2)}`;
+
+          // Inner ring: 00, 15, 30, 45
+          const quarters = [0, 15, 30, 45];
+          const isExactQuarter = quarters.includes(info.min);
+          for (const q of quarters) {
+            const pt = this._pointOnRing(q / 60, this.R_MIN);
+            const active = q === info.min ? " clock-num-active" : "";
+            html += `<text class="clock-num-min${active}" x="${pt.x.toFixed(1)}" y="${pt.y.toFixed(1)}">${pad2(q)}</text>`;
+          }
+          // If typed minute is not 0/15/30/45, display the exact minute inside the minute badge
+          if (!isExactQuarter) {
+            html += `<text class="clock-num-min clock-num-active" x="${mPt.x.toFixed(1)}" y="${mPt.y.toFixed(1)}">${pad2(info.min)}</text>`;
+          }
+
+          svg.innerHTML = html;
         },
 
         set(startMin, endMin, color) {
@@ -2549,61 +2657,25 @@
         },
 
         render() {
+          const sInfo = this._format12(this.startMin);
+          const eInfo = this._format12(this.endMin);
           const dur = calcDurationMins(this.startMin, this.endMin);
-          const arcsLayer = document.getElementById("dial-arcs-layer");
 
-          // Split [startMin, startMin + dur] into 12h segments across AM (outer) and PM (inner) rings
-          const segments = [];
-          let cur = this.startMin;
-          const endUnwrapped = this.startMin + dur;
-          while (cur < endUnwrapped) {
-            const block = Math.floor(cur / 720);
-            const blockEnd = (block + 1) * 720;
-            const segEnd = Math.min(endUnwrapped, blockEnd);
-            segments.push({
-              isPM: block % 2 === 1,
-              start12: cur % 720,
-              span: segEnd - cur,
-            });
-            cur = segEnd;
-          }
+          document.getElementById("summary-start-time").textContent = sInfo.text;
+          document.getElementById("summary-start-ampm").textContent = sInfo.ampm;
+          document.getElementById("summary-end-time").textContent = eInfo.text;
+          document.getElementById("summary-end-ampm").textContent = eInfo.ampm;
+          document.getElementById("summary-dur").textContent = formatDuration(dur);
 
-          if (arcsLayer) {
-            let html = "";
-            if (segments.length > 1) {
-              // Visual connector at 12 o'clock between outer (AM) and inner (PM) rings
-              html += `<line class="dial-bridge" x1="${this.CX}" y1="${this.CY - this.R_OUT}" x2="${this.CX}" y2="${this.CY - this.R_IN}" stroke="${escHtml(this.color)}"></line>`;
-            }
-            for (const seg of segments) {
-              const r = seg.isPM ? this.R_IN : this.R_OUT;
-              const d = this._buildArcPath(seg.start12, seg.span, r);
-              html += `<path class="dial-arc" d="${d}" stroke="${escHtml(this.color)}"></path>`;
-            }
-            arcsLayer.innerHTML = html;
-          }
+          this._renderSingleClock("clock-svg-start", this.startMin);
+          this._renderSingleClock("clock-svg-end", this.endMin);
 
-          const startR = this.startMin < 720 ? this.R_OUT : this.R_IN;
-          const lastSeg = segments[segments.length - 1];
-          const endR = lastSeg ? (lastSeg.isPM ? this.R_IN : this.R_OUT) : (this.endMin < 720 ? this.R_OUT : this.R_IN);
-          const p1 = this._mins12ToPoint(this.startMin, startR);
-          const p2 = this._mins12ToPoint(this.endMin, endR);
-
-          const updateHandle = (id, pt) => {
-            const g = document.getElementById(id);
-            if (!g) return;
-            const circles = g.querySelectorAll("circle");
-            circles[0].setAttribute("cx", pt.x.toFixed(2));
-            circles[0].setAttribute("cy", pt.y.toFixed(2));
-            circles[0].setAttribute("stroke", this.color);
-            circles[1].setAttribute("cx", pt.x.toFixed(2));
-            circles[1].setAttribute("cy", pt.y.toFixed(2));
-            circles[1].setAttribute("fill", this.color);
-          };
-          updateHandle("dial-handle-start", p1);
-          updateHandle("dial-handle-end", p2);
-
-          document.getElementById("dial-center-dur").textContent = formatDuration(dur);
-          document.getElementById("dial-center-range").textContent = `${minsToHHMM(this.startMin)} – ${minsToHHMM(this.endMin)}`;
+          document.querySelectorAll("[data-clock-ampm]").forEach((btn) => {
+            const side = btn.dataset.clockAmpm;
+            const period = btn.dataset.period;
+            const active = side === "start" ? sInfo.ampm === period : eInfo.ampm === period;
+            btn.classList.toggle("is-active", active);
+          });
         },
       };
 
@@ -2933,22 +3005,29 @@
           const out = new Map();
           for (const [dateKey, rec] of dayMap.entries()) {
             const parts = [];
+            let totalWeighted = 0;
             for (const [taskId, mins] of rec.byTask.entries()) {
               const task = taskMap.get(taskId);
+              const mult = task && Number.isFinite(Number(task.weight)) && Number(task.weight) >= 0 ? Number(task.weight) : 1;
+              const w = mins * mult;
+              totalWeighted += w;
               parts.push({
                 taskId,
                 name: task ? task.name : "(Đã xóa)",
                 color: task ? task.color : "#8d96a0",
                 mins,
-                weight: mins,
+                mult,
+                weight: w,
                 pct: rec.totalMins > 0 ? (mins / rec.totalMins) * 100 : 0,
               });
             }
+            // Fallback to unweighted mins if all task weights on this day are 0
+            const mixInput = totalWeighted > 0 ? parts : parts.map((p) => ({ color: p.color, weight: p.mins }));
             parts.sort((a, b) => b.mins - a.mins);
             out.set(dateKey, {
               totalMins: rec.totalMins,
               parts,
-              mixed: mixColorsWeighted(parts),
+              mixed: mixColorsWeighted(mixInput),
             });
           }
           return out;
@@ -3244,7 +3323,7 @@
             .map((p) => `
               <div class="csb-tooltip-row">
                 <span class="csb-tooltip-swatch" style="background:${escHtml(p.color)};"></span>
-                <span class="csb-tooltip-name">${escHtml(p.name)}</span>
+                <span class="csb-tooltip-name">${escHtml(p.name)}${p.mult !== 1 ? ` <span style="opacity:0.7;">(×${p.mult})</span>` : ""}</span>
                 <span class="csb-tooltip-val">${formatDuration(p.mins)} (${Math.round(p.pct)}%)</span>
               </div>
             `)
@@ -3317,17 +3396,19 @@
           const tbody = document.getElementById("settings-task-tbody");
           const list = Store.data.csbTasks || [];
           if (list.length === 0) {
-            tbody.innerHTML = `<tr><td colspan="4" style="text-align:center;color:var(--text-muted);">Chưa có công việc nào. Bấm Thêm công việc bên dưới.</td></tr>`;
+            tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:var(--text-muted);">Chưa có công việc nào. Bấm Thêm công việc bên dưới.</td></tr>`;
             return;
           }
           tbody.innerHTML = "";
           list.forEach((task) => {
+            const wVal = Number.isFinite(Number(task.weight)) && Number(task.weight) >= 0 ? Number(task.weight) : 1;
             const tr = document.createElement("tr");
             tr.dataset.taskId = task.id;
             tr.innerHTML = `
               <td style="padding-right:2px;"><button type="button" class="task-drag-handle" title="Giữ và kéo để sắp xếp thứ tự" aria-label="Kéo sắp xếp"><i class="fas fa-grip-vertical"></i></button></td>
               <td><input type="color" class="task-color-inp" value="${escHtml(task.color)}" /></td>
               <td><input type="text" class="csb-input task-name-inp" value="${escHtml(task.name)}" style="width:100%;" /></td>
+              <td><input type="number" class="csb-input task-weight-inp" min="0" step="any" value="${escHtml(String(wVal))}" title="Hệ số nhân trọng số màu" style="width:100%;text-align:right;" /></td>
               <td><button type="button" class="csb-icon-btn csb-trash-btn" title="Xóa công việc"><i class="far fa-trash-alt"></i></button></td>
             `;
             const handle = tr.querySelector(".task-drag-handle");
@@ -3344,6 +3425,12 @@
               task.name = e.target.value;
               Store.save();
               this.renderAll();
+            });
+            tr.querySelector(".task-weight-inp").addEventListener("input", (e) => {
+              const parsed = parseFloat(e.target.value);
+              task.weight = Number.isFinite(parsed) && parsed >= 0 ? parsed : 1;
+              Store.save();
+              this.renderPane2();
             });
             tr.querySelector(".csb-trash-btn").addEventListener("click", () => {
               const curIdx = (Store.data.csbTasks || []).findIndex((t) => t.id === task.id);
@@ -3594,7 +3681,7 @@
           document.getElementById("btn-add-task").addEventListener("click", () => {
             if (!Array.isArray(Store.data.csbTasks)) Store.data.csbTasks = [];
             const color = PALETTE[Store.data.csbTasks.length % PALETTE.length];
-            Store.data.csbTasks.push({ id: genId("tsk"), name: "Công việc mới", color });
+            Store.data.csbTasks.push({ id: genId("tsk"), name: "Công việc mới", color, weight: 1 });
             Store.save();
             this.renderSettingsTasks();
             this.renderAll();
@@ -3704,7 +3791,7 @@
             const url = URL.createObjectURL(blob);
             const a = document.createElement("a");
             a.href = url;
-            a.download = `compelling_scoreboard_${toDateKey(new Date())}.json`;
+            a.download = `heatmap_${toDateKey(new Date())}.json`;
             a.click();
             URL.revokeObjectURL(url);
           });
